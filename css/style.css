@@ -626,6 +626,14 @@ th {
     font-size: 13px;
 }
 
+
+.infoTP {
+    background: linear-gradient(135deg, var(--color-orange-lighter), var(--color-orange-lighter));
+    padding: var(--spacing-xs);
+    border-left: 2px solid var(--color-orange-dark);
+    margin: var(--spacing-xs) 0;
+    border-radius: var(--border-radius-sm);
+}
 /* ===================================================================
    10. FORMULAS & CODE BLOCKS
    =================================================================== */
