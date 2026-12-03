@@ -1,48 +1,6 @@
-// The build replaces this token with the published commit/build identifier.
+// The build derives the precache list from local HTML/CSS/JS dependencies.
 const CACHE_NAME = "boite-blanche-__BUILD_ID__";
-const PRECACHE_URLS = [
-  "./",
-  "./index.html",
-  "./chapitre1/chapitre1.html",
-  "./chapitre1/chapitre1-1.html",
-  "./chapitre2/chapitre2.html",
-  "./chapitre3/chapitre3.html",
-  "./chapitre4/chapitre4.html",
-  "./feux_tricolores/indexFeux.html",
-  "./feux_tricolores/description.html",
-  "./css/style.css",
-  "./feux_tricolores/network.js",
-  "./vendor/chart.js/chart.umd.min.js",
-  "./vendor/chart.js/LICENSE.md",
-  "./chapitre1/img/000.png",
-  "./chapitre1/img/001.png",
-  "./chapitre1/img/010.png",
-  "./chapitre1/img/100.png",
-  "./chapitre1/img/NeuronesUneCoucheVertical.png",
-  "./chapitre1/img/neuroneBio.png",
-  "./chapitre1/img/perceptronUnique.png",
-  "./chapitre1/img/troisDroites.png",
-  "./chapitre1/img/uneDroite.png",
-  "./chapitre1/img/uneDroite_H.png",
-  "./chapitre2/img/reluRevue.png",
-  "./chapitre2/img/cercleA12droites.png",
-  "./chapitre2/img/derivable.png",
-  "./chapitre2/img/derivable_4.png",
-  "./chapitre2/img/relief01.png",
-  "./chapitre2/img/reseauA12.png",
-  "./chapitre2/img/reseauA12Et3sorties.png",
-  "./chapitre2/img/sigmoid.png",
-  "./chapitre2/img/softmax.png",
-  "./chapitre2/img/tablette200x400.png",
-  "./chapitre2/img/tanh.png",
-  "./chapitre3/img/descenteDeGradient.png",
-  "./chapitre3/img/recoFaces.png",
-  "./chapitre3/img/reseauA12Et3sorties.png",
-  "./chapitre3/img/tangente1.png",
-  "./chapitre4/img/chat.png",
-  "./manifest.webmanifest",
-  "./icons/icon.svg"
-];
+const PRECACHE_URLS = __PRECACHE_URLS__;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
