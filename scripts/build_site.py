@@ -78,7 +78,8 @@ class PageParser(HTMLParser):
     def __init__(self, source_file: str):
         super().__init__(convert_charrefs=True)
         self.source_file = source_file
-        self.resources: set[str] = set()
+        self.required_resources: set[str] = set()
+        self.navigation: set[str] = set()
         self.inline_scripts: list[str] = []
         self.inline_styles: list[str] = []
         self._script = False
@@ -89,16 +90,16 @@ class PageParser(HTMLParser):
         rels = set(values.get("rel", "").lower().split())
         for attr in ("src", "poster", "data"):
             if values.get(attr):
-                self.resources.add(values[attr])
+                self.required_resources.add(values[attr])
         if tag == "link" and rels.intersection(LINK_REL_RESOURCES) and values.get("href"):
-            self.resources.add(values["href"])
+            self.required_resources.add(values["href"])
         if tag == "a" and values.get("href"):
-            self.resources.add(values["href"])
+            self.navigation.add(values["href"])
         if values.get("srcset"):
             for candidate in values["srcset"].split(","):
                 candidate = candidate.strip().split()
                 if candidate:
-                    self.resources.add(candidate[0])
+                    self.required_resources.add(candidate[0])
         if values.get("style"):
             self.inline_styles.append(values["style"])
         if tag == "script" and not values.get("src"):
@@ -158,7 +159,9 @@ def discover_precache_urls(site_root: Path) -> list[str]:
         parser.feed((site_root / page).read_text(encoding="utf-8"))
         inline_scripts.extend((page, item) for item in parser.inline_scripts)
         inline_styles.extend((page, item) for item in parser.inline_styles)
-        for reference in parser.resources:
+        for reference in parser.required_resources:
+            add_reference(reference, page, required=True)
+        for reference in parser.navigation:
             # Anchor links are navigation, not necessarily a required asset.
             add_reference(reference, page, required=False)
 
