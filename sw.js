@@ -24,7 +24,7 @@ const PRECACHE_URLS = [
   "./chapitre1/img/troisDroites.png",
   "./chapitre1/img/uneDroite.png",
   "./chapitre1/img/uneDroite_H.png",
-  "./chapitre2/img/ReLU.png",
+  "./chapitre2/img/reluRevue.png",
   "./chapitre2/img/cercleA12droites.png",
   "./chapitre2/img/derivable.png",
   "./chapitre2/img/derivable_4.png",
