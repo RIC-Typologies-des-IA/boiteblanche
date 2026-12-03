@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>✨ Comprendre le Générateur de Prénoms ONNX</title>
+        <link rel="stylesheet" href="/css/style.css" />
+
+
+    </head>
+    <body>
+        <div class="container">
+            <h1>✨ Comprendre en détail le générateur de prénoms</h1>
+            <div class="section" id="introduction">
+                <h2>GPT : Generative Pre-trained Transformer</h2>
+                <p>
+                    Derrière le générateur de prénoms français se trouve un
+                    modèle de type <strong>GPT miniature</strong>.
+                </p>
+                <b>Generative</b> (crée du contenu),
+                <b>Pre-trained</b> (entraîné sur de vastes jeux de données),
+                <b>Transformer</b> (réseau neuronal qui analyse le contexte
+                global d'une séquence.)
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SECTION 1: INTRODUCTION -->
+            <!-- ======================================== -->
+            <div class="section" id="introduction">
+                <h2>Principe</h2>
+
+           
+                    Données d'entraînement : ["Abel", "Achille", "Adam", ...] ↓
+                    [Apprentissage] ↓ Modèle entraîné → Génère : "Alix",
+                    "Amaury", "Alban"
+   
+
+                <p>
+                    Le modèle <strong>ne copie pas</strong> les prénoms
+                    existants, il <strong>apprend les motifs</strong> (quels
+                    caractères se suivent souvent, quelles longueurs sont
+                    courantes, etc.) et génère des combinaisons nouvelles mais
+                    réalistes.
+                </p>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SECTION 2: TOKENISATION -->
+            <!-- ======================================== -->
+            <div class="section" id="tokenisation">
+                <h2>🔤 La Tokenisation : Le Langage des Caractères</h2>
+
+                <div class="explanation">
+                    <h3>Qu'est-ce que la tokenisation ?</h3>
+                    <p>
+                        Avant de comprendre le modèle, il faut comprendre
+                        comment on <strong>représente le texte</strong> pour
+                        qu'un ordinateur puisse le traiter.
+                    </p>
+                    <p>
+                        Un ordinateur ne comprend pas les lettres directement.
+                        Il faut
+                        <strong>convertir chaque caractère en nombre</strong>.
+                    </p>
+                </div>
+
+                <div class="example">
+                    Mot : "Alex" → Caractères : ["A", "l", "e", "x"] → Indices :
+                    [26, 37, 30, 50] (chaque caractère a un numéro unique)
+                </div>
+
+                <div class="analogy">
+                    <p>
+                        ✨ <strong>Analogie :</strong> C'est comme si chaque
+                        lettre était un pixel d'une image. Pour décrire une
+                        image à un ordinateur, on donne la couleur de chaque
+                        pixel. Pour décrire du texte, on donne le numéro de
+                        chaque caractère.
+                    </p>
+                </div>
+
+                <h3>Le Vocabulaire</h3>
+                <p>
+                    Notre modèle utilise un vocabulaire de
+                    <strong>59 caractères</strong> :
+                </p>
+                <div class="example">
+                    Caractères : A-Z, a-z, ç, è, é, ë, î, ï, ô, [BOS] Taille
+                    vocabulaire : 59 (26 majuscules + 26 minuscules + 7
+                    accentués + 1 spécial)
+                </div>
+
+                <div class="explanation">
+                    <h3>BOS : Beginning Of Sequence</h3>
+                    <p>
+                        Le token <code>[BOS]</code> (indice 59) est un marqueur
+                        spécial qui indique
+                        <strong>le début d'un prénom</strong>.
+                    </p>
+                    <p>Exemple : "Adam" → [BOS, "A", "d", "a", "m", BOS]</p>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SECTION 3: ARCHITECTURE -->
+            <!-- ======================================== -->
+            <div class="section" id="architecture">
+                <h2>🏗️ L'Architecture du Modèle : Les Briques de Base</h2>
+
+                <p>
+                    Notre modèle est un <strong>Transformer miniature</strong>,
+                    inspiré de l'architecture GPT mais simplifié. Voici ses
+                    composants :
+                </p>
+
+                <!-- ======================== -->
+                <!-- Block Size -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>
+                        📏 block_size = 16
+                        <span class="importance importance-medium"
+                            >IMPORTANT</span
+                        >
+                    </h3>
+                    <p>
+                        C'est la <strong>longueur maximale</strong> qu'un prénom
+                        peut avoir dans notre modèle.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Pourquoi 16 ?</strong> La plupart des
+                            prénoms français ont moins de 16 caractères.
+                            "Aurélien" fait 8 caractères, "Montgéry" en fait 8
+                            aussi.
+                        </li>
+                        <li>
+                            <strong
+                                >Que se passe-t-il si un prénom est plus long
+                                ?</strong
+                            >
+                            Il est tronqué à 16 caractères.
+                        </li>
+                        <li>
+                            <strong>Analogie :</strong> C'est comme une règle de
+                            16 cm. On ne peut pas mesurer quelque chose de plus
+                            long.
+                        </li>
+                    </ul>
+
+                    <div class="example">
+                        Prénoms courts : "Léo" (3), "Emma" (4) → OK Prénoms
+                        moyens : "Aurélien" (8), "Christophe" (10) → OK Prénoms
+                        longs : "Montgéry-Théodore" (18) → Tronqué à 16
+                    </div>
+                </div>
+
+                <!-- ======================== -->
+                <!-- Embedding Dimension -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>
+                        📊 n_embd = 16
+                        <span class="importance importance-medium"
+                            >IMPORTANT</span
+                        >
+                    </h3>
+                    <p>
+                        C'est la <strong>taille du vecteur</strong> qui
+                        représente chaque caractère.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Qu'est-ce qu'un embedding ?</strong> C'est
+                            une représentation numérique d'un caractère. Au lieu
+                            d'avoir juste un numéro (comme 26 pour "a"), on a un
+                            <strong>vecteur de 16 nombres</strong>.
+                        </li>
+                        <li>
+                            <strong>Pourquoi des vecteurs ?</strong> Cela permet
+                            au modèle de capturer des
+                            <strong>relations</strong> entre les caractères. Par
+                            exemple, "é" et "e" peuvent avoir des vecteurs
+                            proches.
+                        </li>
+                        <li>
+                            <strong>Analogie :</strong> Imaginez chaque
+                            caractère comme un point dans un espace à 16
+                            dimensions. Les caractères similaires sont proches
+                            les uns des autres.
+                        </li>
+                    </ul>
+
+                    <div class="diagram">
+                        Caractère "A" → Embedding : [0.12, -0.45, 0.87, ...,
+                        0.33] (16 nombres) Caractère "a" → Embedding : [0.15,
+                        -0.42, 0.85, ..., 0.30] (proche de "A") Caractère "é" →
+                        Embedding : [0.10, -0.50, 0.90, ..., 0.28] (proche de
+                        "e")
+                    </div>
+                </div>
+
+                <!-- ======================== -->
+                <!-- Attention Heads -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>
+                        🎯 n_head = 4
+                        <span class="importance importance-medium"
+                            >IMPORTANT</span
+                        >
+                    </h3>
+                    <p>
+                        C'est le nombre de
+                        <strong>têtes d'attention</strong> dans chaque bloc
+                        Transformer.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Qu'est-ce que l'attention ?</strong> C'est
+                            un mécanisme qui permet au modèle de
+                            <strong>se concentrer</strong> sur les parties
+                            importantes du texte.
+                        </li>
+                        <li>
+                            <strong>Pourquoi plusieurs têtes ?</strong> Chaque
+                            tête apprend à détecter différents types de motifs.
+                            Une tête peut se concentrer sur les lettres
+                            initiales, une autre sur les suffixes, etc.
+                        </li>
+                        <li>
+                            <strong>Analogie :</strong> Imaginez lire un livre
+                            avec 4 amis. Chacun lit le même texte mais se
+                            concentre sur différents aspects (l'intrigue, les
+                            personnages, le style, les dialogues).
+                        </li>
+                    </ul>
+
+                    <div class="diagram">
+                        Prénom : "A L E X" Tête 1 : Se concentre sur les
+                        voyelles → [A, E] Tête 2 : Se concentre sur les
+                        consonnes → [L, X] Tête 3 : Se concentre sur la position
+                        → [1er, 2ème, 3ème, 4ème] Tête 4 : Se concentre sur les
+                        motifs → [AL, LE, EX]
+                    </div>
+                </div>
+
+                <!-- ======================== -->
+                <!-- Layers -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>
+                        🧱 n_layer = 1
+                        <span class="importance importance-medium"
+                            >IMPORTANT</span
+                        >
+                    </h3>
+                    <p>
+                        C'est le nombre de
+                        <strong>blocs Transformer</strong> empilés dans le
+                        modèle.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Qu'est-ce qu'un bloc Transformer ?</strong>
+                            C'est une unité de traitement qui applique
+                            l'attention puis un réseau de neurones simple (MLP).
+                        </li>
+                        <li>
+                            <strong>Pourquoi plusieurs couches ?</strong> Plus
+                            il y a de couches, plus le modèle peut apprendre des
+                            motifs complexes. Mais cela rend aussi le modèle
+                            plus lent et plus difficile à entraîner.
+                        </li>
+                        <li>
+                            <strong>Pourquoi seulement 1 couche ici ?</strong>
+                            Parce que c'est un modèle
+                            <strong>miniature</strong> pour générer des prénoms.
+                            Une seule couche suffit pour capturer les motifs
+                            nécessaires.
+                        </li>
+                        <li>
+                            <strong>Analogie :</strong> C'est comme filtrer de
+                            l'eau. Une couche = un filtre grossier. Plusieurs
+                            couches = des filtres de plus en plus fins.
+                        </li>
+                    </ul>
+
+                    <div class="diagram">
+                        Entrée : ["A", "l", "e", "x"] ↓ [Bloc Transformer 1] ↓
+                        Sortie : Prédiction du prochain caractère
+                    </div>
+                </div>
+
+                <!-- ======================== -->
+                <!-- Summary Table -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>📋 Récapitulatif de l'Architecture</h3>
+                    <table class="params-table">
+                        <tr>
+                            <th>Paramètre</th>
+                            <th>Valeur</th>
+                            <th>Description</th>
+                            <th>Impact</th>
+                        </tr>
+                        <tr>
+                            <td><code>block_size</code></td>
+                            <td>16</td>
+                            <td>Longueur max d'un prénom</td>
+                            <td>Limite la taille des prénoms générés</td>
+                        </tr>
+                        <tr>
+                            <td><code>n_embd</code></td>
+                            <td>16</td>
+                            <td>Taille des vecteurs d'embedding</td>
+                            <td>Capacité à représenter les caractères</td>
+                        </tr>
+                        <tr>
+                            <td><code>n_head</code></td>
+                            <td>4</td>
+                            <td>Nombre de têtes d'attention</td>
+                            <td>Capacité à analyser plusieurs motifs</td>
+                        </tr>
+                        <tr>
+                            <td><code>n_layer</code></td>
+                            <td>1</td>
+                            <td>Nombre de blocs Transformer</td>
+                            <td>Profondeur de l'analyse</td>
+                        </tr>
+                        <tr>
+                            <td><code>vocab_size</code></td>
+                            <td>59</td>
+                            <td>Nombre de caractères uniques</td>
+                            <td>Étendue des caractères gérés</td>
+                        </tr>
+                    </table>
+                    <p>
+                        <small
+                            >💡 <strong>Formule magique :</strong>
+                            <code
+                                >head_dim = n_embd // n_head = 16 // 4 = 4</code
+                            ></small
+                        >
+                    </p>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SECTION 4: TRAINING -->
+            <!-- ======================================== -->
+            <div class="section" id="training">
+                <h2>🏋️ L'Entraînement : Comment le Modèle Apprend</h2>
+
+                <div class="explanation">
+                    <h3>Les Données d'Entraînement</h3>
+                    <p>
+                        Notre modèle est entraîné sur
+                        <strong>420 prénoms français</strong>
+                    </p>
+                    <p>Exemples : Abel, Achille, Adam, Adolphe, Adrien, etc.</p>
+                </div>
+
+                <!-- ======================== -->
+                <!-- Steps / Epochs -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>
+                        🔄 num_steps = 25 000
+                        <span class="importance importance-high">CRUCIAL</span>
+                    </h3>
+                    <p>
+                        C'est le nombre d'<strong
+                            >itérations d'entraînement</strong
+                        >.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Qu'est-ce qu'une étape (step) ?</strong> À
+                            chaque étape, le modèle :
+                        </li>
+                        <ol>
+                            <li>Prend un prénom au hasard (ex: "Aurélien")</li>
+                            <li>Essaie de prédire chaque caractère suivant</li>
+                            <li>
+                                Calcule l'erreur entre sa prédiction et la
+                                réalité
+                            </li>
+                            <li>Corrige ses poids pour réduire cette erreur</li>
+                        </ol>
+                        <li>
+                            <strong>Pourquoi 25 000 ?</strong> C'est suffisant
+                            pour apprendre les motifs des prénoms courts. Avec
+                            420 prénoms, chaque prénom est vu environ
+                            <strong>60 fois</strong> (25 000 / 420 ≈ 60).
+                        </li>
+                        <li>
+                            <strong>Analogie :</strong> C'est comme répéter 25
+                            000 fois des exercices de dictée.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ======================== -->
+                <!-- Loss -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>
+                        📉 La Fonction de Perte (Loss)
+                        <span class="importance importance-high">CRUCIAL</span>
+                    </h3>
+                    <p>
+                        La <strong>perte</strong> mesure à quel point le modèle
+                        se trompe. Plus la perte est basse, mieux c'est !
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Type de perte :</strong>
+                            <code>Cross-Entropy</code> (entropie croisée)
+                        </li>
+                        <li>
+                            <strong>Qu'est-ce que ça mesure ?</strong> La
+                            différence entre les probabilités prédites par le
+                            modèle et la réalité.
+                        </li>
+                        <li>
+                            <strong>Exemple :</strong> Si le modèle prédit "A"
+                            avec 80% de confiance mais que la réponse est "B",
+                            la perte sera élevée.
+                        </li>
+                        <li>
+                            <strong>Évolution :</strong> Pendant l'entraînement,
+                            la perte diminue progressivement.
+                        </li>
+                    </ul>
+
+                    <div class="diagram">
+                        Début entraînement : Prénom : "Adam" Loss : 2.3456 ❌
+                        (beaucoup d'erreurs) Après 5 000 steps : Loss : 0.8765
+                        ✅ (moins d'erreurs) Après 25 000 steps : Loss : 0.4567
+                        ✅✅ (très bon !)
+                    </div>
+
+                    <div class="analogy">
+                        <p>
+                            ✨ <strong>Analogie :</strong> Imaginez un étudiant
+                            qui fait des exercices. Au début, il a beaucoup de
+                            mauvaises notes (perte élevée). Plus il s'entraîne,
+                            plus ses notes s'améliorent (perte diminue).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ======================== -->
+                <!-- Learning Rate -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>
+                        🎚️ learning_rate = 0.001
+                        <span class="importance importance-high">CRUCIAL</span>
+                    </h3>
+                    <p>
+                        C'est la <strong>taille des pas</strong> que le modèle
+                        fait pour corriger ses erreurs.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Trop grand (ex: 0.1) :</strong> Le modèle
+                            "saute" autour de la bonne solution sans jamais
+                            l'atteindre (instable).
+                        </li>
+                        <li>
+                            <strong>Trop petit (ex: 0.00001) :</strong> Le
+                            modèle avance trop lentement (convergence très
+                            lente).
+                        </li>
+                        <li>
+                            <strong>Juste (ex: 0.001) :</strong> Le modèle
+                            converge progressivement vers la bonne solution.
+                        </li>
+                        <li>
+                            <strong>Analogie :</strong> C'est comme marche en
+                            montagne. Un pas trop grand = vous dépassez le
+                            sommet. Un pas trop petit = vous mettez des heures à
+                            arriver.
+                        </li>
+                    </ul>
+
+                    <div class="formula">
+                        poids = poids - learning_rate × gradient
+                    </div>
+                    <p>
+                        <small
+                            >Formule de mise à jour des poids. Le
+                            <code>gradient</code> indique la direction de la
+                            plus forte augmentation de la perte.</small
+                        >
+                    </p>
+                </div>
+
+                <!-- ======================== -->
+                <!-- Optimizer -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>🤖 Optimizer = Adam</h3>
+                    <p>
+                        <strong>Adam</strong> (Adaptive Moment Estimation) est
+                        l'algorithme utilisé pour ajuster les poids du modèle.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Pourquoi Adam ?</strong> Il adapte
+                            automatiquement le <code>learning_rate</code> pour
+                            chaque poids, ce qui accélère la convergence.
+                        </li>
+                        <li>
+                            <strong>Analogie :</strong> Adam est comme un coach
+                            intelligent qui ajuste l'intensité de l'entraînement
+                            pour chaque muscle.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SECTION 5: GENERATION -->
+            <!-- ======================================== -->
+            <div class="section" id="generation">
+                <h2>🎨 La Génération : Comment le Modèle Crée</h2>
+
+                <div class="explanation">
+                    <h3>Le Processus de Génération</h3>
+                    <p>
+                        Une fois entraîné, le modèle peut
+                        <strong>générer</strong> de nouveaux prénoms. Voici
+                        comment :
+                    </p>
+
+                    <ol>
+                        <li>
+                            <strong>Début :</strong> Le modèle commence avec le
+                            token <code>[BOS]</code> (début de séquence).
+                        </li>
+                        <li>
+                            <strong>Prédiction :</strong> Il prédit le caractère
+                            suivant avec une probabilité pour chaque caractère
+                            du vocabulaire.
+                        </li>
+                        <li>
+                            <strong>Échantillonnage :</strong> On choisit un
+                            caractère aléatoirement, pondéré par ses
+                            probabilités.
+                        </li>
+                        <li>
+                            <strong>Répétition :</strong> On ajoute ce caractère
+                            à la séquence et on répète le processus.
+                        </li>
+                        <li>
+                            <strong>Fin :</strong> La génération s'arrête si on
+                            atteint <code>block_size</code> ou si on prédit
+                            <code>[BOS]</code> à nouveau.
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- ======================== -->
+                <!-- Temperature -->
+                <!-- ======================== -->
+                <div class="explanation">
+                    <h3>
+                        🌡️ Température (temperature)
+                        <span class="importance importance-high">CRUCIAL</span>
+                    </h3>
+                    <p>
+                        La <strong>température</strong> contrôle le degré de
+                        <strong>créativité</strong> du modèle.
+                    </p>
+
+                    <table class="params-table">
+                        <tr>
+                            <th>Température</th>
+                            <th>Comportement</th>
+                            <th>Exemple de sortie</th>
+                        </tr>
+                        <tr>
+                            <td>0.1 - 0.3</td>
+                            <td>Déterministe (très prévisible)</td>
+                            <td>Alexandre, Emma, Lucas</td>
+                        </tr>
+                        <tr>
+                            <td>0.4 - 0.7</td>
+                            <td>Équilibré (bon compromis)</td>
+                            <td>Alix, Maëlys, Théo</td>
+                        </tr>
+                        <tr>
+                            <td>0.8 - 1.5</td>
+                            <td>Créatif (plus aléatoire)</td>
+                            <td>Zéphyr, Aylin, Orlan</td>
+                        </tr>
+                        <tr>
+                            <td>1.5+</td>
+                            <td>Très créatif (peu réaliste)</td>
+                            <td>Qxzt, Bmwk, Zzzz</td>
+                        </tr>
+                    </table>
+
+                    <div class="diagram">
+                        Température basse (0.3) : [BOS] → A (90%) → l (85%) → e
+                        (80%) → x (75%) → [BOS] Résultat : "Alex" Température
+                        haute (1.0) : [BOS] → A (30%) → z (25%) → é (20%) → l
+                        (15%) → [BOS] Résultat : "Azél" (plus original)
+                    </div>
+
+                    <div class="formula">
+                        probabilities = softmax(logits / temperature)
+                    </div>
+                    <p>
+                        <small
+                            >Plus la température est élevée, plus la
+                            distribution de probabilités est "aplatie", ce qui
+                            donne plus de chances aux caractères moins
+                            probables.</small
+                        >
+                    </p>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SECTION 6: INFERENCE -->
+            <!-- ======================================== -->
+            <div class="section" id="inference">
+                <h2>🔍 L'Inférence : De l'Entraînement à la Génération</h2>
+
+                <div class="explanation">
+                    <h3>La Différence entre Entraînement et Génération</h3>
+                    <table class="params-table">
+                        <tr>
+                            <th></th>
+                            <th>Entraînement</th>
+                            <th>Génération (Inférence)</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Objectif</strong></td>
+                            <td>Apprendre les motifs</td>
+                            <td>Créer de nouveaux prénoms</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Données</strong></td>
+                            <td>Prénoms réels</td>
+                            <td>Aucune (le modèle génère)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mise à jour des poids</strong></td>
+                            <td>Oui (le modèle apprend)</td>
+                            <td>Non (le modèle est figé)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Calcul de la perte</strong></td>
+                            <td>Oui (pour corriger)</td>
+                            <td>Non</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Température</strong></td>
+                            <td>Non applicable</td>
+                            <td>Contrôle la créativité</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="explanation">
+                    <h3>Exemple Complet de Génération</h3>
+                    <p>
+                        <strong>Étape 1 :</strong> On commence avec
+                        <code>[BOS]</code>
+                    </p>
+                    <div class="diagram">
+                        Entrée : [BOS] Sortie : [A:0.3, l:0.2, e:0.15, x:0.1,
+                        ...] Token choisi : "A" (aléatoire selon les
+                        probabilités)
+                    </div>
+
+                    <p>
+                        <strong>Étape 2 :</strong> On ajoute "A" et on prédit le
+                        suivant
+                    </p>
+                    <div class="diagram">
+                        Entrée : [BOS, A] Sortie : [l:0.4, L:0.3, d:0.15, ...]
+                        Token choisi : "l"
+                    </div>
+
+                    <p><strong>Étape 3 :</strong> On continue...</p>
+                    <div class="diagram">
+                        Entrée : [BOS, A, l] Sortie : [e:0.5, a:0.2, i:0.15,
+                        ...] Token choisi : "e" Entrée : [BOS, A, l, e] Sortie :
+                        [x:0.4, e:0.2, a:0.15, ...] Token choisi : "x" Entrée :
+                        [BOS, A, l, e, x] Sortie : [BOS:0.6, n:0.2, ...] Token
+                        choisi : BOS → FIN Résultat final : "Alex"
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SECTION 7: SUMMARY -->
+            <!-- ======================================== -->
+            <div class="section" id="summary">
+                <h2>📌 Résumé : Tout ce qu'il faut retenir</h2>
+
+                <div class="explanation">
+                    <h3>Les 5 Concepts Clés</h3>
+                    <ol>
+                        <li>
+                            <strong>Tokenisation :</strong> Convertir le texte
+                            en nombres que l'ordinateur comprend.
+                        </li>
+                        <li>
+                            <strong>Embeddings :</strong> Représenter chaque
+                            caractère par un vecteur de nombres.
+                        </li>
+                        <li>
+                            <strong>Attention :</strong> Permettre au modèle de
+                            se concentrer sur les parties importantes.
+                        </li>
+                        <li>
+                            <strong>Entraînement :</strong> Apprendre à prédire
+                            le prochain caractère à partir des précédents.
+                        </li>
+                        <li>
+                            <strong>Génération :</strong> Créer de nouveaux
+                            prénoms en prédisant caractère par caractère.
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="quote">
+                    <p>
+                        "Les modèles de langage comme celui-ci ne
+                        <strong>comprennent</strong> pas vraiment le texte. Ils
+                        <strong>apprennent des motifs</strong> dans les données
+                        et les reproduisent de manière statistique."
+                    </p>
+                </div>
+
+                <div class="explanation">
+                    <h3>Pour Aller Plus Loin</h3>
+                    <ul>
+                        <li>
+                            <a
+                                href="https://github.com/ml-explore/mlx"
+                                target="_blank"
+                                >MLX - Machine Learning for Apple Silicon</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://jalammar.github.io/illustrated-transformer/"
+                                target="_blank"
+                                >The Illustrated Transformer (en anglais)</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://huggingface.co/learn/nlp-course/fr/"
+                                target="_blank"
+                                >Cours NLP par Hugging Face (en français)</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://onnx.ai/onnx/intro.html"
+                                target="_blank"
+                                >Documentation ONNX</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                style="
+                    text-align: center;
+                    margin-top: 40px;
+                    color: #888;
+                    font-size: 14px;
+                "
+            >
+                <p>
+                    Créé pour le projet de génération de prénoms français | Juin
+                    2025
+                </p>
+            </div>
+        </div>
+
+        <div class="nav">
+            <h3 style="margin-bottom: 10px; color: var(--primary)">Sommaire</h3>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#tokenisation">Tokenisation</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#training">Entraînement</a></li>
+                <li><a href="#generation">Génération</a></li>
+                <li><a href="#inference">Inférence</a></li>
+                <li><a href="#summary">Résumé</a></li>
+            </ul>
+        </div>
+    </body>
+</html>

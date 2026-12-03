@@ -67,11 +67,11 @@
                     Exemple de combinaison de perceptrons: détecter une figure
                     convexe dans l'espace
                 </h4>
-                <table
+                <table class="activation-table">
                     style="
+                    align: center;
                         border-collapse: collapse;
                         border: none;
-                        max-width: 800px;
                     "
                 >
                     <tr>
@@ -86,10 +86,11 @@
                             >
                         </td>
                         <td>
+                            <br>
                             <p>
                                 On peut cibler toute figure convexe à l'aide de
                                 multiples droites
-                                <br />
+                             
                                 issues d'autant de perceptrons.
                             </p>
                             <p>
@@ -130,6 +131,7 @@
                     Ce réseau de neurones peut se construire avec des
                     perceptrons en fixant les poids manuellement.
                 </p>
+
                 <code>
                     Pour faire le <i>ET</i> de l'exemple du disque: à la sortie mettre tous
                     les poids w<sub>i</sub> à 1 et le biais b à -11.5: <br />
@@ -318,7 +320,7 @@
                 <div class="center">
                     <img
                         src="img/softmax.png"
-                        width="700"
+                        width="900"
                         alt="Courbe du softmax : amplification des différences entre scores"
                     />
                     <p>

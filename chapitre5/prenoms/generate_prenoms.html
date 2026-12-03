@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin">
+    <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp">
+    <title>Générateur de prénoms ONNX</title>
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.0/dist/ort.min.js"></script>
+    <script>
+        // ==================== CONFIGURATION ONNX RUNTIME ====================
+        if (typeof ort !== 'undefined') {
+            ort.env.debug = false;
+            ort.env.wasm.numThreads = 1;
+            ort.env.wasm.simd = false;
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { color: #333; border-bottom: 2px solid #007acc; padding-bottom: 10px; }
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .control-group { margin-bottom: 15px; }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background: #007acc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        button:hover:not(:disabled) { background: #005ba1; }
+        #trainBtn { background: #f4a536; }
+        #trainBtn:hover { background: #d3532f; }
+        #sourceBtn { background: #4caf50; }
+        #sourceBtn:hover { background: #388e3c; }
+        #results {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            min-height: 100px;
+        }
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .name-item {
+            background: #e8f4fd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+            color: #1976d2;
+            border: 1px solid #bbdefb;
+        }
+        .source-item {
+            background: #e8f5e8;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+        .status { color: #666; font-style: italic; }
+        .error { color: #f44336; font-weight: 500; }
+        .info {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #1976d2;
+        }
+        .loading {
+            color: #1976d2;
+            font-weight: 500;
+        }
+        .source-header {
+            color: #2e7d32;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌐 Générateur de prénoms ONNX</h1>
+    
+    <div class="info">
+        <b>ONNX = Open Neural Network Exchange</b> (Échange Ouvert de Réseaux de Neurones): <br>
+        ( format de fichier open source pour partager des modèles d'intelligence artificielle.)
+<br>
+       <b> ⚡ Un modèle ONNX entraîné précédemment  a été chargé au démarrage pour l'utiliser ici en inférence.</b>
+        
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="temperature"><br>🌡️ Température (0.1 - 0.3 = déterministe, 0.4 - 0.7 = Équilibré , 0.8 - 1.5 = Créatif, 1.5+ = peu réaliste)</label>
+
+
+
+            <input type="number" id="temperature" value="0.6" min="0.1" max="2.0" step="0.1">
+        </div>
+
+        <div class="control-group">
+            <label for="count">🔢 Nombre de prénoms à générer</label>
+            <input type="number" id="count" value="30" min="1" max="100">
+        </div>
+
+        <button id="generateBtn" disabled>Générer</button>
+        <button id="sourceBtn" disabled>Voir la source d'entraînement</button>
+        <button id="trainBtn">Comprendre en détail</button> 
+  
+    </div>
+
+    <div id="results">
+        <p class="status loading">Chargement du modèle en cours...</p>
+    </div>
+
+    <script>
+        // ==================== VOCABULAIRE EMBARQUÉ ====================
+        const EMBEDDED_VOCAB = {
+            stoi: {
+                "A": 0, "B": 1, "C": 2, "D": 3, "E": 4, "F": 5, "G": 6, "H": 7, "I": 8, "J": 9,
+                "K": 10, "L": 11, "M": 12, "N": 13, "O": 14, "P": 15, "Q": 16, "R": 17, "S": 18, "T": 19,
+                "U": 20, "V": 21, "W": 22, "X": 23, "Y": 24, "Z": 25,
+                "a": 26, "b": 27, "c": 28, "d": 29, "e": 30, "f": 31, "g": 32, "h": 33, "i": 34, "j": 35,
+                "k": 36, "l": 37, "m": 38, "n": 39, "o": 40, "p": 41, "q": 42, "r": 43, "s": 44, "t": 45,
+                "u": 46, "v": 47, "w": 48, "x": 49, "y": 50, "z": 51,
+                "ç": 52, "è": 53, "é": 54, "ë": 55, "î": 56, "ï": 57, "ô": 58
+            },
+            itos: {
+                0: "A", 1: "B", 2: "C", 3: "D", 4: "E", 5: "F", 6: "G", 7: "H", 8: "I", 9: "J",
+                10: "K", 11: "L", 12: "M", 13: "N", 14: "O", 15: "P", 16: "Q", 17: "R", 18: "S", 19: "T",
+                20: "U", 21: "V", 22: "W", 23: "X", 24: "Y", 25: "Z",
+                26: "a", 27: "b", 28: "c", 29: "d", 30: "e", 31: "f", 32: "g", 33: "h", 34: "i", 35: "j",
+                36: "k", 37: "l", 38: "m", 39: "n", 40: "o", 41: "p", 42: "q", 43: "r", 44: "s", 45: "t",
+                46: "u", 47: "v", 48: "w", 49: "x", 50: "y", 51: "z",
+                52: "ç", 53: "è", 54: "é", 55: "ë", 56: "î", 57: "ï", 58: "ô"
+            },
+            BOS: 59,
+            block_size: 16,
+            vocab_size: 60
+        };
+
+        // ==================== SOURCE D'ENTRAÎNEMENT (frenchInput.txt) ====================
+        const TRAINING_SOURCE = [
+            "Abel", "Achille", "Adam", "Adolphe", "Adrien", "Aimable", "Aimé", "Alain", "Alan", "Alban",
+            "Albert", "Albin", "Alex", "Alexandre", "Alexis", "Alfred", "Aliaume", "Alix", "Aloïs", "Alphonse",
+            "Amaury", "Ambroise", "Amédée", "Amour", "Ananie", "Anastase", "Anatole", "André", "Andréa", "Ange",
+            "Anicet", "Anselme", "Antelme", "Anthelme", "Anthony", "Antoine", "Antonin", "Apollinaire", "Ariel", "Aristide",
+            "Armand", "Armel", "Arnaud", "Arsène", "Arthur", "Aubin", "Auguste", "Augustin", "Aurélien", "Axel",
+            "Aymard", "Aymeric", "Balthazar", "Baptiste", "Baptistin", "Barnabé", "Barnard", "Barthélémy", "Basile", "Bastien",
+            "Baudouin", "Benjamin", "Benoît", "Bérenger", "Bernard", "Bernardin", "Bertrand", "Bienvenu", "Blaise", "Boris",
+            "Briac", "Brice", "Bruno", "Calixte", "Camille", "Casimir", "Cédric", "Céleste", "Célestin", "César",
+            "Charles", "Charlie", "Christian", "Christophe", "Claude", "Clément", "Clovis", "Colin", "Côme", "Constant",
+            "Constantin", "Corentin", "Crépin", "Cyprien", "Cyril", "Cyrille", "Damien", "Daniel", "Dany", "David",
+            "Davy", "Denis", "Désiré", "Didier", "Dimitri", "Dominique", "Donald", "Donatien", "Dorian", "Eden",
+            "Edgar", "Edgard", "Edmond", "Edouard", "Elias", "Elie", "Eloi", "Emile", "Emilien", "Emmanuel",
+            "Eric", "Ernest", "Erwan", "Erwann", "Etienne", "Eudes", "Eugène", "Evrard", "Fabien", "Fabrice",
+            "Faustin", "Félicien", "Félix", "Ferdinand", "Fernand", "Fiacre", "Fidèle", "Firmin", "Flavien", "Florent",
+            "Florentin", "Florian", "Floribert", "Fortuné", "Francis", "Franck", "François", "Frédéric", "Fulbert",
+            "Gabin", "Gabriel", "Gaël", "Gaétan", "Gaëtan", "Gaspard", "Gaston", "Gatien", "Gauthier", "Gautier",
+            "Geoffroy", "Georges", "Gérald", "Gérard", "Géraud", "Germain", "Gervais", "Ghislain", "Gilbert", "Gildas",
+            "Gilles", "Godefroy", "Goeffrey", "Gontran", "Gonzague", "Gratien", "Grégoire", "Gregory", "Guénolé",
+            "Guilain", "Guilem", "Guillaume", "Gustave", "Guy", "Guylain", "Gwenaël", "Gwendal", "Habib", "Hadrien",
+            "Hector", "Henri", "Herbert", "Hercule", "Hermann", "Hervé", "Hippolythe", "Honoré", "Honorin",
+            "Horace", "Hubert", "Hugo", "Hugues", "Hyacinthe", "Ignace", "Igor", "Isidore", "Ismaël", "Jacky",
+            "Jacob", "Jacques", "Jean", "Jérémie", "Jérémy", "Jérôme", "Joachim", "Jocelyn", "Joël", "Johan",
+            "Jonas", "Jonathan", "Jordan", "José", "Joseph", "Joshua", "Josselin", "Josué", "Judicaël", "Jules",
+            "Julian", "Julien", "Juste", "Justin", "Kévin", "Lambert", "Lancelot", "Landry", "Laurent", "Lazare",
+            "Léandre", "Léger", "Léo", "Léon", "Léonard", "Léonce", "Léopold", "Lilian", "Lionel", "Loan",
+            "Loïc", "Loïck", "Loris", "Louis", "Louison", "Loup", "Luc", "Luca", "Lucas", "Lucien",
+            "Ludovic", "Maël", "Mahé", "Maixent", "Malo", "Manuel", "Marc", "Marceau", "Marcel", "Marcelin",
+            "Marcellin", "Marin", "Marius", "Martial", "Martin", "Martinien", "Matéo", "Mathéo", "Mathias",
+            "Mathieu", "Mathis", "Mathurin", "Mathys", "Mattéo", "Matthias", "Matthieu", "Maurice", "Maxence",
+            "Maxime", "Maximilien", "Médard", "Melchior", "Merlin", "Michael", "Michel", "Milo", "Modeste",
+            "Morgan", "Naël", "Narcisse", "Nathan", "Nathanaël", "Nestor", "Nicolas", "Noa", "Noah", "Noé",
+            "Noël", "Norbert", "Octave", "Octavien", "Odilon", "Olivier", "Omer", "Oscar", "Pacôme", "Parfait",
+            "Pascal", "Patrice", "Patrick", "Paul", "Paulin", "Perceval", "Philémon", "Philibert", "Philippe",
+            "Pierre", "Pierrick", "Prosper", "Quentin", "Rafaël", "Raoul", "Raphaël", "Raymond", "Réginald",
+            "Régis", "Rémi", "Rémy", "Renaud", "René", "Reynald", "Richard", "Robert", "Robin", "Rodolphe",
+            "Rodrigue", "Roger", "Roland", "Romain", "Romaric", "Roméo", "Romuald", "Ronan", "Sacha", "Salomon",
+            "Sam", "Sami", "Samson", "Samuel", "Samy", "Sasha", "Saturnin", "Sébastien", "Séraphin", "Serge",
+            "Séverin", "Sidoine", "Siméon", "Simon", "Sixte", "Stanislas", "Stéphane", "Sylvain", "Sylvère",
+            "Sylvestre", "Tancrède", "Tanguy", "Théo", "Théodore", "Théophane", "Théophile", "Thibaud", "Thibaut",
+            "Thierry", "Thilbault", "Thomas", "Tibère", "Timéo", "Timothé", "Timothée", "Titouan", "Tristan",
+            "Tyméo", "Ulrich", "Ulysse", "Urbain", "Uriel", "Valentin", "Valère", "Valérien", "Valéry",
+            "Valmont", "Venceslas", "Vianney", "Victor", "Victorien", "Vincent", "Virgile", "Vivien", "Wilfrid",
+            "William", "Xavier", "Yaël", "Yanis", "Yann", "Yannick", "Yohan", "Yves", "Yvon", "Yvonnick",
+            "Zacharie", "Zéphirin", "Zoé"
+        ];
+
+        // ==================== UTILITAIRES ====================
+        
+        function softmax(logits, temperature = 1.0) {
+            logits = logits.map(x => x / temperature);
+            const maxLogit = Math.max(...logits);
+            const exps = logits.map(x => Math.exp(x - maxLogit));
+            const sum = exps.reduce((a, b) => a + b, 0);
+            if (sum === 0) {
+                return logits.map(() => 1 / logits.length);
+            }
+            return exps.map(x => x / sum);
+        }
+
+        function randomChoice(probs) {
+            const rand = Math.random();
+            let cumulative = 0;
+            for (let i = 0; i < probs.length; i++) {
+                cumulative += probs[i];
+                if (rand <= cumulative) {
+                    return i;
+                }
+            }
+            return probs.length - 1;
+        }
+
+        // ==================== AFFICHAGE ====================
+        
+        function showStatus(message, isError = false) {
+            resultsDiv.innerHTML = `<p class="${isError ? 'error' : 'status'}">${message}</p>`;
+        }
+
+        function showResults(names, isSource = false) {
+            const itemClass = isSource ? 'source-item' : 'name-item';
+            const headerText = isSource ? '📚 Source d\'entraînement' : '✨ Prénoms générés';
+            const count = names.length;
+            
+            const html = `<p class="source-header">${headerText}: ${count} prénoms</p>
+                          <div class="names-grid">
+                              ${names.map(name => `<div class="${itemClass}">${name}</div>`).join('')}
+                          </div>`;
+            resultsDiv.innerHTML = html;
+        }
+
+        // ==================== GÉNÉRATEUR ONNX ====================
+        
+        class GPTONNXGenerator {
+            constructor(session, vocab, temperature = 0.6, blockSize = 16) {
+                this.session = session;
+                this.stoi = vocab.stoi;
+                this.itos = Object.entries(vocab.itos).reduce((acc, [k, v]) => {
+                    acc[parseInt(k, 10)] = v;
+                    return acc;
+                }, {});
+                this.BOS = parseInt(vocab.BOS, 10);
+                this.block_size = blockSize;
+                this.temperature = temperature;
+            }
+
+            async generateName() {
+                let idx = new ort.Tensor('int64', [this.BOS], [1, 1]);
+                const sample = [];
+
+                for (let i = 0; i < this.block_size; i++) {
+                    const input = { input: idx };
+                    const results = await this.session.run(input);
+                    
+                    const outputName = Object.keys(results)[0];
+                    const outputTensor = results[outputName];
+                    
+                    const shape = outputTensor.dims;
+                    const lastTokenOffset = (shape[1] - 1) * shape[2];
+                    const logits = Array.from(outputTensor.data).slice(lastTokenOffset, lastTokenOffset + shape[2]);
+
+                    const probs = softmax(logits, this.temperature);
+                    const token = randomChoice(probs);
+
+                    if (token === this.BOS) break;
+
+                    sample.push(this.itos[token]);
+
+                    const currentData = Array.from(idx.data);
+                    currentData.push(token);
+                    idx = new ort.Tensor('int64', currentData, [1, currentData.length]);
+                }
+
+                return sample.join('');
+            }
+
+            async generate(count = 1) {
+                const names = [];
+                for (let i = 0; i < count; i++) {
+                    names.push(await this.generateName());
+                }
+                return names;
+            }
+        }
+
+        // ==================== GESTION DE L'INTERFACE ====================
+
+        let ortSession = null;
+        let currentVocab = EMBEDDED_VOCAB;
+
+        const generateBtn = document.getElementById('generateBtn');
+        const sourceBtn = document.getElementById('sourceBtn');
+        const trainBtn = document.getElementById('trainBtn');
+        const resultsDiv = document.getElementById('results');
+
+        // ==================== CHARGEMENT AUTOMATIQUE ====================
+        
+        async function loadDefaultModel() {
+            showStatus('🔄 Chargement du modèle gpt_prenoms_all_in_one.onnx...');
+            generateBtn.disabled = true;
+            sourceBtn.disabled = true;
+
+            try {
+                const response = await fetch('gpt_prenoms_all_in_one.onnx');
+                if (!response.ok) {
+                    throw new Error(`Fichier non trouvé (HTTP ${response.status})`);
+                }
+                
+                const arrayBuffer = await response.arrayBuffer();
+                const sessionOptions = {
+                    wasm: {
+                        numThreads: 1,
+                        simd: false
+                    }
+                };
+                
+                ortSession = await ort.InferenceSession.create(arrayBuffer, sessionOptions);
+                currentVocab = EMBEDDED_VOCAB;
+                generateBtn.disabled = false;
+                sourceBtn.disabled = false;
+                showStatus('✅ Modèle chargé avec succès. Cliquez sur "Générer" ou "Voir la source d\'entraînement".');
+            } catch (err) {
+                console.error('Erreur de chargement:', err);
+                ortSession = null;
+                generateBtn.disabled = true;
+                sourceBtn.disabled = true;
+                showStatus(`❌ Erreur: ${err.message}. Utilisez python server.py pour tester localement.`, true);
+            }
+        }
+
+        generateBtn.addEventListener('click', async () => {
+            if (!ortSession) {
+                showStatus('❌ Modèle non chargé.', true);
+                return;
+            }
+
+            const temperature = parseFloat(document.getElementById('temperature').value);
+            const count = parseInt(document.getElementById('count').value);
+
+            showStatus(`Génération de ${count} prénoms (température: ${temperature})...`);
+            generateBtn.disabled = true;
+
+            try {
+                const generator = new GPTONNXGenerator(
+                    ortSession,
+                    currentVocab,
+                    temperature,
+                    currentVocab.block_size || 16
+                );
+
+                const names = await generator.generate(count);
+                showResults(names, false);
+            } catch (err) {
+                console.error('Erreur de génération:', err);
+                showStatus(`❌ Erreur: ${err.message || String(err)}`, true);
+            } finally {
+                generateBtn.disabled = false;
+            }
+        });
+
+        sourceBtn.addEventListener('click', () => {
+            showResults(TRAINING_SOURCE, true);
+        });
+
+
+        trainBtn.addEventListener('click', () => {
+             window.location.href = "explication.html";
+        });
+
+
+        // ==================== INITIALISATION ====================
+        
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (typeof ort === 'undefined') {
+                showStatus('❌ ONNX Runtime Web non chargé. Vérifiez votre connexion internet.', true);
+                return;
+            }
+            await loadDefaultModel();
+        });
+    </script>
+</body>
+</html>

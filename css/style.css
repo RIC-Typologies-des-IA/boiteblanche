@@ -31,6 +31,7 @@
     --color-green-dark: #2e7d32;
     --color-orange: #FF9800;
     --color-orange-light: #ff9800;
+    --color-orange-medium: #ffb74d;
     --color-orange-lighter: #fff3cd;
     --color-orange-dark: #ffc107;
     --color-orange-darker: #f39c12;
@@ -187,12 +188,22 @@ strong {
 }
 
 /* Code */
-code {
+codeOLD {
     font-family: var(--font-monospace);
-    background-color: var(--color-gray-lighter);
-    padding: 2px 6px;
+    background-color: var(--color-gray-light);
+    padding: 1px 2px;
     border-radius: var(--border-radius-sm);
     font-size: 1.0em;
+}
+code {
+    font-family: var(--font-monospace);
+    color: black;
+    background-color: var(--color-gray-light);
+    padding: 1px 2px;
+    border-radius: var(--border-radius-sm);
+    font-size: 1.0em;
+    line-height: 1.0; /* <-- Supprime l'interligne excessif */
+    display: inline-block; /* <-- Assure que le fond couvre toute la ligne */
 }
 
 /* Links */
@@ -628,7 +639,7 @@ th {
 
 
 .infoTP {
-    background: linear-gradient(135deg, var(--color-orange-lighter), var(--color-orange-lighter));
+    background: linear-gradient(135deg, var(--color-orange-medium), var(--color-orange-lighter));
     padding: var(--spacing-xs);
     border-left: 2px solid var(--color-orange-dark);
     margin: var(--spacing-xs) 0;
