@@ -1226,7 +1226,7 @@ function showStatus(elementId, message, type) {
 // ========================================================================
 
 // Afficher la description du réseau au chargement
-document.getElementById('networkCode').textContent = `
+//document.getElementById('networkCode').textContent = ` 
 // Réseau MLP 2-H-3 pour classification RGB
 // - Entrée: 2 neurones (x, y) normalisés dans [0, 1]
 // - Cachée: H neurones avec activation ReLU (12 par défaut)
@@ -1244,7 +1244,7 @@ document.getElementById('networkCode').textContent = `
 // Architecture:
 //   forward(x, y) → hidden[H] → output[3]
 //   backward() → mise à jour des poids avec Adam
-`;
+//`;
 
 // Log de démarrage
 console.log('Feux tricolores RGB - Network loaded successfully!');
