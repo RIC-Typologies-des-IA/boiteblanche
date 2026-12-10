@@ -56,15 +56,15 @@
       <!-- TOKENISATION -->
       <!-- ======================================================== -->
       <div class="section">
-        <h1>Tokenisation</h1>
-        <h2>Le corpus de textes</h2>
+        <h2>Tokenisation</h2>
+        <h3>Le corpus de textes</h3>
         <img class="infoTP" src="img/corpus.png" alt="Corpus de textes" height="100" /><br />
         Les modèles de langage sont entraînés sur d’immenses corpus de textes, souvent issus du web, de livres, d’articles scientifiques, de
         forums, etc. <br />
         Ces corpus contiennent des <b>milliards de mots et phrases</b>, offrant une diversité linguistique et contextuelle. <br />
         L’objectif est d’exposer le modèle à une variété de structures grammaticales, de styles d’écriture et de connaissances générales.
 
-        <h2>La tokenisation : découper le texte en unités de base ou <span class="keyword">tokens</span></h2>
+        <h3>La tokenisation : découper le texte en unités de base ou <span class="keyword">tokens</span></h3>
 
         <p>
           Un <span class="keyword">tokenizer</span> (ou algorithme de tokenisation) parcourt le corpus pour identifier des unités de base
@@ -131,15 +131,16 @@
       </div>
       <div class="section token-section-gold">
         <h3>
-          Illustration simplifiée sur un corpus
+          Illustration avec une
           <em>liste de prénoms</em>
         </h3>
 
-        Pour ce cas, on n'utilise pas un découpage en sous-mots, mais une tokenisation <b>en caractères</b>. <br />
-        Le token spécial <em>[BOS]</em> signalera le début et la fin d'une séquence qui pourra contenir jusqu'à 12 lettres. <br />
+        Pour ce cas simple, on n'utilise pas un découpage en sous-mots, mais une tokenisation <b>en caractères</b>. <br />
+        Le token spécial <em>[BOS]</em> signalera le début et la fin d'une séquence (de 12 lettres maximum, un choix). <br />
 
         Le modèle sera entraîné pour prédire
-        <b>le token suivant</b> ( la lettre suivante) dans la séquence, en utilisant les tokens précédents comme contexte.
+        <b>le token suivant</b> ( la lettre suivante) dans la séquence, en utilisant les tokens précédents comme contexte. <br />Il pourra,
+        à l'inférence, proposer de nouveaux prénoms en s'appuyant sur sce mécanisme.
 
         <table class="infoTP">
           <tr>
@@ -200,8 +201,8 @@
       <hr />
 
       <div class="section">
-        <h1>Représentations vectorielles</h1>
-        <h2>L'embedding : de la grammaire à la géométrie </h2>
+        <h2>Représentations vectorielles</h2>
+        <h3>L'embedding : de la grammaire à la géométrie </h3>
         <p>
           Il est impossible pour un modèle de langage de traiter directement des tokens sous forme de nombres entiers. <br />
           La <span class="keyword">phase d’embedding initiale</span> consiste à associer à chaque token un vecteur numérique vₙ dans un
@@ -263,38 +264,37 @@
           <img src="img/quadrants.svg" height="600" style="padding: 10px; border: 1px solid var(--color-gray-light); border-radius: 5px" />
         </p>
 
+        <h3>Token embedding V<sub>Token</sub></h3>
 
-
-        <h3>Token embedding et Positional Embedding</h3>
-        
-            On a vu le <b>Token Embedding</b> qui consiste à associer un vecteur Vn à chaque token. 
-            <br> Mais on ne sait pas différencier un même token dans deux situations différentes. 
-     
-
-
-           <br />
-
-
-           Initialisé avec des valeurs aléatoires, ces vecteurs seront ajustés au fil de l’entraînement pour capturer le sens du token dans
-          le contexte du corpus.
+        On a vu le <b>Token Embedding</b> qui consiste à associer un vecteur Vn unique à chaque token. <br />Quand un token revient, on
+        réutilise son vecteur unique, ce qui est peu différencié.
+        <p class="infoTP"
+          >Par exemple le vecteur V<sub>16</sub>, Id 26 du 'a' : sera réutilisé pour Ad<b>a</b>m, Aim<b>a</b>ble, Al<b>a</b>n, Al<b>a</b>in,
+          Alb<b>a</b>n, etc.
         </p>
 
-        <div class="section token-section-gold">
-          <h4 class="infoTP">Exemple d’embedding pour un prénom</h4>
-          <p class="infoTP">
-            Dans notre micro-modèle, nous choisissons une dimension d’embedding de 16 pour chaque token (lettre).<br />
-            Par exemple, pour le prénom <i>Alban</i> :
-            <br />
-            <img
-              src="img/alban.png"
-              alt="Représentation vectorielle des tokens"
-              height="280"
-              style="padding: 10px; border: 1px solid var(--color-gray-light); border-radius: 5px" />
-          </p>
-        </div>
+        <h3>Positional Embedding V<sub>position</sub></h3>
+
+        Les modèles de langage traitent les tokens en parallèle, mais le sens d’une phrase dépend de l’ordre des mots. <br />
+        Les GPT, T comme<span class="keyword">Transformers</span>, ne conservent pas cet ordre naturel. <br />
+        Pour y remédier, on ajoute à chaque token un
+        <span class="keyword">vecteur de position</span>, qui encode sa place dans la séquence. <br />
+        La dimension de ces vecteurs est identique à celle des embeddings de tokens et leurs valeurs fixées au départ.
+        <br />
+
+        <h3>
+          Embedding final :<strong> V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub></strong>
+        </h3>
         <p>
-          Pendant l’entraînement, le texte est découpé par le tokenizer (préalablement figé), converti en ID, puis associé aux vecteurs
-          correspondants de la matrice. <br />
+          Pour l'apprentissage, le système d'embedding additionnera le vecteur du token au vecteur de sa position dans la séquence :
+          <strong> V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub></strong>
+          <br />
+          Ce sont ces vecteurs qui entreront dans le traitement des couches de neurones.
+
+          <br />La rétropropagation des erreurs ne sera affectée qu'aux vecteurs des tokens, iniitalisés aléatoirement au départ, les
+          vecteurs de positions restant fixes.
+        </p>
+        <p>
           Au fil des milliards de prédictions et de corrections (via la
           <span class="keyword">rétropropagation du gradient</span>, un mécanisme d’ajustement des poids du modèle), les valeurs numériques
           de ces vecteurs évoluent. <br />
@@ -302,61 +302,24 @@
           <b>des mots proches finissent par avoir des vecteurs proches dans l’espace mathématique.</b>
         </p>
 
-        <h2>Positional embedding</h2>
-        <p>
-          <strong>À retenir</strong> : Les modèles de langage traitent les tokens en parallèle, mais le sens d’une phrase dépend de l’ordre
-          des mots. <br />
-          Les <span class="keyword">Transformers</span> ne conservent pas cet ordre naturel. <br />
-          Pour y remédier, on ajoute à chaque token un
-          <span class="keyword">vecteur de position</span>, qui encode sa place dans la séquence. <br />
-          La dimension de ces vecteurs est identique à celle des embeddings de tokens.
-        </p>
-        <p class="infoTP">
-          Dans notre micro-GPT, chaque position de lettre dans un prénom a donc 16 valeurs. <br />
-          Comme nous ne traitons que des prénoms de 10 lettres maximum, le tableau de positional embedding a 10 lignes.
-          <br />
-          <img
-            src="img/positional_embedding.png"
-            alt="Représentation vectorielle des positions"
-            height="320"
-            style="padding: 10px; border: 1px solid var(--color-gray-light); border-radius: 5px" />
-          <br />
-          Ces vecteurs de position sont également appris pendant l’entraînement. Ils permettent au modèle de comprendre la structure des
-          séquences et les relations entre les tokens.
-        </p>
-
-        <h4>Combinaison des embeddings</h4>
-        <p>
-          - Le <strong>token embedding</strong> représente le token lui-même.
-          <br />
-          - Le <strong>position embedding</strong> représente sa position dans la séquence.
-          <br />
-          Leur somme crée des <i>tokens situés</i>, qui permettent un apprentissage parallèle de tous les tokens de la séquence.
-        </p>
-        <p class="infoTP">
-          Dans notre micro-modèle, nous distinguons les lettres identiques selon leur position dans le prénom.
-          <br />
-          Exemple avec <i>Balthazar</i> (9 lettres) :
-
-          <br />
-          B → embedding(B) + embedding(position 1)<br />
-          <b>a → embedding(a) + embedding(position 2)</b><br />
-          l → embedding(l) + embedding(position 3)<br />
-          t → embedding(t) + embedding(position 4)<br />
-          h → embedding(h) + embedding(position 5)<br />
-          <b>a → embedding(a) + embedding(position 6)</b><br />
-          z → embedding(z) + embedding(position 7)<br />
-          <b>a → embedding(a) + embedding(position 8)</b><br />
-          r → embedding(r) + embedding(position 9)<br />
-          <br />
-          <b>Le modèle distingue donc les 3 lettres "a" de Balthazar grâce à leur position.</b>
-        </p>
+        <div class="section token-section-gold">
+          <h4 class="infoTP">Exemple d’embedding final avec les prénoms</h4>
+          <p class="infoTP">
+            Dans notre micro-modèle, nous avons retenu une dimension d’embedding de 16 pour chaque token (lettre) et les séquences sont de 12
+            lettres au maximum.<br />
+            Ci-dessous : on a autant de variantes de<em> petit a</em> que de positions, y compris dans un même prénom (Barnabé) ce qui les
+            différencie dans l'apprentissage.
+            <img
+              src="img/vFinal.png"
+              alt="Représentation des embedding"
+              height="600"
+              style="padding: 10px; border: 1px solid var(--color-gray-light); border-radius: 5px" />
+          </p>
+        </div>
       </div>
 
       <hr />
-      Le MLP est un sous-composant du moteur d'inférence. Il utilise les poids appris (W₁, W₂, b₁, b₂) pour transformer les représentations,
-      exactement comme une fonction mathématique f(x) = W₂·ReLU(W₁·x + b₁) + b₂ où W₁, W₂, b₁, b₂ sont les paramètres fixés après
-      entraînement.
+
       <!-- ======================================================== -->
       <!-- ATTENTION -->
       <!-- ======================================================== -->
@@ -366,6 +329,10 @@
           <strong>Ce qu'il faut savoir</strong> : L'attention est un mécanisme qui permet au modèle de <em>pondérer l'importance</em> de
           chaque token par rapport aux autres dans une séquence.
         </p>
+        Le MLP est un sous-composant du moteur d'inférence. Il utilise les poids appris (W₁, W₂, b₁, b₂) pour transformer les
+        représentations, exactement comme une fonction mathématique f(x) = W₂·ReLU(W₁·x + b₁) + b₂ où W₁, W₂, b₁, b₂ sont les paramètres
+        fixés après entraînement.
+
         <p>
           Au lieu de traiter les mots isolément, le mécanisme d'attention calcule pour chaque token des
           <em>scores d'attention</em>
