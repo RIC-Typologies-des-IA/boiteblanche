@@ -54,10 +54,13 @@
       <!-- ======================================================== -->
       <!-- TOKENISATION -->
       <!-- ======================================================== -->
+
       <div class="section">
         <h2>Tokenisation</h2>
         <h3>Le corpus de textes</h3>
-        <img class="infoTP" src="img/corpus.png" alt="Corpus de textes" height="100" /><br />
+
+        <img src="img/corpus.png" alt="Corpus de textes" height="100" /><br />
+        
         Les modèles de langage sont entraînés sur d’immenses corpus de textes, souvent issus du web, de livres, d’articles scientifiques, de
         forums, etc. <br />
         Ces corpus contiennent des <b>milliards de mots et phrases</b>, offrant une diversité linguistique et contextuelle. <br />
@@ -76,28 +79,26 @@
           découpage en caractères.
         </p>
 
-        <h5>Illustration de tokenisation en pairs d'octets (BPE) :</h5>
-
-        <table class="infoTP">
-          <tr>
-            <td> <img src="img/claudia.png" alt="Claudia code" height="100" /><br /> </td>
-            <td>
-              <em>Elle, elle aime coder les LLM !</em>
-            </td>
-          </tr>
-          <tr>
-            <td> <img src="img/ciseaux.png" alt="découpage" height="100" /><br /> </td>
-            <td>
-              <em><strong>["El", "le", ",", "␣el", "le", "␣a", "ime", "␣cod", "er", "␣l", "es", "␣L", "L", "M", "␣!"]</strong>
-
-
-              </em>
-              <br />( ␣ espace avant un début de mot )<br />
-              Au total, 15 tokens pour 31 caractères.
-            </td>
-          </tr>
-        </table>
-        <em class="infoTP"
+        <h5>Illustration de tokenisation en paires d'octets (BPE) :</h5>
+        <div class="table-container">
+          <table class="infoTP">
+            <tr>
+              <td> <img src="img/claudia.png" alt="Claudia code" height="100" /><br /> </td>
+              <td>
+                <em>Elle, elle aime coder les LLM !</em>
+              </td>
+            </tr>
+            <tr>
+              <td> <img src="img/ciseaux.png" alt="découpage" height="100" /><br /> </td>
+              <td>
+                <em><strong>["El", "le", ",", "␣el", "le", "␣a", "ime", "␣cod", "er", "␣l", "es", "␣L", "L", "M", "␣!"]</strong> </em>
+                <br />( ␣ espace avant un début de mot )<br />
+                Au total, 15 tokens pour 31 caractères.
+              </td>
+            </tr>
+          </table>
+        </div>
+        <em class="textTP"
           >Les modèles récents derrière ChatGPT ont été entraînés sur plusieurs milliers de milliards de mots (entre 10 000 et 13 000
           milliards de tokens)
         </em>
@@ -120,8 +121,8 @@
 
         <h5>Les tokens spéciaux</h5>
 
-        Les LLM ajoutent des tokens spéciaux pour gérer les séquences et leur alignement: <b><em>[BOS]</em></b> (Beginning Of Sequence),
-        <b><em>[EOS]</em></b> (End Of Sequence), <b><em>[PAD]</em></b> (Padding)<br />
+        Les LLM ajoutent des tokens spéciaux pour gérer les séquences et leur alignement: <b><small>[BOS]</small></b> (Beginning Of
+        Sequence), <b><small>[EOS]</small></b> (End Of Sequence), <b><small>[PAD]</small></b> (Padding)<br />
         Ces caractères signaleront le début et la fin d'une séquence, et le padding complétera les séquences courtes pour qu'elles aient
         toutes la même longueur lors de l'entraînement.
 
@@ -134,6 +135,7 @@
           <b>prédire le numéro du token suivant</b> dans la séquence.
         </p>
       </div>
+      
       <div class="section token-section-gold">
         <h3>
           Illustration avec une
@@ -147,63 +149,69 @@
         <b>le token suivant</b> ( la lettre suivante) dans la séquence, en utilisant les tokens précédents comme contexte. <br />Il pourra,
         à l'inférence, proposer de nouveaux prénoms en s'appuyant sur sce mécanisme.
 
-        <table class="infoTP">
-          <tr>
-            <td>
-              <b>Le corpus:</b>
-            </td>
-            <td>
-              <em>Abel Achille Adam Adolphe Adrien Aimable Aimé Alain Alan Alban ... ...</em>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <b>La tokenisation:</b>
-            </td>
-            <td>
-              <em>
-                [A,b,e,l, ,A,c,h,i,l,l,e, ,A,d,a,m, ,A,d,o,l,p,h,e, ,A,d,r,i,e,n, ,A,i,m,a,b,l,e, ,A,i,m,é, ,A,l,a,i,n, ,a,l,a,n,
-                ,a,l,b,a,n, , ...]</em
-              >
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <b>Le vocabulaire appris <br />et son index:</b>
-            </td>
-            <td>
-              <em>
-                "A": 0, "B": 1, "C": 2, "D": 3, ... ,"Z": 25,<br />
-                "a": 26, "b": 27, "c": 28, ... "z": 51,<br />
-                "ç": 52, "è": 53, "é": 54, "ë": 55, "î": 56, "ï": 57, "ô": 58
-              </em>
-            </td>
-          </tr>
+        <div class="table-container">
+          <table class="infoTP">
+            <tr>
+              <td>
+                <b>Le corpus:</b>
+              </td>
+              <td>
+                <em>Abel Achille Adam Adolphe Adrien Aimable Aimé Alain Alan Alban ... ...</em>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <b>La tokenisation:</b>
+              </td>
+              <td>
+                <em>
+                  [A,b,e,l, ,A,c,h,i,l,l,e, ,A,d,a,m, ,A,d,o,l,p,h,e, ,A,d,r,i,e,n, ,A,i,m,a,b,l,e, ,A,i,m,é, ,A,l,a,i,n, ,a,l,a,n,
+                  ,a,l,b,a,n, , ...]</em
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <b>Le vocabulaire appris <br />et son index:</b>
+              </td>
+              <td>
+                <em>
+                  "A": 0, "B": 1, "C": 2, "D": 3, ... ,"Z": 25,<br />
+                  "a": 26, "b": 27, "c": 28, ... "z": 51,<br />
+                  "ç": 52, "è": 53, "é": 54, "ë": 55, "î": 56, "ï": 57, "ô": 58
+                </em>
+              </td>
+            </tr>
 
-          <tr>
-            <td>
-              <b>Token spécial</b>
-            </td>
+            <tr>
+              <td>
+                <b>Token spécial</b>
+              </td>
 
-            <td>
-              <em><b>59</b>: [BOS]</em> (Beginning Of Sequence)
-            </td>
-          </tr>
+              <td>
+                <em><b>59</b>: [BOS]</em> (Beginning Of Sequence)
+              </td>
+            </tr>
 
-          <tr>
-            <td>
-              <b>Le jeu d'entraînement:</b>
-            </td>
-            <td>
-              Entrée: [<b>59</b>, 0, 27, 30, 37, <b>59</b>,0, 28, 33, 34, 37, 37, 30, <b>59</b>, 29, 26, 38, <b>59</b>, 0, 29, 40,
-              37,<b>59</b>,... ] Abel|Achille|Adam|...<br />
-              Cible: &nbsp;&nbsp;&nbsp;[0, 27, 30, 37, <b>59</b>,0, 28, 33, 34, 37, 37, 30, <b>59</b>, 29, 26, 38, <b>59</b>, 0, 29, 40,
-              37,<b>59</b>, 0, ... ] bel|Achille|Adam|A
-            </td>
-          </tr>
-        </table>
+            <tr>
+              <td>
+                <b>Le jeu d'entraînement:</b>
+              </td>
+              <td>
+                Entrée: [<b>59</b>, 0, 27, 30, 37, <b>59</b>,0, 28, 33, 34, 37, 37, 30, <b>59</b>, 29, 26, 38, <b>59</b>, 0, 29, 40,
+                37,<b>59</b>,... ] Abel|Achille|Adam|...<br />
+                Cible: &nbsp;&nbsp;&nbsp;[0, 27, 30, 37, <b>59</b>,0, 28, 33, 34, 37, 37, 30, <b>59</b>, 29, 26, 38, <b>59</b>, 0, 29, 40,
+                37,<b>59</b>, 0, ... ] bel|Achille|Adam|A
+              </td>
+            </tr>
+          </table>
+        </div>
       </div>
       <hr />
+
+      <!-- ======================================================== -->
+      <!-- EMBEDDING -->
+      <!-- ======================================================== -->
 
       <div class="section">
         <h2>Représentations vectorielles</h2>
@@ -212,120 +220,128 @@
           Il est impossible pour un modèle de langage de traiter directement des tokens sous forme de nombres entiers. <br />
           La <span class="keyword">phase d’embedding initiale</span> consiste à associer à chaque token un vecteur numérique vₙ dans un
           <b>espace à <em>n</em> dimensions</b>.<br />
-          <em class="infoTP">Selon les LLM, ces vecteurs auront des dimensions de 384, 768, 1024, 3072, 4096 valeurs et plus.</em>
+          <em class="textTP">Selon les LLM, ces vecteurs auront des dimensions de 384, 768, 1024, 3072, 4096 valeurs et plus.</em>
 
           <br />
         </p>
 
         <h3>La géométrie reflète la sémantique </h3>
         Quatre ouvertures découlent directement de la géométrie des espaces vectoriels:
-        <table class="infoTP">
-          <tr
-            ><td><b>Similarité = angle</b></td>
-            <td
-              >La proximité sémantique se mesure par la distance cosinus entre vecteurs. <br />C'est le moteur de la recherche sémantique
-              (RAG, Retrieval-Augmented Generation) : <br /><b>Votre question devient un vecteur</b>, et on récupère les passages dont les
-              vecteurs pointent dans la même direction.
-            </td>
-          </tr>
+        <div class="table-container">
+          <table class="infoTP">
+            <tr
+              ><td><b>Similarité = angle</b></td>
+              <td
+                >La proximité sémantique se mesure par la distance cosinus entre vecteurs. <br />C'est le moteur de la recherche sémantique
+                (RAG, Retrieval-Augmented Generation) : 
+                <br /><b>Votre question devient un vecteur</b>, et on récupère les passages dont les
+                vecteurs pointent dans la même direction.
+              </td>
+            </tr>
 
-          <tr
-            ><td><b>Analogie = arithmétique vectorielle</b></td>
-            <td>
-              Les relations sémantiques (genre, temps, capitale/pays, singulier/pluriel) émergent comme des translations régulières dans
-              l'espace. <br />
-              Le déplacement qui va de « homme » vers « femme » est exactement le même que celui qui va de « roi » vers « reine ». <br />
-              La relation « être de genre féminin » s'est incarnée dans une direction stable de l'espace.
-              <br /><b>La signification devient calculable</b>.</td
-            ></tr
-          >
+            <tr
+              ><td><b>Analogie = arithmétique vectorielle</b></td>
+              <td>
+                Les relations sémantiques (genre, temps, capitale/pays, singulier/pluriel) émergent comme des translations régulières dans
+                l'espace. <br />
+                Le déplacement qui va de « homme » vers « femme » est exactement le même que celui qui va de « roi » vers « reine ». <br />
+                La relation « être de genre féminin » s'est incarnée dans une direction stable de l'espace.
+                <br /><b>La signification devient calculable</b>.</td
+              ></tr
+            >
 
-          <tr
-            ><td><b>Structure = régions et trajectoires</b></td>
-            <td>
-              <b>Les dimensions finissent par coder des propriétés abstraites</b> : <br />
-              <em>registre de langue, polarité sentimentale, registre technique vs courant, champs lexicaux.</em> <br />Un texte est un
-              parcours dans cet espace ;<br />
-              la fenêtre de contexte d'un LLM est une trajectoire de vecteurs dont l'attention pondère les interactions.
-            </td></tr>
+            <tr
+              ><td><b>Structure = régions et trajectoires</b></td>
+              <td>
+                <b>Les dimensions finissent par coder des propriétés abstraites</b> : <br />
+                <em>registre de langue, polarité sentimentale, registre technique vs courant, champs lexicaux.</em> <br />Un texte est un
+                parcours dans cet espace ;<br />
+                la fenêtre de contexte d'un LLM est une trajectoire de vecteurs dont l'attention pondère les interactions.
+              </td></tr
+            >
 
-          <tr
-            ><td><b>Composition = interpolation</b></td>
-            <td>
-              Comme les vecteurs s'additionnent, une phrase entière peut être plongée dans le même espace (moyenne pondérée, encodeur).
-              <br />
-              <b>Cela permet de comparer:</b> question ↔ document, ou thèse ↔ objection, ou de naviguer conceptuellement entre deux idées.
-              <br />
-              Exemple: visualiser la distance entre <em>Épictète</em> et <em>Stoïcisme impérial</em> devient <b>une requête mesurable</b>.
-            </td></tr
-          >
-        </table>
-
+            <tr
+              ><td><b>Composition = interpolation</b></td>
+              <td>
+                Comme les vecteurs s'additionnent, une phrase entière peut être plongée dans le même espace (moyenne pondérée, encodeur).
+                <br />
+                <b>Cela permet de comparer:</b> question ↔ document, ou thèse ↔ objection, ou de naviguer conceptuellement entre deux idées.
+                <br />
+                Exemple: visualiser la distance entre <em>Épictète</em> et <em>Stoïcisme impérial</em> devient <b>une requête mesurable</b>.
+              </td></tr
+            >
+          </table>
+        </div>
         <br />
-        <div class="infoTP">
+        <div class="section token-section-gold">
           <h5>Illustration :</h5>
-          <p>
+       
             <img
               src="img/quadrants.svg"
-              height="600"
+             max-width = "100%"
               style="padding: 10px; border: 1px solid var(--color-gray-light); border-radius: 5px" />
-          </p>
+       
         </div>
 
         <h2>Token Embedding et Positional Embedding</h2>
-      
+
         <h3>Token embedding V<sub>Token</sub></h3>
 
-        On a vu le <b>Token Embedding</b> qui consiste à associer un vecteur V<sub>Token</sub> unique à chaque token. <br />Quand un token revient, on
-        réutilise son vecteur unique, ce qui est peu différenciant.
-        <p class="infoTP"
-          >Par exemple le vecteur V<sub>16</sub>, Id 26 du 'a' : sera réutilisé pour Ad<b>a</b>m, Aim<b>a</b>ble, Al<b>a</b>n, Al<b>a</b>in,
-          Alb<b>a</b>n, etc.
-        </p>
+        On a vu le <b>Token Embedding</b> qui consiste à associer un vecteur V<sub>Token</sub> unique à chaque token. <br />Quand un token
+        revient, on réutilise son vecteur unique, ce qui est peu différenciant.
+        <br><em class = "textTP">
+          Par exemple le vecteur V<sub>Token</sub>, Id 26 du 'a' : sera réutilisé pour Ad<b>a</b>m, Aim<b>a</b>ble, Al<b>a</b>n,
+          Al<b>a</b>in, Alb<b>a</b>n, etc.
+        </em>
 
         <h3>Positional Embedding V<sub>position</sub></h3>
 
-        Les modèles de langage traitent les tokens en parallèle, mais le sens d’une phrase dépend de l’ordre des mots.
-        Les <span class="keyword">transformers</span> ne conservent pas cet ordre naturel. <br />
+        Les modèles de langage traitent les tokens en parallèle, mais le sens d’une phrase dépend de l’ordre des mots. Les
+        <span class="keyword">transformers</span> ne conservent pas cet ordre naturel. <br />
         Pour y remédier, on ajoute à chaque token un
         <span class="keyword">vecteur de position</span>, qui encode sa place dans la séquence. <br />
         La dimension de ces vecteurs est identique à celle des embeddings de tokens (par exemple, 512 ou 1024 dans les modèles modernes).
-        <br>  Ces vecteurs de position sont souvent définis dès le départ par des fonctions sinusoïdales ( cf <em>Attention Is All You Need</em>), mais ils peuvent aussi être appris pendant l'entraînement. 
-      <div class="info" style="font-size: 1.0em;">Publié en 2017 par des chercheurs de Google, <br>l'article « Attention Is All You Need » a révolutionné l'intelligence artificielle en introduisant l'architecture <b>Transformer</b>, base de l'<b>IA générative</b> moderne.</div>
+        <br />
+        Ces vecteurs de position sont souvent définis dès le départ par des fonctions sinusoïdales ( cf <em>Attention Is All You Need</em>),
+        mais ils peuvent aussi être appris pendant l'entraînement.
+        <div class="info" style="font-size: 1em"
+          >Publié en 2017 par des chercheurs de Google, <br />l'article « Attention Is All You Need » a révolutionné l'intelligence
+          artificielle en introduisant l'architecture <b>Transformer</b>, base de l'<b>IA générative</b> moderne.</div
+        >
 
         <h3>
           Embedding final :<strong> V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub></strong>
         </h3>
         <p>
           Pour l'apprentissage, le système d'embedding additionnera le vecteur du token au vecteur de sa position dans la séquence.
-          
+
           <br />
-          Ce sont ces vecteurs <strong> V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub></strong> qui entreront dans le traitement des couches de neurones.
+          Ce sont ces vecteurs <strong> V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub></strong> qui entreront dans le
+          traitement des couches de neurones.
 
           <br />La rétropropagation des erreurs ne sera affectée qu'aux vecteurs des tokens, initialisés aléatoirement au départ, les
           vecteurs de position restant fixes.
         </p>
         <p>
           Au fil des milliards de prédictions et de corrections (via la
-          <span class="keyword">rétropropagation des erreurs</span> vers les couches cachées), les valeurs numériques
-          de ces vecteurs évoluent. <br />
+          <span class="keyword">rétropropagation des erreurs</span> vers les couches cachées), les valeurs numériques de ces vecteurs
+          évoluent. <br />
           C’est là que les embedding capturent des relations sémantiques et syntaxiques:
           <b>des tokens sémantiquement proches finissent par avoir des embeddings proches.</b>
         </p>
 
         <div class="section token-section-gold">
           <h4 class="infoTP">Exemple d’embedding final avec les prénoms</h4>
-          <p class="infoTP">
+          <p class="textTP">
             Dans notre micro-modèle, nous avons des vecteurs de dimension 16 pour chaque token (lettre) et les séquences (prénoms) sont de
-            12 lettres  maximum.<br />
-            On aura autant de variantes de<em> petit a</em> que de positions, ce qui les
-            différencie pour un meilleur apprentissage.
-            <img
-              src="img/vFinal.png"
-              alt="Représentation des embedding"
-              height="600"
-              style="padding: 10px; border: 1px solid var(--color-gray-light); border-radius: 5px" />
-          </p>
+            12 lettres maximum.<br />
+            On aura autant de variantes de<em> petit a</em> que de positions, ce qui les différencie pour un meilleur apprentissage. 
+  
+            </p
+
+          ><div class="image-container">
+            <img src="img/vFinal.png" height="600" alt="Représentation des embedding" />
+          </div>
         </div>
       </div>
 
@@ -334,6 +350,7 @@
       <!-- ======================================================== -->
       <!-- ATTENTION -->
       <!-- ======================================================== -->
+
       <div class="section">
         <h2>3. Mécanisme d'attention : Capturer les relations contextuelles</h2>
         <p>

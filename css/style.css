@@ -158,6 +158,7 @@ h4 {
     margin: var(--spacing-lg) 0 var(--spacing-md);
     color: var(--color-secondary);
 }
+
 h5 {
     font-size: 1.2em;
     margin: var(--spacing-lg) 0 var(--spacing-md);
@@ -195,6 +196,7 @@ codeOLD {
     border-radius: var(--border-radius-sm);
     font-size: 1.0em;
 }
+
 code {
     font-family: var(--font-monospace);
     color: black;
@@ -202,8 +204,10 @@ code {
     padding: 1px 2px;
     border-radius: var(--border-radius-sm);
     font-size: 1.0em;
-    line-height: 1.0; /* <-- Supprime l'interligne excessif */
-    display: inline-block; /* <-- Assure que le fond couvre toute la ligne */
+    line-height: 1.0;
+    /* <-- Supprime l'interligne excessif */
+    display: inline-block;
+    /* <-- Assure que le fond couvre toute la ligne */
 }
 
 /* Links */
@@ -458,13 +462,20 @@ header .subtitle {
    8. TABLES
    =================================================================== */
 
+/* Pour les tableaux qui ont besoin de 600px max */
 .table,
-.weight-table,
-table {
+.weight-table {
+    max-width: 600px;
     margin: var(--spacing-xl) 0;
     border-collapse: collapse;
     width: 100%;
-    max-width: 600px;
+}
+
+/* Pour tous les autres tableaux (dont .infoTP) */
+table {
+    width: 100%;
+    margin: var(--spacing-xl) 0;
+    border-collapse: collapse;
 }
 
 .table th,
@@ -493,31 +504,34 @@ table tr:nth-child(even) {
 
 /* 👇 TRAIT ÉPAIS SOUS L'EN-TÊTE (thead) */
 .table-equal thead tr th {
-  border-bottom: 3px solid var(--color-gray); /* Épaisseur + couleur personnalisées */
+    border-bottom: 3px solid var(--color-gray);
+    /* Épaisseur + couleur personnalisées */
 }
 
 /* Traits très épais pour les séparateurs */
 .table-equal tr.separator td {
-  border-top: 3px solid var(--color-gray); /* Rouge pour un effet visuel fort */
-  border-bottom: none !important; /* Évite les doublons */
+    border-top: 3px solid var(--color-gray);
+    /* Rouge pour un effet visuel fort */
+    border-bottom: none !important;
+    /* Évite les doublons */
 }
 
 /* ==== CORRECTION POUR LES BORDURES DU BAS DES TABLEAUX ==== */
-    .table-equal tr:last-child td,
-    .table-equal tr:last-child th {
-        border-bottom: 1px solid var(--color-gray) !important;
-    }
+.table-equal tr:last-child td,
+.table-equal tr:last-child th {
+    border-bottom: 1px solid var(--color-gray) !important;
+}
 
 /* ==== CORRECTION : BORDURE DU BAS POUR TOUS LES TABLEAUX ==== */
-    .table-equal {
-        border: 1px solid var(--color-gray);
-        border-bottom: 1px solid var(--color-gray) !important;
-    }
-    
-    /* Réactiver la bordure pour la dernière ligne, même si c'est un séparateur */
-    .table-equal tr:last-child td {
-        border-bottom: 1px solid var(--color-gray) !important;
-    }
+.table-equal {
+    border: 1px solid var(--color-gray);
+    border-bottom: 1px solid var(--color-gray) !important;
+}
+
+/* Réactiver la bordure pour la dernière ligne, même si c'est un séparateur */
+.table-equal tr:last-child td {
+    border-bottom: 1px solid var(--color-gray) !important;
+}
 
 
 
@@ -565,10 +579,49 @@ th {
 .centered {
     margin-left: auto;
     margin-right: auto;
-    width: fit-content; /* ou une largeur fixe comme 80% */
+    width: fit-content;
+    /* ou une largeur fixe comme 80% */
+}
+
+/* Tableau des fonctions d'activation - 3 colonnes égales */
+.activation-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.activation-table td {
+    width: 450px;
+    vertical-align: top;
 }
 
 
+
+.activation-table img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .activation-table tr {
+        display: block;
+    }
+
+    .activation-table td {
+        display: block;
+        width: 100% !important;
+        margin-bottom: 20px;
+        padding: 8px;
+        box-sizing: border-box;
+    }
+}
+
+/* Ajustement dynamique de l'image softmax uniquement */
+.center img[alt*='softmax'] {
+    max-width: 100%;
+    height: auto;
+}
 
 
 
@@ -634,7 +687,7 @@ th {
 }
 
 
-.infoTP  {
+.infoTP {
     background: linear-gradient(135deg, var(--color-orange-lighter), white);
     padding: var(--spacing-xs);
     border-left: 2px solid var(--color-orange-dark);
@@ -642,28 +695,90 @@ th {
     border-radius: var(--border-radius-sm);
 }
 
-/* Fix pour les tables infoTP - ajustement automatique au contenu */
+/* Conteneur parent */
+.table-container {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Pour les ÉLÉMENTS DE TEXTE (em, p) */
+.textTP {
+    background: linear-gradient(135deg, var(--color-orange-lighter), white);
+    padding: var(--spacing-xs);
+    border-left: 2px solid var(--color-orange-dark);
+    margin: var(--spacing-xs) 0;
+    border-radius: var(--border-radius-sm);
+    display: inline-block; /* ou block selon votre besoin */
+    white-space: normal;
+}
+
+
+
+/* Transformation du tableau en Flexbox */
 .infoTP {
-    width: auto;
-    table-layout: auto;
-    margin-left: 0;
-    margin-right: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: var(--spacing-xs) 0;
+    background: linear-gradient(135deg, var(--color-orange-lighter), white);
+    padding: var(--spacing-xs);
+    border-left: 2px solid var(--color-orange-dark);
+    border-radius: var(--border-radius-sm);
 }
 
-.infoTP td {
-    white-space: nowrap;
-    text-align: left;
-    padding: var(--spacing-md) var(--spacing-lg);
+/* Chaque ligne devient un container flex */
+.infoTP > tr {
+    display: flex;
+    width: 100%;
 }
 
+/* COLONNE 1 : labels courts → largeur minimale */
 .infoTP tr td:first-child {
+    flex: 0 0 auto; /* Ne grandit pas, ne rétrécit pas */
     white-space: nowrap;
-    width: 1%;
+    min-width: 120px;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: left;
 }
-/* Lignes paires avec fond clair */
+
+/* COLONNE 2 : contenu long → prend TOUT l'espace restant */
+.infoTP tr td:last-child {
+    flex: 1 1 auto; /* Prend tout l'espace disponible */
+    white-space: normal;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: left;
+}
+
+/* Lignes paires */
 .infoTP tr:nth-child(even) {
     background: linear-gradient(135deg, white, var(--color-orange-lighter));
 }
+
+/* Adaptation mobile uniquement */
+@media (max-width: 768px) {
+    .infoTP {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .infoTP td {
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .infoTP tr td:first-child {
+        width: 30%;
+        min-width: 0;
+    }
+
+    .infoTP tr td:last-child {
+        width: 70%;
+    }
+}
+    
+
+
 
 
 
@@ -1770,9 +1885,9 @@ footer {
 .section {
     background: var(--color-gray-lighter);
     border-left: 4px solid var(--color-blue);
-        padding-left: var(--spacing-lg);
-        padding-top: var(--spacing-md);
-        padding-bottom: var(--spacing-xl);
+    padding-left: var(--spacing-lg);
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-xl);
     margin: var(--spacing-xl) 0 var(--spacing-3xl);
     border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
 }
@@ -1869,12 +1984,14 @@ footer {
 }
 
 .warning-box {
-    background-color: #fff8e1;  /* Jaune pâle */
-    border-left: 4px solid #ffc107;  /* Bordure orange */
+    background-color: #fff8e1;
+    /* Jaune pâle */
+    border-left: 4px solid #ffc107;
+    /* Bordure orange */
     padding: 10px 15px;
     margin: 15px 0;
     border-radius: 4px;
-    font-size: 1,05em;
+    font-size: 1, 05em;
     line-height: 1.5;
 }
 
@@ -1888,7 +2005,7 @@ footer {
 /* Token section gold - no top margin */
 .token-section-gold {
     margin-top: 0;
-        border-left: 4px solid goldenrod;
+    border-left: 4px solid goldenrod;
 
 }
 

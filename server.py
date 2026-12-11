@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """
 Micro-serveur HTTP pour tester generate_prenoms.html avec les headers COOP/COEP.
+
+
+ipconfig getifaddr en0 sur mac pour @IP
+
+http://10.0.0.158:8000 sur smartphone
 """
 
 from http.server import SimpleHTTPRequestHandler
@@ -12,7 +17,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 
 def main():
-    PORT = 8002
+    PORT = 8000
     Handler = SimpleHTTPRequestHandler
 
     print("=" * 60)
