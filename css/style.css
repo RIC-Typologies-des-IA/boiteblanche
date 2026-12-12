@@ -687,14 +687,6 @@ th {
 }
 
 
-.infoTP {
-    background: linear-gradient(135deg, var(--color-orange-lighter), white);
-    padding: var(--spacing-xs);
-    border-left: 2px solid var(--color-orange-dark);
-    margin: var(--spacing-xs) 0;
-    border-radius: var(--border-radius-sm);
-}
-
 /* Conteneur parent */
 .table-container {
     width: 100%;
@@ -714,66 +706,70 @@ th {
 
 
 
-/* Transformation du tableau en Flexbox */
+/* Style pour le tableau infoTP */
 .infoTP {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    margin: var(--spacing-xs) 0;
+    table-layout: auto;
+    margin: var(--spacing-md) 0;
+    border-collapse: collapse;
     background: linear-gradient(135deg, var(--color-orange-lighter), white);
-    padding: var(--spacing-xs);
     border-left: 2px solid var(--color-orange-dark);
     border-radius: var(--border-radius-sm);
 }
 
-/* Chaque ligne devient un container flex */
-.infoTP > tr {
-    display: flex;
-    width: 100%;
+.infoTP th,
+.infoTP td {
+    border: 1px solid var(--color-gray);
+    padding: var(--spacing-md);
+    text-align: left;
 }
 
-/* COLONNE 1 : labels courts → largeur minimale */
-.infoTP tr td:first-child {
-    flex: 0 0 auto; /* Ne grandit pas, ne rétrécit pas */
+/* Première colonne (étroite pour les titres) */
+.infoTP td:first-child,
+.infoTP th:first-child {
+    width: 1%;
     white-space: nowrap;
-    min-width: 120px;
-    padding: var(--spacing-md) var(--spacing-lg);
-    text-align: left;
+    font-weight: bold;
 }
 
-/* COLONNE 2 : contenu long → prend TOUT l'espace restant */
-.infoTP tr td:last-child {
-    flex: 1 1 auto; /* Prend tout l'espace disponible */
-    white-space: normal;
-    padding: var(--spacing-md) var(--spacing-lg);
-    text-align: left;
+/* Deuxième colonne (prend l'espace restant) */
+.infoTP td:last-child,
+.infoTP th:last-child {
+    width: 99%;
 }
 
-/* Lignes paires */
-.infoTP tr:nth-child(even) {
-    background: linear-gradient(135deg, white, var(--color-orange-lighter));
+.infoTP th {
+    background: var(--color-gray-lighter);
+    font-weight: bold;
 }
 
-/* Adaptation mobile uniquement */
+/* Lignes paires du corps */
+.infoTP tbody tr:nth-child(even) {
+    background: var(--color-gray-lighter);
+}
+
+/* Adaptation mobile */
 @media (max-width: 768px) {
     .infoTP {
-        width: 100%;
-        table-layout: fixed;
+        display: block;
+        overflow-x: auto;
     }
-
+    
+    .infoTP th,
     .infoTP td {
         white-space: normal;
-        word-break: break-word;
+        min-width: 100px;
+        display: table-cell;
     }
-
-    .infoTP tr td:first-child {
-        width: 30%;
-        min-width: 0;
+    
+    .infoTP td:first-child,
+    .infoTP th:first-child {
+        width: auto;
     }
-
-    .infoTP tr td:last-child {
-        width: 70%;
+    
+    .infoTP td:last-child,
+    .infoTP th:last-child {
+        width: auto;
     }
 }
     

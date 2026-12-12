@@ -353,19 +353,19 @@
 
       <div class="section">
         <h2>3. Mécanisme d'attention : Capturer les relations contextuelles</h2>
+        <h3>scores d'attention</h3>
         <p>
-          <strong>Ce qu'il faut savoir</strong> : L'attention est un mécanisme qui permet au modèle de <em>pondérer l'importance</em> de
+          <b>L'attention</b> est un mécanisme qui permet au modèle de <em>pondérer l'importance</em> de
           chaque token par rapport aux autres dans une séquence.
         </p>
-        Le MLP est un sous-composant du moteur d'inférence. Il utilise les poids appris (W₁, W₂, b₁, b₂) pour transformer les
-        représentations, exactement comme une fonction mathématique f(x) = W₂·ReLU(W₁·x + b₁) + b₂ où W₁, W₂, b₁, b₂ sont les paramètres
-        fixés après entraînement.
-
+        Chaque token de l'entrée possède son vecteur d'embedding V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub>.
         <p>
-          Au lieu de traiter les mots isolément, le mécanisme d'attention calcule pour chaque token des
-          <em>scores d'attention</em>
-          qui déterminent combien chaque autre token de la séquence contribue à sa compréhension. Cela permet de capturer des dépendances à
-          longue portée et des relations contextuelles complexes.
+  
+          <br> À l'entrée de chaque couche d'attention, le vecteur d'embedding (V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub>) est projeté trois fois par des matrices apprises :
+<br>Q (query) : « ce que je cherche »
+<br>K (key) : « ce que je contiens »
+<br>V (value) : « ce que je transmets »
+
         </p>
         <p>
           L'architecture Transformer, base des modèles de langage modernes, repose entièrement sur ce mécanisme (<em>self-attention</em>),
