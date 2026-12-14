@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chapitre 5 : La mécanique propre au langage</title>
-    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/style_v0.css" />
+    <link rel="icon" href="../icons/icon.svg?v=2" type="image/svg+xml" />
   </head>
 
   <body>
@@ -60,7 +61,7 @@
         <h3>Le corpus de textes</h3>
 
         <img src="img/corpus.png" alt="Corpus de textes" height="100" /><br />
-        
+
         Les modèles de langage sont entraînés sur d’immenses corpus de textes, souvent issus du web, de livres, d’articles scientifiques, de
         forums, etc. <br />
         Ces corpus contiennent des <b>milliards de mots et phrases</b>, offrant une diversité linguistique et contextuelle. <br />
@@ -85,7 +86,10 @@
             <tr>
               <td> <img src="img/claudia.png" alt="Claudia code" height="100" /><br /> </td>
               <td>
-                <em>Elle, elle aime coder les LLM !</em>
+                <br />
+                <span style="font-size: larger">
+                  <i>Elle, elle aime coder les LLM !</i>
+                </span>
               </td>
             </tr>
             <tr>
@@ -135,7 +139,7 @@
           <b>prédire le numéro du token suivant</b> dans la séquence.
         </p>
       </div>
-      
+
       <div class="section token-section-gold">
         <h3>
           Illustration avec une
@@ -146,8 +150,8 @@
         Le token spécial <em>[BOS]</em> signalera le début et la fin d'une séquence (de 12 lettres maximum, un choix). <br />
 
         Le modèle sera entraîné pour prédire
-        <b>le token suivant</b> ( la lettre suivante) dans la séquence, en utilisant les tokens précédents comme contexte. <br />Il pourra,
-        à l'inférence, proposer de nouveaux prénoms en s'appuyant sur sce mécanisme.
+        <b>le token suivant</b> (la lettre qui suit) dans la séquence, en utilisant les tokens précédents comme contexte. <br />Il pourra, à
+        l'inférence, proposer de nouveaux prénoms en s'appuyant sur sce mécanisme.
 
         <div class="table-container">
           <table class="infoTP">
@@ -223,6 +227,7 @@
           <em class="textTP">Selon les LLM, ces vecteurs auront des dimensions de 384, 768, 1024, 3072, 4096 valeurs et plus.</em>
 
           <br />
+          Ces vecteurs sont initialisés aléatoirement et ils évoluent au fil des prédictions et corrections.
         </p>
 
         <h3>La géométrie reflète la sémantique </h3>
@@ -233,10 +238,10 @@
               ><td><b>Similarité = angle</b></td>
               <td
                 >La proximité sémantique se mesure par la distance cosinus entre vecteurs. <br />C'est le moteur de la recherche sémantique
-                (RAG, Retrieval-Augmented Generation) : 
-                <br /><b>Votre question devient un vecteur</b>, et on récupère les passages dont les
+                (RAG, Retrieval-Augmented Generation) : <br /><b>Votre question devient un vecteur</b>, et on récupère les passages dont les
                 vecteurs pointent dans la même direction.
               </td>
+              <td> <img src="img/similarité.png" width="500" /> </td>
             </tr>
 
             <tr
@@ -247,8 +252,9 @@
                 Le déplacement qui va de « homme » vers « femme » est exactement le même que celui qui va de « roi » vers « reine ». <br />
                 La relation « être de genre féminin » s'est incarnée dans une direction stable de l'espace.
                 <br /><b>La signification devient calculable</b>.</td
-              ></tr
-            >
+              >
+              <td><img src="img/analogieVectorielle.png" width="500" /> </td>
+            </tr>
 
             <tr
               ><td><b>Structure = régions et trajectoires</b></td>
@@ -257,8 +263,9 @@
                 <em>registre de langue, polarité sentimentale, registre technique vs courant, champs lexicaux.</em> <br />Un texte est un
                 parcours dans cet espace ;<br />
                 la fenêtre de contexte d'un LLM est une trajectoire de vecteurs dont l'attention pondère les interactions.
-              </td></tr
-            >
+              </td>
+              <td><img src="img/régions.png" width="500" /> </td
+            ></tr>
 
             <tr
               ><td><b>Composition = interpolation</b></td>
@@ -268,65 +275,56 @@
                 <b>Cela permet de comparer:</b> question ↔ document, ou thèse ↔ objection, ou de naviguer conceptuellement entre deux idées.
                 <br />
                 Exemple: visualiser la distance entre <em>Épictète</em> et <em>Stoïcisme impérial</em> devient <b>une requête mesurable</b>.
-              </td></tr
-            >
+              </td>
+              <td><img src="img/composition.png" width="500" /> </td
+            ></tr>
           </table>
         </div>
         <br />
-        <div class="section token-section-gold">
-          <h5>Illustration :</h5>
-       
-            <img
-              src="img/quadrants.svg"
-             max-width = "100%"
-              style="padding: 10px; border: 1px solid var(--color-gray-light); border-radius: 5px" />
-       
-        </div>
 
         <h2>Token Embedding et Positional Embedding</h2>
 
         <h3>Token embedding V<sub>Token</sub></h3>
 
         On a vu le <b>Token Embedding</b> qui consiste à associer un vecteur V<sub>Token</sub> unique à chaque token. <br />Quand un token
-        revient, on réutilise son vecteur unique, ce qui est peu différenciant.
-        <br><em class = "textTP">
+        revient, on réutilise son vecteur unique, ce qui est peu différenciant. <br /><em class="textTP">
           Par exemple le vecteur V<sub>Token</sub>, Id 26 du 'a' : sera réutilisé pour Ad<b>a</b>m, Aim<b>a</b>ble, Al<b>a</b>n,
           Al<b>a</b>in, Alb<b>a</b>n, etc.
         </em>
 
         <h3>Positional Embedding V<sub>position</sub></h3>
 
-        Les modèles de langage traitent les tokens en parallèle, mais le sens d’une phrase dépend de l’ordre des mots. Les
-        <span class="keyword">transformers</span> ne conservent pas cet ordre naturel. <br />
+        Les modèles de langage traitent les tokens en parallèle, mais le sens d’une phrase dépend de l’ordre des mots.
+        <br />Les <span class="keyword">transformers</span> ne conservent pas cet ordre naturel. <br />
         Pour y remédier, on ajoute à chaque token un
         <span class="keyword">vecteur de position</span>, qui encode sa place dans la séquence. <br />
-        La dimension de ces vecteurs est identique à celle des embeddings de tokens (par exemple, 512 ou 1024 dans les modèles modernes).
-        <br />
-        Ces vecteurs de position sont souvent définis dès le départ par des fonctions sinusoïdales ( cf <em>Attention Is All You Need</em>),
-        mais ils peuvent aussi être appris pendant l'entraînement.
+        La dimension de ces vecteurs est identique à celle des embeddings de tokens.
+
         <div class="info" style="font-size: 1em"
           >Publié en 2017 par des chercheurs de Google, <br />l'article « Attention Is All You Need » a révolutionné l'intelligence
           artificielle en introduisant l'architecture <b>Transformer</b>, base de l'<b>IA générative</b> moderne.</div
         >
+        Ces vecteurs de position sont définis dès le départ par des fonctions sinusoïdales (
+        <em>proposées par Attention Is All You Need</em> ). <br />
+        <em>(Ils peuvent aussi être appris pendant l'entraînement par les Transformer plus récents (BERT))</em>
 
-        <h3>
-          Embedding final :<strong> V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub></strong>
-        </h3>
+        <h3> Embedding final = somme des deux vecteurs </h3>
+        Pour l'apprentissage, le système d'embedding additionnera le vecteur du token au vecteur de sa position dans la séquence.
+
+        <h5
+          ><strong> V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub></strong></h5
+        >
         <p>
-          Pour l'apprentissage, le système d'embedding additionnera le vecteur du token au vecteur de sa position dans la séquence.
-
           <br />
-          Ce sont ces vecteurs <strong> V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub></strong> qui entreront dans le
-          traitement des couches de neurones.
+          Ce sont ces vecteurs <strong> V<sub>final</sub></strong> qui entreront dans le traitement des couches de neurones.
 
-          <br />La rétropropagation des erreurs ne sera affectée qu'aux vecteurs des tokens, initialisés aléatoirement au départ, les
-          vecteurs de position restant fixes.
+          <br />La rétropropagation des erreurs ne sera affectée qu'aux vecteurs des tokens, initialisés aléatoirement, les vecteurs de
+          position restant fixes (modèle <em>Attention Is All You Need</em>).
         </p>
         <p>
           Au fil des milliards de prédictions et de corrections (via la
-          <span class="keyword">rétropropagation des erreurs</span> vers les couches cachées), les valeurs numériques de ces vecteurs
-          évoluent. <br />
-          C’est là que les embedding capturent des relations sémantiques et syntaxiques:
+          <span class="keyword">rétropropagation des erreurs</span> vers les couches cachées), les embedding capturent des relations
+          sémantiques et syntaxiques:
           <b>des tokens sémantiquement proches finissent par avoir des embeddings proches.</b>
         </p>
 
@@ -335,13 +333,25 @@
           <p class="textTP">
             Dans notre micro-modèle, nous avons des vecteurs de dimension 16 pour chaque token (lettre) et les séquences (prénoms) sont de
             12 lettres maximum.<br />
-            On aura autant de variantes de<em> petit a</em> que de positions, ce qui les différencie pour un meilleur apprentissage. 
-  
-            </p
-
-          ><div class="image-container">
-            <img src="img/vFinal.png" height="600" alt="Représentation des embedding" />
+            On aura autant de variantes de<em> petit a</em> que de positions, ce qui les différencie pour un meilleur apprentissage.
+          </p>
+          <div class="image-container">
+            <img src="img/vFinal.png" height="500" alt="Représentation des embedding" />
           </div>
+        </div>
+
+        <h4>Matrice d'embedding</h4>
+        <p>
+          La matrice d'embedding d'un chunk se représente comme une matrice à 2 dimensions où :
+          <br />• chaque ligne correspond à un token du chunk (position 1, 2, 3, ..., N) <br />• chaque colonne correspond à une dimension
+          du vecteur V<sub>final</sub> (par exemple, 512 ou 1024 colonnes selon l'architecture; 16 pour notre cas) <br />• chaque cellule
+          contient la valeur numérique du vecteur V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub> pour ce token à cette
+          position.
+        </p>
+
+        <div class="image-container" style="text-align: center">
+          <img src="img/matrice_embedding.png" height="400" style="display: block; margin: 0 auto" />
+          <em> Matrice d'embedding de la séquence <b>Adam</b></em>
         </div>
       </div>
 
@@ -353,24 +363,28 @@
 
       <div class="section">
         <h2>3. Mécanisme d'attention : Capturer les relations contextuelles</h2>
-        <h3>scores d'attention</h3>
+        <h3>Têtes d'attention</h3>
         <p>
-          <b>L'attention</b> est un mécanisme qui permet au modèle de <em>pondérer l'importance</em> de
-          chaque token par rapport aux autres dans une séquence.
-        </p>
-        Chaque token de l'entrée possède son vecteur d'embedding V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub>.
-        <p>
-  
-          <br> À l'entrée de chaque couche d'attention, le vecteur d'embedding (V<sub>final</sub> = V<sub>Token</sub> + V<sub>position</sub>) est projeté trois fois par des matrices apprises :
-<br>Q (query) : « ce que je cherche »
-<br>K (key) : « ce que je contiens »
-<br>V (value) : « ce que je transmets »
+          <b>L'attention</b> est un mécanisme qui permet au modèle de <em>pondérer l'importance</em> de chaque token par rapport aux autres
+          dans une séquence. <br />L'entraînement peut utiliser plusieurs <span class="keyword">têtes d'attention</span> pour multiplier les
+          points de vue sur les relations entre tokens.
 
+          <br />
+          À l'entrée de chaque couche d'attention, le vecteur d'embedding (V<sub>final</sub>) est projeté trois fois par des matrices (qui
+          vont être apprises) et les résultats concaténés pour alimenter le réseau de neurones.
         </p>
+
         <p>
           L'architecture Transformer, base des modèles de langage modernes, repose entièrement sur ce mécanisme (<em>self-attention</em>),
           appliqué en parallèle à tous les tokens simultanément.
         </p>
+        <div class="image-container">
+          <img src="img/image_5d6b340.png" width="500" /><br />
+          <em> projection des vecteurs par les matrices des têtes d'attention</em>
+        </div>
+        Lors du pré-entraînement, les têtes se sont spécialisées et stabilisées : chacune a trouvé, dans ses poids figés, un type de
+        relation statistiquement rentable.
+        <br />Ces poids seront utilisés pour guider la génération.
       </div>
 
       <hr />
@@ -380,26 +394,152 @@
       <!-- ======================================================== -->
       <div class="section">
         <h2>4. Prédiction du token suivant : L'objectif final</h2>
+
         <p>
-          <strong>Ce qu'il faut savoir</strong> : Le modèle est entraîné pour <em>prédire le token suivant</em> dans une séquence,
-          conditionnellement à tous les tokens précédents.
+          <strong>Le principe central :</strong> le modèle apprend à <em>prédire le token suivant</em> dans une séquence, en tenant compte
+          de tous les tokens précédents.
         </p>
+
+        <div class="image-container">
+          <img src="img/visionNext.png" alt="Masquage des tokens futurs" /><br />
+          <em>Illustration avec les token-lettres de l'exemple "génération de prénoms"</em>
+        </div>
+
+        <h3>Le rôle des matrices Q, K, V</h3>
+        <p> Pour chaque token, les têtes d'attention utilisent trois matrices : </p>
+        <ul>
+          <li><strong>Q (Query)</strong> : « ce que je cherche »</li>
+          <li><strong>K (Key)</strong> : « ce que je contiens »</li>
+          <li><strong>V (Value)</strong> : « ce que je transmets »</li>
+        </ul>
+
+        <h3>Mécanique de l'apprentissage</h3>
+        <p> Illustrons avec la lettre <strong>a</strong> dans <em>Ad<strong>a</strong>m</em> : </p>
+
+        <ol>
+          <li
+            ><strong>Initialisation</strong> : W<sub>Q</sub> est remplie de valeurs aléatoires. Q du token « a » ne « cherche » rien, c'est
+            du bruit.</li
+          >
+
+          <li
+            ><strong>Propagation avant</strong> : calcul de Q<sub>a</sub> = x<sub>a</sub>.W<sub>Q</sub>, puis des scores Q<sub>a</sub>·K<sub
+              >j</sub
+            >
+            pour toutes les positions j précédentes, puis des poids d'attention, et enfin la prédiction.</li
+          >
+
+          <li
+            ><strong>Évaluation</strong> : comparaison avec la vraie lettre suivante (« m » dans Adam) via l'entropie croisée. Si erreur, la
+            perte est élevée.</li
+          >
+
+          <li
+            ><strong>Rétropropagation</strong> : calcul du gradient pour chaque poids de W<sub>Q</sub> afin de réduire la perte. Ce gradient
+            remonte toute la chaîne.</li
+          >
+
+          <li><strong>Mise à jour</strong> : l'optimiseur ajuste légèrement W<sub>Q</sub> dans le sens de l'amélioration.</li>
+        </ol>
+
+        <p> <strong>Répétition</strong> : ce processus est répété des milliards de fois sur des millions d'exemples. </p>
+
+        <div class="important-box">
+          <p>
+            <strong>Q et K évoluent ensemble</strong> : la perte est minimisée quand les K<sub>j</sub> aident Q à trouver la bonne
+            information. Le vecteur résultat en sortie de la tête est renforcé dans la direction qui a permis de réduire la perte.
+          </p>
+          <p>
+            <strong>V<sub>j</sub></strong> porte « ce qui est utile à quiconque prête attention à la position j ».
+          </p>
+        </div>
+
+        <h3>Pourquoi ça marche ?</h3>
         <p>
-          Cette tâche simple en apparence (<em>language modeling</em>) est à la base de toutes les capacités des grands modèles de langage.
-          En apprenant à prédire le mot suivant dans des milliards de phrases, le modèle internalise la grammaire, le vocabulaire, les
-          faits, et même des formes de raisonnement.
+          Cette tâche en apparence simple (<em>language modeling</em>) est à la base de toutes les capacités des grands modèles. En
+          apprenant à prédire le token suivant dans des milliards de phrases, le modèle internalise :
         </p>
+        <ul>
+          <li>la grammaire</li>
+          <li>le vocabulaire</li>
+          <li>les faits</li>
+          <li>les formes de raisonnement</li>
+        </ul>
+
         <p>
-          À l'inférence, le modèle génère du texte token par token, en utilisant ses propres prédictions comme contexte pour les suivantes
-          (génération <em>auto-régressive</em>).
+          <strong>À l'inférence</strong> : le modèle génère du texte token par token, en utilisant ses propres prédictions comme contexte
+          pour les suivantes (génération <em>auto-régressive</em>).
         </p>
       </div>
 
+      <hr />
+      <!-- ======================================================== -->
+      <!-- ILLUSTRATION -->
+      <!-- ======================================================== -->
+      <div class="section gold">
+        <h2> Illustrations </h2>
+        <p>
+          Deux petits modèles ont été entraîné avec un corpus type listes de mots en retenant une tokénisation par lettre.
+          <br />
+          Ces modèles génèrent des <i>prénoms</i> ou des <i>Injures</i> ( en fait des suites de lettres ) en fonction des scores de leur
+          apprentissage "token suivant".
+          <br />
+          Vous pourrez observer que les générations ne se ressemblent pas et que la méthode "token suivant" donne des résultats qui ne sont
+          pas dans le corpus d'entrée.
+          <br />C'est l'occasion d'expérimenter <b>le rôle de la <span class="keyword">température</span></b> lors des demandes faites à un
+          <span class="keyword">transformer</span>.
+        </p>
+        <p>
+          Le terme <span class="keyword">hallucination </span> du discours commun <b>est mal choisi</b> : Une IA n'a pas de <i>pensée</i> et
+          ne peut donc pas <i>divaguer</i>: Elle ne fait qu'<b>appliquer les poids appris</b>. <br />
+          Mais les enchaînements calculés peuvent générer des choses surprenantes aux humains mais qui restent arithmétiquement correctes.
+          C'est inhérent au système.
+          <br />
+
+          On pourra préférer d'autres formulations: "<em>Les IA parfois nous font du <b>baratin</b>"</em> ou encore
+          <em>"Plus d'une IA a un côté<b> bonimenteur</b>"</em> </p
+        ><div class="warning-box">
+          <p>
+            <br />Dans les prénoms générés, à côté de <b>"Paul" ou "Luc"</b>, on pourra trouver des inventions comme :
+            <b>"Mathicer" ou "Cénastir"</b>
+            <br />Et côté Haddock, à côté de<b> "Papou des Carpathes" ou "Soulographe"</b>, authentiques, on pourra trouver du
+            <i>baratin</i> :
+            <b>"Farceur d'emplômène" ou "Patapouf ontorde"</b>
+          </p>
+        </div>
+        <p
+          >Ces modèles ont été entraînés sur un ordinateur de bureau avec carte graphique intégrée. <br />
+          Les modèles résultants ( vocabulaire, poids) pèsent autour d'une centaine de kilo-octets et ont été sauvegardés dans un format
+          ouvert ONNX.
+        </p>
+        <div class="info" style="font-size: 1em">
+          ONNX (Open Neural Network Exchange) est un format ouvert d'échange de modèles de deep learning qui permet d'entraîner un modèle
+          dans un framework (PyTorch, TensorFlow…) puis de l'exporter pour le faire tourner ailleurs, notamment
+          <b>directement dans le navigateur</b>. <br /><b>ONNX Runtime Web </b> exécute l'inférence en local via WebGL, WebGPU ou
+          WebAssembly, sans serveur, avec confidentialité, faible latence et fonctionnement hors connexion.
+        </div>
+
+        <br />
+
+        <hr />
+        <div class="center" style="margin: 20px 0">
+          <h4>LLM entraîné sur des prénoms</h4>
+          <a href="../GPTLocal/generate_prenoms.html" class="more-info-button">Expérimenter ce transformer</a>
+        </div>
+        <br />
+
+        <hr />
+        <div class="center" style="margin: 20px 0">
+          <h4>LLM entraîné sur des injures du <i>capitaine Haddock</i></h4>
+          <a href="../GPTLocal/generate_injures.html" class="more-info-button">Expérimenter ce transformer</a>
+        </div>
+      </div>
       <hr />
 
       <!-- ======================================================== -->
       <!-- CONCLUSION -->
       <!-- ======================================================== -->
+
       <div class="section">
         <h2>🎯 Conclusion : La leçon du Chapitre 5</h2>
         <p>

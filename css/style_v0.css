@@ -1,5 +1,5 @@
 /* ===================================================================
-   STYLE.CSS - Styles communs pour le projet Boîte Blanche
+   style_v0.css - Styles communs pour le projet Boîte Blanche
    =================================================================== */
 
 /* ===================================================================
@@ -700,7 +700,8 @@ th {
     border-left: 2px solid var(--color-orange-dark);
     margin: var(--spacing-xs) 0;
     border-radius: var(--border-radius-sm);
-    display: inline-block; /* ou block selon votre besoin */
+    display: inline-block;
+    /* ou block selon votre besoin */
     white-space: normal;
 }
 
@@ -709,7 +710,7 @@ th {
 /* Style pour le tableau infoTP */
 .infoTP {
     width: 100%;
-    table-layout: auto;
+    table-layout: fixed;
     margin: var(--spacing-md) 0;
     border-collapse: collapse;
     background: linear-gradient(135deg, var(--color-orange-lighter), white);
@@ -722,25 +723,38 @@ th {
     border: 1px solid var(--color-gray);
     padding: var(--spacing-md);
     text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
 }
 
-/* Première colonne (étroite pour les titres) */
-.infoTP td:first-child,
-.infoTP th:first-child {
-    width: 1%;
-    white-space: nowrap;
+/* Largeurs des colonnes pour 3 colonnes */
+.infoTP td:nth-child(1),
+.infoTP th:nth-child(1) {
+    width: 20%;
     font-weight: bold;
 }
 
-/* Deuxième colonne (prend l'espace restant) */
-.infoTP td:last-child,
-.infoTP th:last-child {
-    width: 99%;
+.infoTP td:nth-child(2),
+.infoTP th:nth-child(2) {
+    width: 50%;
+}
+
+.infoTP td:nth-child(3),
+.infoTP th:nth-child(3) {
+    width: 30%;
 }
 
 .infoTP th {
     background: var(--color-gray-lighter);
     font-weight: bold;
+}
+
+/* Images dans les cellules - responsives */
+.infoTP td img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
 }
 
 /* Lignes paires du corps */
@@ -754,25 +768,36 @@ th {
         display: block;
         overflow-x: auto;
     }
-    
+
     .infoTP th,
     .infoTP td {
         white-space: normal;
-        min-width: 100px;
+        min-width: 80px;
         display: table-cell;
+        width: auto !important;
     }
-    
-    .infoTP td:first-child,
-    .infoTP th:first-child {
-        width: auto;
+
+    .infoTP td:nth-child(1),
+    .infoTP th:nth-child(1) {
+        min-width: 80px;
     }
-    
-    .infoTP td:last-child,
-    .infoTP th:last-child {
-        width: auto;
+
+    .infoTP td:nth-child(2),
+    .infoTP th:nth-child(2) {
+        min-width: 100px;
+    }
+
+    .infoTP td:nth-child(3),
+    .infoTP th:nth-child(3) {
+        min-width: 80px;
+    }
+
+    .infoTP td img {
+        max-width: 100%;
+        height: auto;
     }
 }
-    
+
 
 
 
@@ -1886,6 +1911,10 @@ footer {
     padding-bottom: var(--spacing-xl);
     margin: var(--spacing-xl) 0 var(--spacing-3xl);
     border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+}
+
+.section.gold {
+    border-left: 4px solid goldenrod;
 }
 
 .section p:first-child {

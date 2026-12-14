@@ -15,7 +15,7 @@ for icon in manifest["icons"]:
     assert (ROOT / icon["src"].removeprefix("./")).is_file(), icon["src"]
 
 service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
-for required in ("index.html", "css/style.css", "sw.js", "manifest.webmanifest",
+for required in ("index.html", "css/style_v0.css", "sw.js", "manifest.webmanifest",
                 "feux_tricolores/indexFeux.html", "vendor/chart.js/chart.umd.min.js",
                 "vendor/chart.js/LICENSE.md"):
     assert (ROOT / required).is_file(), required

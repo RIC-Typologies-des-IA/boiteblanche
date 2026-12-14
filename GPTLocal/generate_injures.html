@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin">
+    <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp">
+    <title>Générateur d'Injures ONNX</title>
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.0/dist/ort.min.js"></script>
+    <script>
+        // ==================== CONFIGURATION ONNX RUNTIME ====================
+        if (typeof ort !== 'undefined') {
+            ort.env.debug = false;
+            ort.env.wasm.numThreads = 1;
+            ort.env.wasm.simd = false;
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { 
+            color: #c0392b; 
+            border-bottom: 2px solid #c0392b; 
+            padding-bottom: 10px; 
+        }
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .control-group { margin-bottom: 15px; }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        button:hover:not(:disabled) { background: #a93226; }
+        #sourceBtn { background: #4caf50; }
+        #sourceBtn:hover { background: #388e3c; }
+        #clearBtn { background: #f44336; }
+        #clearBtn:hover { background: #d32f2f; }
+        #results {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            min-height: 100px;
+        }
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .name-item {
+            background: #ffebee;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+            color: #c0392b;
+            border: 1px solid #ffcdd2;
+        }
+        .source-item {
+            background: #e8f5e8;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+        .status { color: #666; font-style: italic; }
+        .error { color: #f44336; font-weight: 500; }
+        .info {
+            background: #ffebee;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #c0392b;
+        }
+        .loading {
+            color: #c0392b;
+            font-weight: 500;
+        }
+        .source-header {
+            color: #2e7d32;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>💢 Générateur d'injures <em>"à la Haddock"</em></h1>
+    
+    <div class="info">
+        ⚡ <b>Un modèle  a été chargé au démarrage</b> (entraîné sur ordinateur de bureau et converti en ONNX pour web).<br>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="temperature">🌡️ Température (0.1 = déterministe, 2.0 = aléatoire)</label>
+            <input type="number" id="temperature" value="0.6" min="0.1" max="2.0" step="0.1">
+        </div>
+
+        <div class="control-group">
+            <label for="count">🔢 Nombre d'injures à générer</label>
+            <input type="number" id="count" value="30" min="1" max="100">
+        </div>
+
+        <button id="generateBtn" disabled>Générer</button>
+        <button id="sourceBtn" disabled>Voir la source d'entraînement</button>
+        <button id="clearBtn" disabled>Effacer</button>
+    </div>
+
+    <div id="results">
+        <p class="status loading">Chargement du modèle en cours...</p>
+    </div>
+
+    <script>
+        // ==================== VOCABULAIRE EMBARQUÉ ====================
+        const EMBEDDED_VOCAB = {
+            stoi: {
+                " ": 0, "!": 1, "'": 2, "-": 3,
+                "A": 4, "B": 5, "C": 6, "D": 7, "E": 8, "F": 9, "G": 10, "H": 11,
+                "I": 12, "J": 13, "K": 14, "L": 15, "M": 16, "N": 17, "O": 18,
+                "P": 19, "Q": 20, "R": 21, "S": 22, "T": 23, "V": 24, "W": 25,
+                "Z": 26,
+                "a": 27, "b": 28, "c": 29, "d": 30, "e": 31, "f": 32, "g": 33,
+                "h": 34, "i": 35, "j": 36, "k": 37, "l": 38, "m": 39, "n": 40,
+                "o": 41, "p": 42, "q": 43, "r": 44, "s": 45, "t": 46, "u": 47,
+                "v": 48, "w": 49, "x": 50, "y": 51, "z": 52,
+                "É": 53, "à": 54, "â": 55, "è": 56, "é": 57, "ê": 58,
+                "î": 59, "ï": 60, "ô": 61, "û": 62
+            },
+            itos: {
+                0: " ", 1: "!", 2: "'", 3: "-",
+                4: "A", 5: "B", 6: "C", 7: "D", 8: "E", 9: "F", 10: "G", 11: "H",
+                12: "I", 13: "J", 14: "K", 15: "L", 16: "M", 17: "N", 18: "O",
+                19: "P", 20: "Q", 21: "R", 22: "S", 23: "T", 24: "V", 25: "W",
+                26: "Z",
+                27: "a", 28: "b", 29: "c", 30: "d", 31: "e", 32: "f", 33: "g",
+                34: "h", 35: "i", 36: "j", 37: "k", 38: "l", 39: "m", 40: "n",
+                41: "o", 42: "p", 43: "q", 44: "r", 45: "s", 46: "t", 47: "u",
+                48: "v", 49: "w", 50: "x", 51: "y", 52: "z",
+                53: "É", 54: "à", 55: "â", 56: "è", 57: "é", 58: "ê",
+                59: "î", 60: "ï", 61: "ô", 62: "û"
+            },
+            BOS: 63,
+            block_size: 24,
+            vocab_size: 64
+        };
+
+        // ==================== SOURCE D'ENTRAÎNEMENT (injures.txt) ====================
+        const TRAINING_SOURCE = [
+            "Accapareur", "Aérolithe", "Amiral de bateau-lavoir", "Amphitryon", "Anacoluthe",
+            "Analphabète", "Analphabète diplômé", "Animal", "Anthracite", "Anthropophage",
+            "Anthropopithèque", "Apache", "Apophtegme", "Apprenti - dictateur", "Arlequin",
+            "Ascenseur", "Astronaute d'eau douce", "Athlète complet", "Au large !", "Autocrate",
+            "Autodidacte", "Aztèques", "Babouin", "Bachi-bouzouk", "Bande de joyeux drilles",
+            "Bande d'ectoplasmes", "Bande d'emplâtres", "Bande d'enragés", "Bande d'escrocs",
+            "Bande d'hurluberlus", "Bande de bachi-bouzouks", "Bande de brutes", "Bande de canaques",
+            "Bande de Ku-Klux-Klans", "Bande de pirates", "Bande de sauvages", "Bande de voleurs",
+            "Bande de zapotèques", "Bandit", "Bayadère de carnaval", "Bibelot", "Bibendum",
+            "Bidule", "Fumisterie et compagnie", "Boit-sans-soif", "Bombe atomique", "Bon sang",
+            "Bonhomme", "Bougre", "Bougre d'ectoplasme", "Bougre de Canaque",
+            "Extrait de cornichon", "Crétin des Alpes", "Extrait d'hydrocarbure", "Jet d'eau ambulant",
+            "Marchand de guano", "Bougre de méchant Blanc", "Bougre de mouchard", "Bougre d'olibrius",
+            "Bougre d'ostrogoth", "Papou des Carpathes", "Petit cornichon", "Bougre de phénomène",
+            "Moule à gaufres", "Bougre de sauvage", "Bougre de zouaves", "Brigand", "Brontosaure",
+            "Brute", "Bulldozer à réaction", "Cachalot", "Cake-walk", "Calembredaine",
+            "Canaille", "Canaque", "Cannibale", "Cannibale emplumé", "Capitaine de lavoir",
+            "Casse-pieds", "Catachrèse", "Cataplasme", "Cercopithèque", "Cercueil volant",
+            "Chauffard", "Chenapan", "Cher petit ami", "Choléra", "Chouette mal empaillée",
+            "Chrysanthème", "Cigare volant", "Cloche à fromage", "Cloporte", "Clown",
+            "Clysopompe", "Coléoptère", "Coloquinte", "Coquin", "Cornemuse", "Cornichon",
+            "Cornichon diplômé", "Corsaire", "Coup de Trafalgar", "Coupe-jarret",
+            "Cow-boy de la route", "Crème d'emplâtre", "Crétin de l'Himalaya", "Crétin des Alpes",
+            "Crétin des Balkans", "Commerce noir", "Cromagnon", "Cuistre", "Cyanure",
+            "Cyclone", "Cyclone ambulant", "Cyclotron", "Cyrano à quatre pattes", "Diable",
+            "Diable de zouave", "Diablesse", "Dieu soit loué", "Diplodocus", "Doryphore",
+            "Doux agneaux", "Dynamiteur", "Écornifleur", "Écraseur", "Ectoplasme",
+            "Ectoplasme à roulettes", "Égoïste", "Électron", "Emplâtre", "Emplâtré à la graisse",
+            "Empoisonneur", "Encordé vous-même", "Énergumène", "Enfer et damnation", "Enragé",
+            "Épouvantail", "Équilibriste", "Esclavagiste", "Escogriffe", "Escroc", "Entêté",
+            "Extrait d'emplâtre", "Extrait d'hydrocarbure", "Extrait de cornichon", "Face de brute",
+            "Farceur", "Fatma de prisunic", "Faux frère", "Faux jeton", "Fieffé menteur",
+            "Fiston", "Flibustier", "Flibustier de carnaval", "Flûte", "Forban",
+            "Fourbe", "Frère de la côte", "Froussard", "Gaillard", "Galopin",
+            "Gamin", "Gangster", "Garde à la mie de pain", "Gargarisme", "Garnement",
+            "Gibier de potence", "Goujat", "Graine de vaurien", "Graisse de hérisson",
+            "Trombone à coulisse", "Grand escogriffe", "Grand lâche", "Gredin", "Grenouille",
+            "Gros-plein-de-soupe", "Grotesque polichinelle", "Gyroscope", "Hérétique",
+            "Hors-la-loi", "Hurluberlu", "Hydrocarbure", "Iconoclaste", "Inca de carnaval",
+            "Invertébré", "Isotope", "Ivrogne", "Jet d'eau ambulant", "Jeune chenapan",
+            "Jeune impertinent", "Jocrisse", "Judas", "Jus de réglisse", "Khroumir",
+            "Ku-Klux-Klan", "Kanak", "Lâche", "Lascar", "Lépidoptère", "Logarithme",
+            "Maboul", "Macaque", "Macrocéphale", "Malappris", "Malheureux",
+            "Malotru", "Mamelouk", "Marchand de guano", "Marchand de tapis",
+            "Marin d'eau douce", "Marmotte mal réveillée", "Maudit", "Mégacycle",
+            "Mégalomane", "Mercanti", "Mercenaire", "Mérinos", "Mérinos mal peignés",
+            "Migou de malheur", "Mille sabords", "Mille tonnerres", "Misérable",
+            "Misérable ectoplasme", "Misérable ver de terre", "Mitrailleur à bavette",
+            "Moratorium", "Moricaud", "Mouchard", "Moujik", "Moule à gaufres",
+            "Moussaillon", "Moussaillon de malheur", "Moussaillon du diable", "Mufle",
+            "Mussolini de carnaval", "Naufrageur", "Négrier", "Noix de coco",
+            "Nom d'une pipe", "Nyctalope", "Olibrius", "Ophicléide", "Ornithorynque",
+            "oryctérope", "Ostrogoth", "Ours mal léché", "Pachyderme", "Pacte à quatre",
+            "Paltoquet", "Pantoufle", "Papou", "Papou des Carpathes", "Paranoïaque",
+            "Parasites", "Patagon", "Patagon de Zoulou", "Patapouf", "Patate",
+            "Pauvre bougre", "Pauvre type", "Peau-rouge", "Pénultième", "Père volant",
+            "Péronnelle", "Perruche bavarde", "Perroquet déplumé", "Petit choléra",
+            "Petit délicat", "Petit ornithorynque", "Petite tigresse", "Petit vaurien",
+            "Phénomène", "Phlébotome", "Phylactère", "Phylloxéra", "Pignouf",
+            "Pirate", "Pirate d'eau douce", "Pirate du ciel", "Plein le dos",
+            "Pleurnichard", "Polichinelle", "Polygraphe", "Potentat", "Poussière",
+            "Profiteur", "Projectile guidé", "Protozoaire", "Pyromane", "Pyrophore",
+            "Que diable", "Rapace", "Rat", "Ravachol", "Renégat", "Rhizopode",
+            "Rocambole", "Sac à papier", "Mitrailleur à bavette", "Sacripant", "Sajou",
+            "Sale bête", "Sale vilaine bête", "Saltimbanque", "Sapajou", "Sapristi",
+            "Satrape", "Sauvage", "Sauvage d'aérolithe", "Scélérat", "Schizophrène",
+            "Scolopendre", "Scorpion", "Sémaphore", "Serpent", "Simili-Martien",
+            "Sinapisme", "Sinistre farceur", "Sombre brute", "Sombre oryctérope",
+            "Soulographe", "Tas de cornichons", "Tas de sauvages", "Tchouk-tchouk-nougat",
+            "Technocrate", "Terroriste", "Tête de lard", "Tête de mule",
+            "Têtu comme une mule", "Tigresse", "Tonnerre", "Tonnerre de Brest",
+            "Topinambour", "Tortionnaire", "Traîne-potence", "Traître", "Tricheur",
+            "Troglodyte", "Trompe-la-mort", "Troufignol", "Vampire", "Vandale",
+            "Va-nu-pieds", "Vaurien", "Végétarien", "Ver de terre", "Vermicelles",
+            "Vermine", "Vieille baderne", "Vieille branche", "Vieille coque rouillée",
+            "Vieille marmotte", "Vieux farceur", "Vieux frère", "Vipère",
+            "Vivisectionniste", "Volatile de malheur", "Voleur", "Voleur d'enfants",
+            "Wisigoths", "Zapotèque", "Zèbre", "Zigomar", "Zouave",
+            "Zouave interplanétaire", "Zoulou"
+        ];
+
+        // ==================== ÉTAT ====================
+        let model = null;
+        let showingSource = false;
+        let isGenerating = false;
+
+        // ==================== CHARGEMENT DU MODÈLE ====================
+        async function loadModel() {
+            const statusEl = document.getElementById('results');
+            statusEl.innerHTML = '<p class="status loading">Chargement du modèle ONNX...</p>';
+
+            try {
+                if (typeof ort === 'undefined') {
+                    throw new Error('ONNX Runtime Web non chargé');
+                }
+
+                // Charger le modèle
+                const modelPath = 'gpt_injures_all_in_one.onnx';
+                const response = await fetch(modelPath);
+                if (!response.ok) {
+                    throw new Error(`Modèle non trouvé: ${modelPath}`);
+                }
+
+                const modelBuffer = await response.arrayBuffer();
+                model = await ort.InferenceSession.create(modelBuffer);
+                
+                // Activer les boutons
+                document.getElementById('generateBtn').disabled = false;
+                document.getElementById('sourceBtn').disabled = false;
+                document.getElementById('clearBtn').disabled = false;
+
+                statusEl.innerHTML = '<p class="status">✅ Modèle chargé ! Prêt à générer.</p>';
+
+            } catch (error) {
+                console.error('Erreur de chargement:', error);
+                statusEl.innerHTML = `<p class="error">❌ Erreur: ${error.message}</p>`;
+            }
+        }
+
+        // ==================== GÉNÉRATION ====================
+        function softmax(logits, temperature = 1.0) {
+            const max = Math.max(...logits);
+            const exp = logits.map(x => Math.exp((x - max) / temperature));
+            const sum = exp.reduce((a, b) => a + b, 0);
+            return exp.map(x => x / sum);
+        }
+
+        function sampleFromProbs(probs) {
+            const r = Math.random();
+            let sum = 0;
+            for (let i = 0; i < probs.length; i++) {
+                sum += probs[i];
+                if (r <= sum) {
+                    return i;
+                }
+            }
+            return probs.length - 1;
+        }
+
+        async function generateInjures(count, temperature) {
+            if (!model) {
+                throw new Error('Modèle non chargé');
+            }
+
+            isGenerating = true;
+            const resultsDiv = document.getElementById('results');
+            const gridDiv = document.createElement('div');
+            gridDiv.className = 'names-grid';
+            
+            const names = [];
+
+            for (let i = 0; i < count; i++) {
+                const bos = EMBEDDED_VOCAB.BOS;
+                let tokens = [bos];
+                let sample = [];
+
+                for (let t = 0; t < EMBEDDED_VOCAB.block_size; t++) {
+                    // Créer le tensor d'entrée
+                    const idx = new ort.Tensor('int64', 
+                        BigInt64Array.from(tokens.map(x => BigInt(x))), 
+                        [1, tokens.length]);
+
+                    // Exécuter le modèle
+                    const inputs = { input: idx };
+                    const results = await model.run(inputs);
+                    const outputTensor = results.logits;
+                    const shape = outputTensor.dims;
+                    
+                    // Extraire UNIQUEMENT les logits du dernier token
+                    const lastTokenOffset = (shape[1] - 1) * shape[2];
+                    const logits = Array.from(outputTensor.data).slice(lastTokenOffset, lastTokenOffset + shape[2]);
+
+                    // Appliquer softmax avec température
+                    const probs = softmax(logits, temperature);
+
+                    // Échantillonner
+                    let token = sampleFromProbs(probs);
+                    
+                    // Vérifier que le token est valide
+                    if (token < 0 || token >= EMBEDDED_VOCAB.vocab_size) {
+                        console.warn(`Token invalide: ${token}, corrigé en BOS`);
+                        token = bos;
+                    }
+
+                    // Arrêter si BOS
+                    if (token === bos) {
+                        break;
+                    }
+
+                    // Ajouter au résultat
+                    sample.push(EMBEDDED_VOCAB.itos[token] || '?');
+                    tokens.push(token);
+                }
+
+                const injure = sample.join('');
+                names.push(injure);
+
+                // Afficher au fur et à mesure
+                const item = document.createElement('div');
+                item.className = 'name-item';
+                item.textContent = injure;
+                gridDiv.appendChild(item);
+
+                await new Promise(resolve => setTimeout(resolve, 0));
+            }
+
+            resultsDiv.innerHTML = '';
+            resultsDiv.appendChild(gridDiv);
+
+            return names;
+        }
+
+        // ==================== AFFICHER LA SOURCE ====================
+        function showSource() {
+            const resultsDiv = document.getElementById('results');
+            
+            const sourceHeader = document.createElement('div');
+            sourceHeader.className = 'source-header';
+            sourceHeader.textContent = `Source d'entraînement (${TRAINING_SOURCE.length}) injures tirées de Wikipedia.`;
+            
+            const gridDiv = document.createElement('div');
+            gridDiv.className = 'names-grid';
+            
+            TRAINING_SOURCE.forEach(injure => {
+                const item = document.createElement('div');
+                item.className = 'source-item';
+                item.textContent = injure;
+                gridDiv.appendChild(item);
+            });
+
+            resultsDiv.innerHTML = '';
+            resultsDiv.appendChild(sourceHeader);
+            resultsDiv.appendChild(gridDiv);
+            
+            showingSource = true;
+        }
+
+        // ==================== EFFACER ====================
+        function clearResults() {
+            const resultsDiv = document.getElementById('results');
+            if (showingSource) {
+                resultsDiv.innerHTML = '<p class="status">✅ Modèle chargé ! Prêt à générer.</p>';
+                showingSource = false;
+            } else {
+                resultsDiv.innerHTML = '<p class="status">Prêt à générer.</p>';
+            }
+        }
+
+        // ==================== ÉVÉNEMENTS ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Charger le modèle au démarrage
+            loadModel();
+
+            // Bouton Générer
+            document.getElementById('generateBtn').addEventListener('click', async () => {
+                const count = parseInt(document.getElementById('count').value) || 30;
+                const temperature = parseFloat(document.getElementById('temperature').value) || 0.6;
+
+                showingSource = false;
+                await generateInjures(count, temperature);
+            });
+
+            // Bouton Voir la source
+            document.getElementById('sourceBtn').addEventListener('click', () => {
+                showingSource = true;
+                showSource();
+            });
+
+            // Bouton Effacer
+            document.getElementById('clearBtn').addEventListener('click', clearResults);
+        });
+    </script>
+
+<footer>
+        <p>
+          <a href="../index.html">← Retour à l'index</a> |
+          <a href="../chapitre5/chapitre5.html">Chapitre 5 : La mécanique propre au langage</a>
+          |
+        </p>
+      </footer>
+
+
+
+</body>
+</html>

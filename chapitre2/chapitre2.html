@@ -1,434 +1,278 @@
 <!doctype html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>2 — Le réseau : composer des transformations</title>
-        <link rel="stylesheet" href="../css/style.css" />
-        <style>
-            
-        </style>
-    </head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2 — Le réseau : composer des transformations</title>
+    <link rel="stylesheet" href="../css/style_v0.css" />
+    <link rel="icon" href="../icons/icon.svg?v=2" type="image/svg+xml" />
+    <style></style>
+  </head>
 
-    <body>
-        <div class="container">
-            <h1>Composer des transformations</h1>
+  <body>
+    <div class="container">
+      <h1>Composer des transformations</h1>
 
-            <div class="section">
-                <h2>Combiner des neurones en réseau</h2>
-                <h4>Le perceptron est un classifieur binaire</h4>
-                <p>
-                    Tout neurone perceptron coupe l'espace en deux parties avec
-                    une frontière linéaire qui sépare sa zone d'activation de sa
-                    zone d'inhibition.
-                    <br />
-                    En deux dimensions, c'est une droite qui sépare l'espace en
-                    deux : un côté où la valeur de la prédiction est vraie (1)
-                    et un côté où elle est fausse (0).
-                </p>
+      <div class="section">
+        <h2>Combiner des neurones en réseau</h2>
+        <h4>Le perceptron est un classifieur binaire</h4>
+        <p>
+          Tout neurone perceptron coupe l'espace en deux parties avec une frontière linéaire qui sépare sa zone d'activation de sa zone
+          d'inhibition.
+          <br />
+          En deux dimensions, c'est une droite qui sépare l'espace en deux : un côté où la valeur de la prédiction est vraie (1) et un côté
+          où elle est fausse (0).
+        </p>
 
-                <h4>
-                    Exemple de combinaison de perceptrons: détecter une figure
-                    convexe dans l'espace
-                </h4>
-                <table
-                    class="activation-table"
-                    style="width: 100%; border-collapse: collapse"
-                >
-                    <tr>
-                        <td>
-                            <img
-                                width="400"
-                                src="img/cercleA12droites.png"
-                                alt="Approximation d'un disque avec 12 droites (12 neurones)"
-                            />
-                            <br /><em
-                                >Approximation d'un disque avec 12 droites</em
-                            >
-                        </td>
-                        <td>
-                            <br />
-                            <p>
-                                On peut cibler toute figure convexe à l'aide de
-                                multiples droites issues d'autant de
-                                perceptrons.
-                            </p>
-                            <p>
-                                Une entrée sera classifiée « dans le disque »
-                                <br />si <b>le point correspondant</b> se trouve
-                                du côté positif de <b>toutes</b> les droites.
-                            </p>
-                        </td>
-                    </tr>
-                </table>
+        <h4> Exemple de combinaison de perceptrons: détecter une figure convexe dans l'espace </h4>
+        <table class="activation-table" style="width: 100%; border-collapse: collapse">
+          <tr>
+            <td>
+              <img width="400" src="img/cercleA12droites.png" alt="Approximation d'un disque avec 12 droites (12 neurones)" />
+              <br /><em>Approximation d'un disque avec 12 droites</em>
+            </td>
+            <td>
+              <br />
+              <p> On peut cibler toute figure convexe à l'aide de multiples droites issues d'autant de perceptrons. </p>
+              <p>
+                Une entrée sera classifiée « dans le disque »
+                <br />si <b>le point correspondant</b> se trouve du côté positif de <b>toutes</b> les droites.
+              </p>
+            </td>
+          </tr>
+        </table>
 
-                <h4>Couche cachée</h4>
-                <p>
-                    Il faut deux niveaux de neurones de calcul: un découpage de
-                    l'espace par 12 neurones, une consolidation
-                    <em>(ET) </em>par un neurone final. <br />
-                    Le découpage se fait par une
-                    <span class="keyword">couche cachée</span> qui porte les
-                    neurones nécessaires. <br />La consolidation se fait à la
-                    <span class="keyword">couche de sortie</span> par une
-                    combinaison des sorties précédentes. <br />Le neurone de
-                    sortie répondra au final:
-                    <i
-                        >ce point x1,x2 est dans le disque (1) ou
-                        <i>en dehors</i> du disque (0).</i
-                    >
-                </p>
-                <div class="image-container">
-                    <img
-                        width="900px"
-                        src="img/reseauA12.png"
-                        alt="Réseau de 12 neurones"
-                    />
-                    <br /><em>
-                        Un
-                        <span class="keyword">réseau de neurones</span>
-                        perceptron
-                    </em>
-                </div>
-                <p>
-                    Ce réseau de neurones peut se construire avec des
-                    perceptrons en fixant les poids manuellement.
-                </p>
-
-                <code>
-                    Pour faire le <i>ET</i> de l'exemple du disque: à la sortie
-                    mettre tous les poids w<sub>i</sub> à 1 et le biais b à
-                    -11.5: <br />
-                    - Si tous les neurones cachés sortent à 1, la somme (∑
-                    h<sub>i</sub>w<sub>i</sub> + biais) = (12 - 11.5 = 0.5),
-                    sera positive et le résultat final sera 1. <br />- Si un
-                    seul neurone de la couche cachée sort à 0, alors la somme
-                    (11 -11.5) sera négative et le résultat final sera 0.</code
-                >
-
-                <p>
-                    <br />
-                    On a une solution, mais il est impossible de lui faire
-                    apprendre ces poids automatiquement car la fonction
-                    d'activation du perceptron est très limitée.
-                </p>
-            </div>
-            <div class="section">
-                <h4>
-                    Apprentissage des couches cachées: une limite bloquante du
-                    perceptron
-                </h4>
-                <p>
-                    Si, après calcul, la prédiction du perceptron ne se trouve
-                    pas sur le bon plateau, celui <b>attendu</b>, l'<span
-                        class="keyword"
-                        >erreur</span
-                    >
-                    à corriger sera de 1 ou -1. <br />La correction ne sait
-                    faire que des sauts brutaux : +1 (trop haut : descendre) ou
-                    −1 (trop bas : remonter).
-                </p>
-                <div class="image-container">
-                    <img
-                        src="img/relief01.png"
-                        width="600"
-                        alt="Front vertical du perceptron"
-                    />
-                </div>
-                <p>
-                    L'algorithme de Rosenblatt (cf. chapitre 1) permet d'ajuster
-                    les poids du neurone de sortie, mais il bute sur un obstacle
-                    majeur avec les couches cachées:
-
-                    <br />Il est impossible de répartir l'erreur binaire (+1 ou
-                    -1) en <b>demandant aux</b> neurones cachés, qui
-                    fonctionnent uniquement en 1 ou 0, des fractions de
-                    correction. <br />Cette limitation a bloqué l'entraînement
-                    des réseaux multicouches et provoqué le premier
-                    <b> <span class="keyword">hiver de l'IA</span></b
-                    >.
-                </p>
-                <div class="info">
-                    Le premier <b><i>hiver de l'IA</i></b> commence à la fin des
-                    années 1960, quand on démontre mathématiquement les limites
-                    du perceptron (en 1969). Le doute s'aggrave avec un rapport
-                    très critique publié en 1973 (Lighthill) qui a entraîné
-                    l'arrêt des financements publics. Il n'a pris fin qu'au
-                    début des années 1980, avec l'essor des systèmes experts
-                    puis le renouveau des réseaux de neurones à rétropropagation
-                    (1986).
-                </div>
-
-                <h4>Ce qu'il reste du perceptron d'origine</h4>
-                <p>
-                    <b>Le mécanisme</b>: Tout neurone fonctionne sur le même
-                    principe: le calcul d'un score brut qui sépare l'espace en
-                    deux parties. Ce sont les fonctions d'activation, qui
-                    transforment le score en prédiction, qui ont évolué.
-                    <br />
-                    <b>Le nom</b>: On continue d'utiliser abusivement le terme,
-                    comme dans <b>MLP</b> – Multi Layer <b>Perceptron</b>, alors
-                    que les neurones ne fonctionnent plus en tout ou rien par
-                    dépassement de seuil.
-                </p>
-            </div>
-
-            <div class="section">
-                <h2>
-                    L'idée qui a tout changé: remplacer le mur par une pente
-                </h2>
-                <p>
-                    <b>Une fonction d'activation</b> en pente douce (continue et
-                    dérivable et bornée entre 0 et 1) permet de mesurer finement
-                    l'erreur.
-                </p>
-                <div class="important-box">
-                    Là où le seuil du perceptron ne pouvait dire que « trop haut
-                    ou trop bas » quelle que soit la position,
-
-                    <br />une pente donne
-                    <b>à la fois la direction et la distance à parcourir</b>
-                    pour réduire l'écart à la cible.
-                </div>
-
-                <h3>Fonctions d'activation des réseaux de neurones</h3>
-
-                <div class="table-container">
-                    <table class="activation-table">
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <div class="center">
-                                        <img
-                                            src="img/sigmoid.png"
-                                            width="400"
-                                            alt="Front lissé de la sigmoide"
-                                        />
-                                        <br />
-                                        <h4>sigmoid</h4>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="center">
-                                        <img
-                                            src="img/tanh.png"
-                                            width="400"
-                                            alt="Front tangente H"
-                                        />
-                                        <br />
-                                        <h4>tanh</h4>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="center">
-                                        <img
-                                            src="img/relu05.png"
-                                            width="350"
-                                            alt="Front ReLU"
-                                        />
-                                        <br />
-                                        <h4>ReLU</h4>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <b>Sigmoïde</b> (ou <i>logistic</i>, années
-                                    1970) : une courbe en S douce qui écrase
-                                    toute valeur entre 0 et 1.
-                                </td>
-                                <td>
-                                    <b>Tanh</b> : <b>Tanh</b> : courbe en S
-                                    <b>variante</b> entre -1 et +1 Centrée sur
-                                    zéro, elle converge souvent plus vite.
-                                </td>
-                                <td>
-                                    <b>ReLU</b> (<i>Rectified Linear Unit</i>,
-                                    popularisée en 2010) : Ultra simple à
-                                    calculer, elle a permis d'entraîner des
-                                    réseaux très profonds et a déclenché la
-                                    révolution du <b>deep learning</b>.
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <h4>
-                    Choix de la fonction d'activation :
-                    <span class="keyword">empirisme et biais</span>
-                </h4>
-                <p>
-                    Aucune fonction n'est universellement optimale :
-                    <b>sigmoïde</b> sature pour les valeurs extrêmes,
-                    <b>tanh</b> (centrée sur zéro) converge plus vite mais
-                    partage ce problème, <b>ReLU</b> évite la saturation mais
-                    introduit une asymétrie (valeurs négatives = 0) et peut
-                    "tuer" des neurones.
-                    <br />
-                    Leur sélection relève donc de <b>l'expérience</b> plutôt que
-                    d'une preuve théorique, chaque choix introduisant des
-                    <b>biais distincts</b> dans le comportement du réseau.
-                </p>
-            </div>
-
-            <div class="section">
-                <h4>
-                    Softmax : Une fonction de groupe pour les classifications
-                    multi-classes
-                </h4>
-                <p>
-                    Les multiples sorties produisent des résultats numériques
-                    indépendants, <b>difficiles à comparer</b> lorsqu'il faut
-                    choisir parmi <i>n</i> classes.
-                </p>
-
-                <p>
-                    La fonction <span class="keyword">Softmax</span> transforme
-                    les scores de sortie (les <i>logits</i>, valeurs brutes sans
-                    unité ni sens statistique) en une distribution normalisée
-                    sur les classes, interprétable comme des niveaux de
-                    confiance relatifs. (Les valeurs sont ramenées entre 0 et 1
-                    et leur somme est toujours égale à 1)
-                    <br />
-                    Cette distribution accentue les différences : plus un score
-                    dépasse les autres,
-                    <b
-                        >plus il obtient une part disproportionnellement
-                        grande.</b
-                    >
-                </p>
-
-                <div class="center">
-                    <img
-                        src="img/softmax.png"
-                        width="900"
-                        alt="Courbe du softmax : amplification des différences entre scores"
-                    />
-                    <p>
-                        <em>
-                            Formule : pour un vecteur <b>z</b> = [z₁, z₂, ...,
-                            zₙ], softmax(z)<sub>i</sub> = e<sup>zᵢ</sup> /
-                            Σ(e<sup>zⱼ</sup>)
-                        </em>
-                    </p>
-                </div>
-
-                <p>
-                    <br />C'est ainsi que sont présentés
-                    <span class="keyword">les scores de confiance</span>
-                    dans les classifieurs multi-classes.
-                </p>
-
-                <div class="important-box">
-                    <p>
-                        <strong
-                            >Température : contrôle de la concentration</strong
-                        >
-                        &nbsp;&nbsp;<em
-                            >(formule étendue: softmax(z/T)<sub>i</sub> = e<sup
-                                >zᵢ/T</sup
-                            >
-                            / Σ(e<sup>zⱼ/T</sup>)></em
-                        >
-                        <br />
-                        La Softmax peut être paramétrée avec une
-                        <span class="keyword">température T</span> : plus
-                        <b>T est élevée</b>, plus la distribution est uniforme ;
-                        plus <b>T est basse</b>, plus une classe domine.
-                        <br />
-                        <strong>En pratique :</strong> une température
-                        <b>basse</b> produit des réponses
-                        <b>fiables et répétables</b> (une classe clairement
-                        dominante), tandis qu'une température
-                        <b>haute</b> favorise la <b>diversité</b> et
-                        l'exploration de classes moins probables.
-                    </p>
-                </div>
-            </div>
-
-            <div class="section">
-                <h2>Résumé du chapitre 2</h2>
-                <p>
-                    Ce chapitre révèle <b>trois mécanismes</b> indispensables au
-                    fonctionnement des réseaux mais qui doivent alerter sur la
-                    fragilité de leurs prédictions :
-                </p>
-                <ol>
-                    <li>
-                        <b>Les fonctions d’activation continues</b> (<em>sigmoïde, tanh, ReLU</em> parmi les plus courantes):<br />
-                        en remplaçant le mur binaire par une pente, elles
-                        permettent un <b>apprentissage fin</b> des poids, y
-                        compris dans les couches cachées. <br />Mais leur choix
-                        est <b>empirique</b> et influence radicalement le
-                        comportement du réseau.
-                    </li>
-                    <li>
-                        <b>Les couches cachées</b> : en superposant des
-                        neurones, on dépasse la simple séparation linéaire des
-                        classes. <br />
-                        Elles permettent de modéliser des frontières complexes,
-                        mais leur architecture (nombre de neurones, profondeur)
-                        relève de l’<b>essai-erreur</b>, sans justification
-                        théorique absolue.
-                    </li>
-                    <li>
-                        <b>La Softmax</b> : elle transforme des scores bruts en
-                        une <b>distribution de confiance</b>, lisible et
-                        comparable pour les
-                        <b>classifications multi-classes</b>. <br />Mais elle ne
-                        produit <b>pas de probabilités</b> au sens statistique,
-                        seulement des <i>niveaux de confiance relatifs</i> — des
-                        scores amplifiés par construction, et dont
-                        l’interprétation dépend d’un paramètre arbitraire (la
-                        température).
-                    </li>
-                </ol>
-
-                <h4>A retenir</h4>
-                <p>
-                    Ces outils transforment des calculs bruts en
-                    <b><i>apparence de certitude</i></b
-                    >. <br />Les résultats d’un réseau, aussi nets soient-ils
-                    (ex. : 98 % de confiance), reposent sur des choix non fondés
-                    théoriquement et des <b>approximations successives</b>.
-                </p>
-                <p>
-                    Le chapitre suivant montrera comment l’apprentissage,
-                    <b
-                        >en permettant au réseau d’adapter automatiquement ses
-                        poids</b
-                    >, ouvre la porte à des capacités bien plus puissantes —
-                    mais ajoute aussi une nouvelle couche d’incertitude.
-                </p>
-            </div>
+        <h4>Couche cachée</h4>
+        <p>
+          Il faut deux niveaux de neurones de calcul: un découpage de l'espace par 12 neurones, une consolidation
+          <em>(ET) </em>par un neurone final. <br />
+          Le découpage se fait par une
+          <span class="keyword">couche cachée</span> qui porte les neurones nécessaires. <br />La consolidation se fait à la
+          <span class="keyword">couche de sortie</span> par une combinaison des sorties précédentes. <br />Le neurone de sortie répondra au
+          final:
+          <i>ce point x1,x2 est dans le disque (1) ou <i>en dehors</i> du disque (0).</i>
+        </p>
+        <div class="image-container">
+          <img width="900px" src="img/reseauA12.png" alt="Réseau de 12 neurones" />
+          <br /><em>
+            Un
+            <span class="keyword">réseau de neurones</span>
+            perceptron
+          </em>
         </div>
+        <p> Ce réseau de neurones peut se construire avec des perceptrons en fixant les poids manuellement. </p>
 
-        <hr />
-        <div
-            style="
-                margin-top: 40px;
-                text-align: center;
-                padding: 20px;
-                background-color: #f8f9fa;
-                border-top: 1px solid #e9ecef;
-            "
+        <code>
+          Pour faire le <i>ET</i> de l'exemple du disque: à la sortie mettre tous les poids w<sub>i</sub> à 1 et le biais b à -11.5: <br />
+          - Si tous les neurones cachés sortent à 1, la somme (∑ h<sub>i</sub>w<sub>i</sub> + biais) = (12 - 11.5 = 0.5), sera positive et
+          le résultat final sera 1. <br />- Si un seul neurone de la couche cachée sort à 0, alors la somme (11 -11.5) sera négative et le
+          résultat final sera 0.</code
         >
-            <p style="margin-bottom: 15px">
-                <a
-                    href="../index.html"
-                    style="
-                        margin-right: 20px;
-                        text-decoration: none;
-                        color: #007bff;
-                    "
-                    >↩ Retour au sommaire</a
-                >
-                <a
-                    href="../chapitre3/chapitre3.html"
-                    style="text-decoration: none; color: #007bff"
-                    >→ Aller au chapitre suivant</a
-                >
-            </p>
+
+        <p>
+          <br />
+          On a une solution, mais il est impossible de lui faire apprendre ces poids automatiquement car la fonction d'activation du
+          perceptron est très limitée.
+        </p>
+      </div>
+      <div class="section">
+        <h4> Apprentissage des couches cachées: une limite bloquante du perceptron </h4>
+        <p>
+          Si, après calcul, la prédiction du perceptron ne se trouve pas sur le bon plateau, celui <b>attendu</b>, l'<span class="keyword"
+            >erreur</span
+          >
+          à corriger sera de 1 ou -1. <br />La correction ne sait faire que des sauts brutaux : +1 (trop haut : descendre) ou −1 (trop bas :
+          remonter).
+        </p>
+        <div class="image-container">
+          <img src="img/relief01.png" width="600" alt="Front vertical du perceptron" />
         </div>
-    </body>
+        <p>
+          L'algorithme de Rosenblatt (cf. chapitre 1) permet d'ajuster les poids du neurone de sortie, mais il bute sur un obstacle majeur
+          avec les couches cachées:
+
+          <br />Il est impossible de répartir l'erreur binaire (+1 ou -1) en <b>demandant aux</b> neurones cachés, qui fonctionnent
+          uniquement en 1 ou 0, des fractions de correction. <br />Cette limitation a bloqué l'entraînement des réseaux multicouches et
+          provoqué le premier <b> <span class="keyword">hiver de l'IA</span></b
+          >.
+        </p>
+        <div class="info">
+          Le premier <b><i>hiver de l'IA</i></b> commence à la fin des années 1960, quand on démontre mathématiquement les limites du
+          perceptron (en 1969). Le doute s'aggrave avec un rapport très critique publié en 1973 (Lighthill) qui a entraîné l'arrêt des
+          financements publics. Il n'a pris fin qu'au début des années 1980, avec l'essor des systèmes experts puis le renouveau des réseaux
+          de neurones à rétropropagation (1986).
+        </div>
+
+        <h4>Ce qu'il reste du perceptron d'origine</h4>
+        <p>
+          <b>Le mécanisme</b>: Tout neurone fonctionne sur le même principe: le calcul d'un score brut qui sépare l'espace en deux parties.
+          Ce sont les fonctions d'activation, qui transforment le score en prédiction, qui ont évolué.
+          <br />
+          <b>Le nom</b>: On continue d'utiliser abusivement le terme, comme dans <b>MLP</b> – Multi Layer <b>Perceptron</b>, alors que les
+          neurones ne fonctionnent plus en tout ou rien par dépassement de seuil.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2> L'idée qui a tout changé: remplacer le mur par une pente </h2>
+        <p>
+          <b>Une fonction d'activation</b> en pente douce (continue et dérivable et bornée entre 0 et 1) permet de mesurer finement
+          l'erreur.
+        </p>
+        <div class="important-box">
+          Là où le seuil du perceptron ne pouvait dire que « trop haut ou trop bas » quelle que soit la position,
+
+          <br />une pente donne
+          <b>à la fois la direction et la distance à parcourir</b>
+          pour réduire l'écart à la cible.
+        </div>
+
+        <h3>Fonctions d'activation des réseaux de neurones</h3>
+
+        <div class="table-container">
+          <table class="activation-table">
+            <tbody>
+              <tr>
+                <td>
+                  <div class="center">
+                    <img src="img/sigmoid.png" width="400" alt="Front lissé de la sigmoide" />
+                    <br />
+                    <h4>sigmoid</h4>
+                  </div>
+                </td>
+                <td>
+                  <div class="center">
+                    <img src="img/tanh.png" width="400" alt="Front tangente H" />
+                    <br />
+                    <h4>tanh</h4>
+                  </div>
+                </td>
+                <td>
+                  <div class="center">
+                    <img src="img/relu05.png" width="350" alt="Front ReLU" />
+                    <br />
+                    <h4>ReLU</h4>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td> <b>Sigmoïde</b> (ou <i>logistic</i>, années 1970) : une courbe en S douce qui écrase toute valeur entre 0 et 1. </td>
+                <td>
+                  <b>Tanh</b> : <b>Tanh</b> : courbe en S <b>variante</b> entre -1 et +1 Centrée sur zéro, elle converge souvent plus vite.
+                </td>
+                <td>
+                  <b>ReLU</b> (<i>Rectified Linear Unit</i>, popularisée en 2010) : Ultra simple à calculer, elle a permis d'entraîner des
+                  réseaux très profonds et a déclenché la révolution du <b>deep learning</b>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>
+          Choix de la fonction d'activation :
+          <span class="keyword">empirisme et biais</span>
+        </h4>
+        <p>
+          Aucune fonction n'est universellement optimale :
+          <b>sigmoïde</b> sature pour les valeurs extrêmes, <b>tanh</b> (centrée sur zéro) converge plus vite mais partage ce problème,
+          <b>ReLU</b> évite la saturation mais introduit une asymétrie (valeurs négatives = 0) et peut "tuer" des neurones.
+          <br />
+          Leur sélection relève donc de <b>l'expérience</b> plutôt que d'une preuve théorique, chaque choix introduisant des
+          <b>biais distincts</b> dans le comportement du réseau.
+        </p>
+      </div>
+
+      <div class="section">
+        <h4> Softmax : Une fonction de groupe pour les classifications multi-classes </h4>
+        <p>
+          Les multiples sorties produisent des résultats numériques indépendants, <b>difficiles à comparer</b> lorsqu'il faut choisir parmi
+          <i>n</i> classes.
+        </p>
+
+        <p>
+          La fonction <span class="keyword">Softmax</span> transforme les scores de sortie (les <i>logits</i>, valeurs brutes sans unité ni
+          sens statistique) en une distribution normalisée sur les classes, interprétable comme des niveaux de confiance relatifs. (Les
+          valeurs sont ramenées entre 0 et 1 et leur somme est toujours égale à 1)
+          <br />
+          Cette distribution accentue les différences : plus un score dépasse les autres,
+          <b>plus il obtient une part disproportionnellement grande.</b>
+        </p>
+
+        <div class="center">
+          <img src="img/softmax.png" width="900" alt="Courbe du softmax : amplification des différences entre scores" />
+          <p>
+            <em> Formule : pour un vecteur <b>z</b> = [z₁, z₂, ..., zₙ], softmax(z)<sub>i</sub> = e<sup>zᵢ</sup> / Σ(e<sup>zⱼ</sup>) </em>
+          </p>
+        </div>
+
+        <p>
+          <br />C'est ainsi que sont présentés
+          <span class="keyword">les scores de confiance</span>
+          dans les classifieurs multi-classes.
+        </p>
+
+        <div class="important-box">
+          <p>
+            <strong>Température : contrôle de la concentration</strong>
+            &nbsp;&nbsp;<em>(formule étendue: softmax(z/T)<sub>i</sub> = e<sup>zᵢ/T</sup> / Σ(e<sup>zⱼ/T</sup>)></em>
+            <br />
+            La Softmax peut être paramétrée avec une
+            <span class="keyword">température T</span> : plus <b>T est élevée</b>, plus la distribution est uniforme ; plus
+            <b>T est basse</b>, plus une classe domine.
+            <br />
+            <strong>En pratique :</strong> une température <b>basse</b> produit des réponses <b>fiables et répétables</b> (une classe
+            clairement dominante), tandis qu'une température <b>haute</b> favorise la <b>diversité</b> et l'exploration de classes moins
+            probables.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Résumé du chapitre 2</h2>
+        <p>
+          Ce chapitre révèle <b>trois mécanismes</b> indispensables au fonctionnement des réseaux mais qui doivent alerter sur la fragilité
+          de leurs prédictions :
+        </p>
+        <ol>
+          <li>
+            <b>Les fonctions d’activation continues</b> (<em>sigmoïde, tanh, ReLU</em> parmi les plus courantes):<br />
+            en remplaçant le mur binaire par une pente, elles permettent un <b>apprentissage fin</b> des poids, y compris dans les couches
+            cachées. <br />Mais leur choix est <b>empirique</b> et influence radicalement le comportement du réseau.
+          </li>
+          <li>
+            <b>Les couches cachées</b> : en superposant des neurones, on dépasse la simple séparation linéaire des classes. <br />
+            Elles permettent de modéliser des frontières complexes, mais leur architecture (nombre de neurones, profondeur) relève de
+            l’<b>essai-erreur</b>, sans justification théorique absolue.
+          </li>
+          <li>
+            <b>La Softmax</b> : elle transforme des scores bruts en une <b>distribution de confiance</b>, lisible et comparable pour les
+            <b>classifications multi-classes</b>. <br />Mais elle ne produit <b>pas de probabilités</b> au sens statistique, seulement des
+            <i>niveaux de confiance relatifs</i> — des scores amplifiés par construction, et dont l’interprétation dépend d’un paramètre
+            arbitraire (la température).
+          </li>
+        </ol>
+
+        <h4>A retenir</h4>
+        <p>
+          Ces outils transforment des calculs bruts en
+          <b><i>apparence de certitude</i></b
+          >. <br />Les résultats d’un réseau, aussi nets soient-ils (ex. : 98 % de confiance), reposent sur des choix non fondés
+          théoriquement et des <b>approximations successives</b>.
+        </p>
+        <p>
+          Le chapitre suivant montrera comment l’apprentissage,
+          <b>en permettant au réseau d’adapter automatiquement ses poids</b>, ouvre la porte à des capacités bien plus puissantes — mais
+          ajoute aussi une nouvelle couche d’incertitude.
+        </p>
+      </div>
+    </div>
+
+    <hr />
+    <div style="margin-top: 40px; text-align: center; padding: 20px; background-color: #f8f9fa; border-top: 1px solid #e9ecef">
+      <p style="margin-bottom: 15px">
+        <a href="../index.html" style="margin-right: 20px; text-decoration: none; color: #007bff">↩ Retour au sommaire</a>
+        <a href="../chapitre3/chapitre3.html" style="text-decoration: none; color: #007bff">→ Aller au chapitre suivant</a>
+      </p>
+    </div>
+  </body>
 </html>

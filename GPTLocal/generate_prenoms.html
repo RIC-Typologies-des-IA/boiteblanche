@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin">
     <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp">
-    <title>Générateur de prénoms ONNX</title>
+    <title>Générateur de prénoms</title>
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.0/dist/ort.min.js"></script>
     <script>
         // ==================== CONFIGURATION ONNX RUNTIME ====================
@@ -57,8 +57,8 @@
         }
         button:disabled { background: #ccc; cursor: not-allowed; }
         button:hover:not(:disabled) { background: #005ba1; }
-        #trainBtn { background: #f4a536; }
-        #trainBtn:hover { background: #d3532f; }
+        #clearBtn { background: #f44336; }
+        #clearBtn:hover { background: #d32f2f; }
         #sourceBtn { background: #4caf50; }
         #sourceBtn:hover { background: #388e3c; }
         #results {
@@ -114,22 +114,16 @@
     </style>
 </head>
 <body>
-    <h1>🌐 Générateur de prénoms ONNX</h1>
+    <h1>🌐 Générateur de prénoms</h1>
     
     <div class="info">
-        <b>ONNX = Open Neural Network Exchange</b> (Échange Ouvert de Réseaux de Neurones): <br>
-        ( format de fichier open source pour partager des modèles d'intelligence artificielle.)
-<br>
-       <b> ⚡ Un modèle ONNX entraîné précédemment  a été chargé au démarrage pour l'utiliser ici en inférence.</b>
+        ⚡ Un modèle ( entraîné par un programme python avec gpu) a été chargé au démarrage.<br>
         
     </div>
 
     <div class="controls">
         <div class="control-group">
-            <label for="temperature"><br>🌡️ Température (0.1 - 0.3 = déterministe, 0.4 - 0.7 = Équilibré , 0.8 - 1.5 = Créatif, 1.5+ = peu réaliste)</label>
-
-
-
+            <label for="temperature">🌡️ Température (0.1 = déterministe, 2.0 = aléatoire)</label>
             <input type="number" id="temperature" value="0.6" min="0.1" max="2.0" step="0.1">
         </div>
 
@@ -140,8 +134,7 @@
 
         <button id="generateBtn" disabled>Générer</button>
         <button id="sourceBtn" disabled>Voir la source d'entraînement</button>
-        <button id="trainBtn">Comprendre en détail</button> 
-  
+      <!--  <button id="clearBtn">Effacer</button>  -->
     </div>
 
     <div id="results">
@@ -170,7 +163,7 @@
                 52: "ç", 53: "è", 54: "é", 55: "ë", 56: "î", 57: "ï", 58: "ô"
             },
             BOS: 59,
-            block_size: 16,
+            block_size: 12,
             vocab_size: 60
         };
 
@@ -268,7 +261,7 @@
         // ==================== GÉNÉRATEUR ONNX ====================
         
         class GPTONNXGenerator {
-            constructor(session, vocab, temperature = 0.6, blockSize = 16) {
+            constructor(session, vocab, temperature = 0.6, blockSize = 12) {
                 this.session = session;
                 this.stoi = vocab.stoi;
                 this.itos = Object.entries(vocab.itos).reduce((acc, [k, v]) => {
@@ -326,7 +319,7 @@
 
         const generateBtn = document.getElementById('generateBtn');
         const sourceBtn = document.getElementById('sourceBtn');
-        const trainBtn = document.getElementById('trainBtn');
+        <!--const clearBtn = document.getElementById('clearBtn');-->
         const resultsDiv = document.getElementById('results');
 
         // ==================== CHARGEMENT AUTOMATIQUE ====================
@@ -397,13 +390,18 @@
         sourceBtn.addEventListener('click', () => {
             showResults(TRAINING_SOURCE, true);
         });
-
-
-        trainBtn.addEventListener('click', () => {
-             window.location.href = "explication.html";
+/*
+        clearBtn.addEventListener('click', () => {
+            if (ortSession) {
+                ortSession = null;
+                generateBtn.disabled = true;
+                sourceBtn.disabled = true;
+                showStatus('Modèle déchargé. Rechargez la page pour recommencer.');
+            } else {
+                showStatus('Chargez un modèle pour commencer.');
+            }
         });
-
-
+*/
         // ==================== INITIALISATION ====================
         
         window.addEventListener('DOMContentLoaded', async () => {
@@ -414,5 +412,12 @@
             await loadDefaultModel();
         });
     </script>
+    <footer>
+        <p>
+          <a href="../index.html">← Retour à l'index</a> |
+          <a href="../chapitre5/chapitre5.html">Chapitre 5 : La mécanique propre au langage</a>
+          |
+        </p>
+      </footer>
 </body>
 </html>

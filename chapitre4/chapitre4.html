@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chapitre 4 : Une même mécanique, des objectifs différents</title>
-    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/style_v0.css" />
+    <link rel="icon" href="../icons/icon.svg?v=2" type="image/svg+xml" />
   </head>
 
   <body>
@@ -139,7 +140,7 @@
                 <img src="img/chatChien.png" width="100px" />
               </td>
               <td rowspan="2">Chat</td>
-              <td rowspan="2"> <span style="color: red; font-size: 24px">✗</span>  Chien </td>
+              <td rowspan="2"> <span style="color: red; font-size: 24px">✗</span> Chien </td>
               <td>53%</td>
               <td>faible, correction standard</td>
             </tr>
@@ -155,7 +156,7 @@
               <td>I</td>
               <td>Je</td>
               <td>
-                <span style="color: yellowgreen; font-size: 24px;">&#10003;</span> 
+                <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
                 Je
               </td>
               <td>99%</td>
@@ -164,7 +165,7 @@
             <tr>
               <td rowspan="2">love</td>
               <td rowspan="2">aime</td>
-              <td rowspan="2"> <span style="color: red; font-size: 24px">✗</span>  admire </td>
+              <td rowspan="2"> <span style="color: red; font-size: 24px">✗</span> admire </td>
               <td>95%</td>
               <td> 🔥 Enorme, correction forte des poids du réseau. </td>
             </tr>
@@ -176,7 +177,7 @@
               <td>cats</td>
               <td>chats</td>
               <td>
-                <span style="color: yellowgreen; font-size: 24px;">&#10003;</span> 
+                <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
                 chats
               </td>
               <td>98%</td>
@@ -260,7 +261,6 @@
 
         <h3>Apport d'un réseau de neurones avec couches cachées</h3>
 
-
         <p>
           Avec le même jeu d'entraînement mais avec des couches cachées utilisant des fonctions non linéaires (comme ReLU), on autorise des
           courbes de séparation au lieu de droites.
@@ -335,13 +335,13 @@
                 Valeur : estimation du résultat
               </td>
               <td>
-                <span style="color: yellowgreen; font-size: 24px;">&#10003;</span> 
+                <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
                 e4 (meilleur coup)
               </td>
               <td> +1.0 (victoire) → Renforcement fort des poids pour cette politique </td>
             </tr>
             <tr>
-              <td> <span style="color: red; font-size: 24px;">✗</span> d4 (mauvais coup) </td>
+              <td> <span style="color: red; font-size: 24px">✗</span> d4 (mauvais coup) </td>
               <td> -1.0 (défaite) → Affaiblissement des poids pour cette politique, renforcement de e4 </td>
             </tr>
 
@@ -357,13 +357,13 @@
                 ↑ Haut, ↓ Bas, ← Gauche, → Droite
               </td>
               <td>
-                <span style="color: yellowgreen; font-size: 24px;">&#10003;</span> 
+                <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
                 → (droite, vers la sortie)
               </td>
               <td> +10.0 → Mise à jour des poids : Q(→) augmente fortement </td>
             </tr>
             <tr>
-              <td> <span style="color: red; font-size: 24px;">✗</span> ↑ (haut, dans un mur) </td>
+              <td> <span style="color: red; font-size: 24px">✗</span> ↑ (haut, dans un mur) </td>
               <td> -5.0 → Mise à jour : Q(↑) diminue, Q(→) augmente </td>
             </tr>
           </tbody>
@@ -400,7 +400,7 @@
       </div>
 
       <table class="table-equal">
-        <thead style=" font-size: 20px">
+        <thead style="font-size: 20px">
           <tr>
             <th><strong>Critère</strong></th>
             <th><strong>Phase d'entraînement</strong></th>
@@ -469,7 +469,7 @@
           <li> <strong>La fonction de perte</strong> : cross-entropy, MSE, récompense... </li>
         </ul>
         <p>Cette compréhension est essentielle pour :</p>
-        <ul class = "textTP">
+        <ul class="textTP">
           <li> <strong>Démystifier</strong> : Pas d'IA « magique » vs. « basique »... juste des objectifs différents. </li>
           <li> <strong>Évaluer</strong> : Un modèle de traduction ne « comprend » pas plus qu'un classifieur (cf. Chap. 7). </li>
           <li>
@@ -477,8 +477,8 @@
           </li>
         </ul>
         <p>
-          Dans les prochains chapitres, nous allons explorer comment ces mécanismes s'appliquent à un domaine spécifique : <br>le langage (Chap.
-          5), les probabilités (Chap. 6), ou la planification (Chap. 7).
+          Dans les prochains chapitres, nous allons explorer comment ces mécanismes s'appliquent à un domaine spécifique : <br />le langage
+          (Chap. 5), les probabilités (Chap. 6), ou la planification (Chap. 7).
         </p>
       </div>
 
