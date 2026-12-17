@@ -9,7 +9,7 @@
   "jsxSingleQuote": false,
   "arrowParens": "always",
   "endOfLine": "lf",
-  "htmlWhitespaceSensitivity": "strict",
+  "htmlWhitespaceSensitivity": "ignore",
   "bracketSameLine": true,
   "singleAttributePerLine": false,
   "proseWrap": "never",
