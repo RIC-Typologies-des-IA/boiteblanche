@@ -15,7 +15,7 @@
       <div class="section">
         <h2>
           Pourquoi
-          <i>"neurone"</i>
+          <i>« neurone »</i>
         </h2>
         <p>
           Dans un neurone biologique, lorsque le cumul des stimulations reçues dépasse un certain seuil,
@@ -28,46 +28,52 @@
           <b>à l’instar du cerveau humain</b>
           . Cette hypothèse s’est cependant révélée erronée.
         </p>
+
         <div class="image-container">
           <img src="img/neuroneBio.png" alt="Schéma d'un neurone biologique" width="480" />
-          <p>
-            <em>Représentation d'un neurone biologique, source d'inspiration initiale</em>
-          </p>
+          <br />
+          <em>Représentation d'un neurone biologique, source d'inspiration initiale</em>
         </div>
       </div>
+
       <div class="section">
         <h2>Le neurone artificiel est un calcul</h2>
+        <p>Un neurone artificiel cherche à reproduire cette logique par des opérations arithmétiques simples.</p>
+
+        <h5>Calcul d'un score brut</h5>
         <p>
-          Un neurone artificiel cherche à reproduire cette logique par des opérations arithmétiques simples.
-          <br />
-          Il associe à chaque entrée
-          <b>un</b>
+          À chaque
+          <span class="keyword">entrée</span>
+          <b>
+            x
+            <sub>i</sub>
+          </b>
+          est associé un
           <span class="keyword">poids</span>
+          <b>
+            w
+            <sub>i</sub>
+          </b>
           qui détermine son importance dans la décision finale.
           <br />
-          Par des produits et des sommes, il calcule un
+          Des produits et des sommes permettent de calculer un
           <span class="keyword">score brut</span>
-          .
-
+          :
+          <strong>
+            S =
+            <i>
+              ∑ (x
+              <sub>i</sub>
+              · w
+              <sub>i</sub>
+              ) + biais
+            </i>
+          </strong>
           <br />
-          La
-          <span class="keyword">fonction d'activation</span>
-          est la transformation qui décide de la valeur de sortie du neurone en fonction du score brut.
-          <br />
-          Pour le
-          <span class="keyword">perceptron</span>
-          la sortie sera booléenne (
-          <i>"vrai"</i>
-          ou
-          <i>"faux"</i>
-          ) selon que le score dépasse ou non un seuil donné (on parle de
-          <i><span class="keyword">fonction à échelon</span></i>
-          ).
-
-          <br />
-          Quand on visera un résultat à atteindre, la sortie du neurone sera considérée comme une
-          <span class="keyword">prédiction</span>
-          à comparer à la réalité de la cible attendue.
+          <em>
+            Le neurone du schéma ci-dessous avec ses deux entrées calcule le score : S =
+            <i>w₁ · x₁ + w₂ · x₂ + 1 . b</i>
+          </em>
         </p>
 
         <div class="image-container">
@@ -76,29 +82,25 @@
             <em>Schéma d'un neurone artificiel à deux entrées</em>
           </p>
         </div>
-        <p>
-          La formule du
-          <span class="keyword">score brut</span>
-          est :
-          <strong>
-            <i>
-              somme(x
-              <sub>i</sub>
-              ·w
-              <sub>i</sub>
-              ) + biais
-            </i>
-          </strong>
-          ,
-          <i>i</i>
-          étant le nombre d'entrées du neurone.
 
-          <br />
-          Le neurone du schéma a deux entrées et il calcule: 
-          <i>w₁·x₁ + w₂·x₂ + b</i>
+        <h5>La fonction d'activation</h5>
+        <p>
+          La
+          <span class="keyword">fonction d'activation</span>
+          est la transformation qui décide de la valeur finale de sortie du neurone en fonction du score brut :
+          <i>f(s)</i>
           .
           <br />
-          En géométrie, c'est l'équation d'une
+          Les fonctions d'activation à échelon (seuil) transforme tout score dans une des deux catégories :
+          <i>en dessous</i>
+          ou
+          <i>au dessus</i>
+          du seuil fixé.
+        </p>
+
+        <h4>Représentation géométrique des scores bruts</h4>
+        <p>
+          Avec deux entrées, les scores bruts se répartissent autour d'une
           <b>droite de décision</b>
           dans le plan (x₁, x₂) décalée par rapport à l'origine grâce au
           <span class="keyword">
@@ -107,49 +109,52 @@
           </span>
           .
           <br />
-          Cette frontière sépare les scores positifs des négatifs, les nuls étant sur la frontière elle-même.
+          Cette frontière sépare les scores positifs des négatifs, les nuls étant sur la frontière elle-même :
         </p>
-
-        <h4>Représentation géométrique des scores bruts d'un neurone artificiel</h4>
 
         <div class="image-container">
           <img src="img/uneDroite.png" alt="Découpage d'un plan par une droite" width="500" />
           <p>
             <em>
-              Les poids w<sub>1</sub>, w<sub>2</sub> conditionnent la pente de la droite, et le biais son décalage de l'origine.
+              Les poids w
+              <sub>1</sub>
+              , w
+              <sub>2</sub>
+              conditionnent la pente de la droite, et le biais son décalage de l'origine.
               <br />
               Le score brut est la distance, positive ou négative, entre un point et la frontière de décision.
             </em>
           </p>
         </div>
 
-        <h4>
-          Tout neurone artificiel découpe son
-          espace
-          numérique en deux parties.
-        </h4>
-        <h5>Représentation géométrique</h5>
-
-        Si l'on veut visualiser toutes les valeurs possibles du score brut s(x) = w₁x₁ + w₂x₂ + b: on obtient un plan incliné au-dessus du plan
-        (x₁, x₂).
-        <br />
-        Il traverse le plan horizontal z = 0 le long de la droite de séparation, avec un angle dépendant des poids (
-        <code>angle θ = arctan(w₂/w₁)</code>
-        ):
-        <br />
-        Un changement des poids ajustera simultanément l'orientation de la droite, sa position, et l'inclinaison du plan des scores.
+        <h4>Un neurone artificiel découpe son espace numérique en deux parties.</h4>
+        <h5>Représentation en 3D</h5>
+        <p>
+          Si l'on veut visualiser toutes les valeurs possibles du score brut, s =
+          <i>w₁ · x₁ + w₂ · x₂ + 1 . b</i>
+          , on obtient un plan incliné au-dessus du plan (x₁, x₂).
+          <br />
+          <em>
+            ( Il coupe le plan horizontal z = 0 le long de la droite de séparation, avec un angle θ dépendant des poids :
+            <code>θ = arctan(w₂/w₁</code>
+            )
+          </em>
+          <br />
+          Un changement des poids changera le découpage de l'espace en ajustant simultanément : l'orientation de la droite, sa position, et
+          l'inclinaison du plan des scores.
+        </p>
         <div class="image-container">
           <img src="img/perceptron_score_brut.png" alt="Découpage d'un plan par une droite" width="500" />
           <br />
           <em>
-            Le plan des scores bruts n'est pas borné.
+            Le plan des scores bruts n'est pas borné :
             <br />
             Il peut se prolonger à l'infini, que ce soit en positif ou en négatif.
             <br />
           </em>
         </div>
-    
-        <h4>Généralisation à n dimensions</h4>
+
+        <h4>Généralisation de la géométrie à n dimensions</h4>
         <table>
           <thead>
             <tr>
@@ -181,128 +186,117 @@
           </tbody>
         </table>
       </div>
+
       <div class="section">
-        <h3>Prédiction de la fonction d'activation</h3>
+        <h3>
+          La fonction d'activation transforme le score en
+          <em>prédiction</em>
+        </h3>
+        <h5>Prédiction</h5>
+        Dès qu'on fixe un objectif à un neurone, on parlera de
+        <span class="keyword">prédiction</span>
+        pour désigner sa sortie après la fonction d'activation.
+
+        <div class="image-container">
+          <img src="img/avecCible.png" width="680" />
+          <br />
+          <em>
+            Le calcul à partir de ses entrées, de ses poids et de sa fonction d'activation doit
+            <b>prédire</b>
+            où se situe la cible recherchée.
+          </em>
+        </div>
+
         <p>
-          Le score est un nombre réel, résultat du calcul
-          <i>somme (entrées × poids) + biais</i>
+          Pour mieux prédire, on lui présente des exemples dont on connaît déjà la réponse et l'on compare sa prédiction à cette réponse
+          pour mesurer son
+          <span class="keyword">erreur</span>
           .
           <br />
-          La fonction d'activation ramène ces valeurs à un espace réduit (généralement entre 0 et 1) dans lequel on peut définir des cibles.
+          Cette erreur lui sert de retour d'information pour ajuster ses poids dans le bon sens : augmenter ou diminuer leur valeur afin de
+          rapprocher sa prédiction du résultat attendu.
+
           <br />
-          La sortie finale du neurone est appelée une
-          <span class="keyword">prédiction</span>
-          car il tire en aveugle sur une cible qui lui est inconnue :
-          <i>Il <b>«prévoit»</b> qu'elle est «peut être» par là.</i>
-          <br />
-          Le neurone, en arrière de sa fonction d'activation, sera guidé par les directives de l'apprentissage (<i>plus haut, plus bas,…</i>) afin que sa prédiction se rapproche de la
-          cible.
+          Ce principe d'
+          <span class="keyword">apprentissage</span>
+          est fondamental en intelligence artificielle :
+          <b>prédire, mesurer l'erreur, ajuster les poids et recommencer</b>
+          .
         </p>
 
-<div class="important-box">
-    Le terme <span class="keyword">prédiction</span> a été consacré par l'usage pour désigner la sortie du neurone après application de sa fonction d'activation.
-</div>
-
-
-
-        <h5>Fonction échelon</h5>
+        <h5>Prédiction avec la fonction d'activation H du perceptron :</h5>
         <p>
-          La fonction d'activation du perceptron historique est la
-          <span class="keyword">fonction échelon H</span>
-          (
-          <i>Heaviside step function</i>
-          , du nom de son inventeur).
+          La fonction d'activation H est celle du perceptron historique ( «
+          <b>H</b>
+          eaviside step function » , du nom de son inventeur).
           <br />
-          La plage des résultats attendue est discrète : 1 ou 0 (interprétable comme
-          <i>vrai / faux</i>
-          , ou comme
-          <i>excité / au repos</i>
-          en se référant à un axone).
+          Ses sorties n'ont que deux valeurs possibles : prédiction 0 pour un score brut négatif, prédiction 1 sinon :
         </p>
-    
-        <h5>Prédiction de la fonction d'activation H :</h5>
-        <ul>
-          <li>
-            La prédiction vaut
-            <b>1 (vrai)</b>
-            si le
-            <b>score brut</b>
-            est positif ou nul.
-          </li>
-          <li>
-            La prédiction vaut
-            <b>0 (faux)</b>
-            si le
-            <b>score brut</b>
-            est négatif.
-          </li>
-        </ul>
+
         <div class="image-container">
           <img src="img/uneDroite_H.png" width="500" alt="Fonction échelon H" />
           <p>
             <em>Le perceptron historique est un classifieur binaire.</em>
           </p>
         </div>
-        <h5>Représentation géométrique 2D</h5>
+        <h5>Représentation 3D des prédictions du perceptron</h5>
 
         <div class="image-container">
-          <img src="img/relief01.png" width="450" />
+          <img src="img/relief01.png" width="480" />
           <br />
           <em>
-            Avec une fonction de seuil, l'espace des scores après activation devient discret: ou 0 ou 1.
+            Les résultats après la fonction d'activation se limitent à deux plateaux 0 ou 1,
             <br />
-            Il se réduit à deux plateaux, interprétables comme « faux » ou « vrai ».
+            séparés brutalement au niveau de la droite de décision.
           </em>
         </div>
 
-        <!---->
-        <div class="section">
-          <h4>Classifieur binaire</h4>
-          <p>
-            La fonction d'activation
-            <i>échelon</i>
-            produit des classifieurs binaires (tout ou rien, vrai ou faux).
-            <br />
-            De nombreux usages requièrent une classification binaire en fin de traitement:
-          </p>
-          <ul>
-            <li>
-              <b>Filtrage de spams</b>
-              (un message est-il spam ou non)
-            </li>
-            <li>
-              <b>Détection de fraude</b>
-              bancaire (transaction frauduleuse ou légitime)
-            </li>
-            <li>
-              <b>Diagnostic médical</b>
-              (présence ou absence d'un marqueur de maladie)
-            </li>
-            <li>
-              <b>Analyse de sentiment</b>
-              (avis positif ou négatif)
-            </li>
-            <li>etc.</li>
-          </ul>
-        </div>
-        <div class="section">
-          <h4>Classification multiple</h4>
-          <p>
-            Si l'on a N catégories à isoler, on entraîne N classifieurs distincts, un par classe.
-            <br />
-            Ils partagent les valeurs des entrées mais chacun a ses propres poids.
+        <!-- -->
 
-            <br />
-            Si les catégories sont exclusives ( 
-            <i>approche One-vs-all</i>
-             ), il faut s'assurer qu'une seule sortie soit active à la fois.
-            <br />
-            Ce n'est possible que si l'on peut tracer une frontière linéaire pour séparer parfaitement les catégories.
-          </p>
-          <p>
-            <em>Un exemple de classification multiple, à catégories mutuellement exclusives, est présenté dans l'illustration ci-après.</em>
-          </p>
-        </div>
+        <h3>Le perceptron est un classifieur binaire</h3>
+        <p>
+          La fonction d'activation
+          <i>échelon</i>
+          produit un résultat binaire 1 ou 0, interprétable comme « tout ou rien », « vrai ou faux » ...
+        </p>
+        <p>A titre d'exemple : de nombreux usages requièrent une classification binaire en fin de traitement :</p>
+
+        <ul>
+          <li>
+            <b>Filtrage de spams</b>
+            (un message est-il spam ou non)
+          </li>
+          <li>
+            <b>Détection de fraude</b>
+            bancaire (transaction frauduleuse ou légitime)
+          </li>
+          <li>
+            <b>Diagnostic médical</b>
+            (présence ou absence d'un marqueur de maladie)
+          </li>
+          <li>
+            <b>Analyse de sentiment</b>
+            (avis positif ou négatif)
+          </li>
+          <li>etc.</li>
+        </ul>
+
+        <h4>Classification multiple : un neurone par catégorie</h4>
+        <p>
+          Si l'on a N catégories à isoler, on entraîne N classifieurs distincts, un par classe.
+          <br />
+          Ils partagent les mêmes valeurs en entrée mais chacun dispose de ses propres poids.
+
+          <br />
+          Si les catégories sont exclusives (
+          <i>approche One-vs-all</i>
+          ), il faut s'assurer qu'une seule sortie soit active à la fois.
+          <br />
+          Ce n'est possible que si l'on peut tracer une frontière linéaire pour séparer parfaitement les catégories.
+        </p>
+        <p>
+          <em>Un exemple de classification multiple, à catégories mutuellement exclusives, est présenté dans l'illustration ci-après.</em>
+        </p>
       </div>
 
       <hr />
@@ -327,10 +321,7 @@
           <b>Encodage des deux entrées et des trois sorties :</b>
         </p>
         <ul>
-          <li>
-            On adopte la convention suivante : un interrupteur fermé vaut 1 et un interrupteur ouvert vaut 0.
-          
-          </li>
+          <li>On adopte la convention suivante : un interrupteur fermé vaut 1 et un interrupteur ouvert vaut 0.</li>
           <li>On considère que la prise d’un feu est alimentée si sa valeur est 1 et hors tension si elle vaut 0.</li>
         </ul>
 
@@ -339,13 +330,13 @@
         <p>
           Cela s'appelle un
           <span class="keyword">apprentissage supervisé</span>
-            : on fournit au modèle des
+          : on fournit au modèle des
           <b>exemples étiquetés</b>
           (« entrée + sortie attendue »), et il apprend à reproduire ce comportement.
           <br />
-          Ci-dessous, chaque ligne du tableau est un exemple supervisé:
-          <span class="code">(Entrées) → (Sortie souhaitée)</span>.
-          
+          Ci-dessous, chaque ligne du tableau est un exemple supervisé :
+          <span class="code">(Entrées) → (Sortie souhaitée)</span>
+          .
         </p>
         <div class="center">
           <table class="weight-table">
@@ -418,7 +409,7 @@
         </div>
 
         <h3>Un neurone par feu</h3>
-        <p>Un neurone n'ayant qu'une sortie, il faut donc associer trois neurones distincts: un par feu.</p>
+        <p>Un neurone n'ayant qu'une sortie, il faut donc associer trois neurones distincts : un par feu.</p>
         <div class="image-container">
           <img width="800" src="img/NeuronesUneCoucheVertical.png" alt="Représentation un neurone par feu" />
           <p>
@@ -464,14 +455,14 @@
           de paramètres et des dizaines de couches.
           <br />
           Les grands
-          <span class="keyword">LLM (Large Language Model)</span>, qui répondent aux questions, en ont des
+          <span class="keyword">LLM (Large Language Model)</span>
+          , qui répondent aux questions, en ont des
           <b>
             milliers de milliards (10
             <sup>12</sup>
             )
           </b>
           et des centaines de couches.
-    
 
           <br />
           <b>Le fonctionnement de base fondé sur des calculs reste le même</b>
