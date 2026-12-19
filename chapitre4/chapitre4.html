@@ -374,6 +374,82 @@
         </div>
       </div>
 
+
+
+      <div class = "section">
+        <h3>Exemple d'apprentissage multicouches </h3>
+
+        <h4>
+          <b>La convolution</b>
+          pour la reconnaissance d'images
+        </h4>
+
+        <!--
+                <div class="image-container">
+                    <img
+                        src="img/recoFaces.png"
+                        width="600"
+                        alt="Arêtes cachées"
+                    />
+                </div>
+-->
+
+        <p>
+          Une image peut contenir une quantité colossale de pixels, ce qui rend impossible l’utilisation de chaque pixel individuellement
+          comme entrée dans un réseau de classification.
+
+          <br />
+          L’opération de
+          <b>convolution</b>
+          consiste à faire glisser une petite fenêtre (par exemple, 3 × 3 pixels) sur toute l’image : à chaque position, les valeurs de la
+          fenêtre sont combinées avec un filtre (un tableau de coefficients) pour produire une nouvelle valeur.
+
+          <br />
+          Avec plusieurs filtres, chacun étant différent, l'opération produit de nouvelles images qui construise une
+          <b>carte de caractéristiques</b>
+          (ou
+          <i>feature map</i>
+          en anglais).
+        </p>
+
+        <div class="image-container">
+          <img src="img/featureMap.png" width="400px" />
+          <br />
+          <em>Cartes de caractéristiques, première étape</em>
+        </div>
+
+        <p>
+          Des convolutions successives, suivies de fonctions d’activation (comme ReLU), font émerger automatiquement les caractéristiques
+          utiles pour la classification, organisées selon une hiérarchie :
+        </p>
+        <ul>
+          <li>Couche 1 : détecte des contours et des couleurs</li>
+          <li>Couche 2 : détecte des textures et des formes simples</li>
+          <li>Couche 3 : détecte par exemple des yeux ou des roues</li>
+          <li>Couche 4 : détecte des visages ou des voitures</li>
+        </ul>
+
+        <h4>Un flux de convolution</h4>
+        En empilant plusieurs couches (
+        <b>convolution → activation → pooling</b>
+        ), on réduit progressivement le nombre de valeurs, tout en extrayant des caractéristiques de plus en plus abstraites (par exemple,
+        des contours en entrée, puis des textures, puis des objets).
+        <div class="image-container">
+          <img src="img/convolutionFull.png" width="600px" />
+          <br />
+          <em>
+            Un filtre (souvent carré) balaye l’image d’entrée comme une
+            <b>fenêtre glissante</b>
+            pour extraire des motifs locaux.
+            <br />
+            Une phase de
+            <b>pooling</b>
+            réduit la taille des cartes en moyennant des carrés de pixels.
+            <br />
+            La dernière carte est finalement « aplatie » en un vecteur d’entrée et envoyée à un réseau de classification classique.
+          </em>
+        </div>
+      </div>
       <hr />
 
       <!-- ======================================================== -->

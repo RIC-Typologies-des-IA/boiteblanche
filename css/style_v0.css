@@ -2034,6 +2034,36 @@ footer {
 
 }
 
+
+.info-tooltip {
+  display: inline-block;
+  color: #4caf50;
+  cursor: help;
+  margin-left: 5px;
+  position: relative;
+  font-size: 0.9em;
+}
+.info-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+  z-index: 100;
+}
+.info-tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
 /* ===================================================================
    END OF FILE
    =================================================================== */

@@ -1,5 +1,9 @@
 {
   "printWidth": 140,
+    "htmlWhitespaceSensitivity": "ignore",
+    "bracketSameLine": true ,
+    "singleAttributePerLine": false, 
+    "embeddedLanguageFormatting": "off", 
   "tabWidth": 2,
   "useTabs": false,
   "semi": false,
@@ -9,9 +13,7 @@
   "jsxSingleQuote": false,
   "arrowParens": "always",
   "endOfLine": "lf",
-  "htmlWhitespaceSensitivity": "ignore",
-  "bracketSameLine": true,
-  "singleAttributePerLine": false,
+
   "proseWrap": "never",
-  "embeddedLanguageFormatting": "auto"
+
 }

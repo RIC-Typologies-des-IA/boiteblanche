@@ -272,6 +272,42 @@
           grid-template-columns: 1fr !important;
         }
       }
+      
+      /* Tooltips personnalisés - Version large et lisible */
+.info-tooltip {
+  color: var(--color-green) !important;
+  cursor: help;
+  margin-left: 5px;
+  position: relative;
+  font-size: 0.9em;
+}
+
+.info-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%; /* Juste au-dessus de l'icône */
+  left: 0; /* Aligné à gauche de l'icône (pas de centrage) */
+  background: darkcyan;
+  color: white !important;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  white-space: normal;
+  word-wrap: break-word;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+  z-index: 1000;
+  width: 300px; /* Largeur FIXE pour éviter le rétrécissement */
+  text-align: left; /* Alignement à gauche pour une meilleure lisibilité */
+  line-height: 1.4;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Ombre pour le détachement visuel */
+}
+
+.info-tooltip:hover::after {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
     </style>
   </head>
 
@@ -282,27 +318,43 @@
       <div class="section">
         <h2>📊 Description du Problème</h2>
         <p>
-          Ce projet implémente un réseau de neurones <strong>MLP (Multi-Layer Perceptron)</strong> pour classer les zones tactiles d'une
-          tablette de <strong>200×400 pixels</strong>.
+          Ce projet implémente un réseau de neurones
+          <strong>MLP (Multi-Layer Perceptron)</strong>
+          pour classer les zones tactiles d'une tablette de
+          <strong>200×400 pixels</strong>
+          .
         </p>
 
         <div style="display: flex; gap: 20px; align-items: center; margin: 20px 0; flex-wrap: wrap">
           <div style="flex: 1; min-width: 250px">
             <h3>Configuration de la tablette :</h3>
             <ul>
-              <li><strong>Dimensions :</strong> 200 × 400 pixels</li>
-              <li
-                ><strong>3 zones tactiles circulaires :</strong>
+              <li>
+                <strong>Dimensions :</strong>
+                200 × 400 pixels
+              </li>
+              <li>
+                <strong>3 zones tactiles circulaires :</strong>
                 <ul>
-                  <li><span style="color: #f44336; font-weight: bold">Rouge</span> : centre à (100, 320), rayon 50px</li>
-                  <li><span style="color: #4caf50; font-weight: bold">Vert</span> : centre à (100, 80), rayon 50px</li>
-                  <li><span style="color: #ff9800; font-weight: bold">Orange</span> : centre à (100, 200), rayon 50px</li>
+                  <li>
+                    <span style="color: #f44336; font-weight: bold">Rouge</span>
+                    : centre à (100, 320), rayon 50px
+                  </li>
+                  <li>
+                    <span style="color: #4caf50; font-weight: bold">Vert</span>
+                    : centre à (100, 80), rayon 50px
+                  </li>
+                  <li>
+                    <span style="color: #ff9800; font-weight: bold">Orange</span>
+                    : centre à (100, 200), rayon 50px
+                  </li>
                 </ul>
               </li>
-              <li
-                ><strong>Fond :</strong> <span style="color: #000000; font-weight: bold">Noir</span> (quand on clique en dehors des
-                cercles)</li
-              >
+              <li>
+                <strong>Fond :</strong>
+                <span style="color: #000000; font-weight: bold">Noir</span>
+                (quand on clique en dehors des cercles)
+              </li>
             </ul>
           </div>
 
@@ -329,7 +381,7 @@
           </div>
         </div>
 
-        <p> Le réseau doit apprendre à associer chaque coordonnée (x,y) à la bonne couleur : </p>
+        <p>Le réseau doit apprendre à associer chaque coordonnée (x,y) à la bonne couleur :</p>
         <table>
           <tr>
             <th>Position</th>
@@ -366,18 +418,37 @@
           <div>
             <h3>Topologie</h3>
             <ul>
-              <li><strong>Couche d'entrée :</strong> 2 neurones (x, y normalisés dans [0, 1])</li>
-              <li
-                ><strong>Couche cachée :</strong> <span id="hiddenSizeDisplay">12 neurones</span> avec activation <strong>ReLU</strong></li
-              >
-              <li><strong>Couche de sortie :</strong> 3 neurones avec activation <strong>Sigmoïde</strong></li>
+              <li>
+                <strong>Couche d'entrée :</strong>
+                2 neurones (x, y normalisés dans [0, 1])
+              </li>
+              <li>
+                <strong>Couche cachée :</strong>
+                <span id="hiddenSizeDisplay">12 neurones</span>
+                avec activation
+                <strong>ReLU</strong>
+              </li>
+              <li>
+                <strong>Couche de sortie :</strong>
+                3 neurones avec activation
+                <strong>Sigmoïde</strong>
+              </li>
             </ul>
 
             <h3>Pourquoi ces choix ?</h3>
             <ul>
-              <li><strong>ReLU</strong> : Évite le problème du gradient évanescent et permet un apprentissage plus rapide</li>
-              <li><strong>Sigmoïde</strong> : Produit des valeurs entre 0 et 1 pour chaque sortie</li>
-              <li><strong>12 neurones cachés</strong> : Suffisant pour approximer les 3 frontières circulaires</li>
+              <li>
+                <strong>ReLU</strong>
+                : Évite le problème du gradient évanescent et permet un apprentissage plus rapide
+              </li>
+              <li>
+                <strong>Sigmoïde</strong>
+                : Produit des valeurs entre 0 et 1 pour chaque sortie
+              </li>
+              <li>
+                <strong>12 neurones cachés</strong>
+                : Suffisant pour approximer les 3 frontières circulaires
+              </li>
             </ul>
           </div>
 
@@ -393,20 +464,34 @@
       <div class="section">
         <div class="info" style="font-size: 1em">
           <h3>Parcours de découverte d'un apprentissage supervisé</h3>
-          1-Commencez par <b>générer</b> un dataset que vous pouvez <b>visualiser</b> graphiquement. (<em
-            >Vous pouvez répéter l'opération autant que voulu</em
-          >) <br />2-<b>Entrainez</b> le réseau et recommencez jusqu'à obtenir un score satisfaisant (&gt;95%). (<em
-            >Vous pouvez tester différents paramètres</em
-          >) <br />
-          <b>3-Visualisez</b> les prédictions qui montrent ce qui sera activé comme feu tricolore par les clic sur la tablette. <br />
-          4- En option: <b>Sauvegarder</b> le modèle s'il fonctionne bien dans l'idée de le recharger plus tard. <br />
+          1-Commencez par
+          <b>générer</b>
+          un dataset que vous pouvez
+          <b>visualiser</b>
+          graphiquement. (
+          <em>Vous pouvez répéter l'opération autant que voulu</em>
+          )
+          <br />
+          2-
+          <b>Entrainez</b>
+          le réseau et recommencez jusqu'à obtenir un score satisfaisant (&gt;95%). (
+          <em>Vous pouvez tester différents paramètres</em>
+          )
+          <br />
+          <b>3-Visualisez</b>
+          les prédictions qui montrent ce qui sera activé comme feu tricolore par les clic sur la tablette.
+          <br />
+          4- En option:
+          <b>Sauvegarder</b>
+          le modèle s'il fonctionne bien dans l'idée de le recharger plus tard.
+          <br />
           5-Si vous recommencez le tout en espérant mieux, c'est que vous êtes devenu un vrai entraîneur.
         </div>
       </div>
 
       <div class="section">
         <h2>📈 Génération du Dataset</h2>
-        <p> Générez un dataset de points aléatoires dans et hors des cercles pour entraîner le réseau. </p>
+        <p>Générez un dataset de points aléatoires dans et hors des cercles pour entraîner le réseau.</p>
 
         <div class="form-group">
           <label for="trainSize">Taille entraînement :</label>
@@ -432,18 +517,18 @@
           <pre
             id="datasetPreviewContent"
             style="background: #f5f5f5; padding: 15px; border-radius: 5px; max-height: 300px; overflow-y: auto"></pre>
-          <button class="btn" onclick="document.getElementById('datasetPreview').classList.add('hidden')" style="margin-top: 10px"
-            >Fermer</button
-          >
+          <button class="btn" onclick="document.getElementById('datasetPreview').classList.add('hidden')" style="margin-top: 10px">
+            Fermer
+          </button>
         </div>
 
         <!-- Visualisation du dataset -->
         <div id="datasetVisualization" class="hidden">
           <h3>Visualisation du Dataset</h3>
           <canvas id="datasetCanvas" width="600" height="500"></canvas>
-          <button class="btn" onclick="document.getElementById('datasetVisualization').classList.add('hidden')" style="margin-top: 10px"
-            >Fermer</button
-          >
+          <button class="btn" onclick="document.getElementById('datasetVisualization').classList.add('hidden')" style="margin-top: 10px">
+            Fermer
+          </button>
         </div>
       </div>
 
@@ -459,7 +544,8 @@
           <div>
             <h3>Paramètres</h3>
             <div class="form-group">
-              <label for="hiddenSize">Taille de la couche cachée :</label>
+              <b>Taille de la couche cachée</b>
+              <!-- <label for="hiddenSize">Taille de la couche cachée :</label> -->
               <select id="hiddenSize">
                 <option value="8">8 neurones</option>
                 <option value="10">10 neurones</option>
@@ -470,12 +556,17 @@
             </div>
 
             <div class="form-group">
-              <label for="epochs">Nombre d'époques :</label>
+              <b>Nombre d'époques :</b>
+              <span class="info-tooltip" data-tooltip="Nombre de passages complets sur l'ensemble du jeu d'entraînement. ">ℹ️</span>
+
+              <!-- <label for="epochs">Nombre d'époques :</label> -->
               <input type="number" id="epochs" value="2000" min="100" max="10000" />
             </div>
 
             <div class="form-group">
-              <label for="batchSize">Taille du batch :</label>
+             <b>Taille du batch :</b>
+              <span class="info-tooltip" data-tooltip="Nombre d'exemples traités simultanément avant de mettre à jour les poids du modèle.">ℹ️</span>
+             <!--  <label for="batchSize">Taille du batch :</label> -->
               <select id="batchSize">
                 <option value="16">16</option>
                 <option value="32" selected>32</option>
@@ -485,7 +576,13 @@
             </div>
 
             <div class="form-group">
-              <label for="learningRate">Taux d'apprentissage :</label>
+              <b>Taux d'apprentissage</b>
+              :
+              <span
+                class="info-tooltip"
+                data-tooltip="la taille des pas que fait le modèle pour corriger ses erreurs à chaque étape de la descente de gradient">
+                ℹ️
+              </span>
               <select id="learningRate">
                 <option value="0.1">0.1</option>
                 <option value="0.05">0.05</option>
@@ -507,14 +604,62 @@
               <div class="progress-bar">
                 <div class="progress-fill" id="trainingProgress"></div>
               </div>
-              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px">
-                <div> <strong>Époque :</strong> <span id="currentEpoch">0/0</span> </div>
-                <div> <strong>Temps :</strong> <span id="elapsedTime">0s</span> </div>
-                <div> <strong>Perte Train :</strong> <span id="trainLoss">0</span> </div>
-                <div> <strong>Perte Val :</strong> <span id="valLoss">0</span> </div>
-                <div> <strong>Acc Train :</strong> <span id="trainAccuracy">0%</span> </div>
-                <div> <strong>Acc Val :</strong> <span id="valAccuracy">0%</span> </div>
-              </div>
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px">
+  <div>
+    <strong>
+      Époque :
+      <span class="info-tooltip" data-tooltip="Une itération complète sur l'ensemble du dataset d'entraînement. Chaque époque permet au modèle d'affiner ses poids.">
+        ℹ️
+      </span>
+    </strong>
+    <span id="currentEpoch">0/0</span>
+  </div>
+  <div>
+    <strong>
+      Temps :
+      <span class="info-tooltip" data-tooltip="Durée écoulée depuis le début de l'entraînement.">
+        ℹ️
+      </span>
+    </strong>
+    <span id="elapsedTime">0s</span>
+  </div>
+  <div>
+    <strong>
+      Perte Train :
+      <span class="info-tooltip" data-tooltip="Erreur moyenne du modèle sur le dataset d'entraînement (fonction de coût). Plus elle est proche de 0, mieux c'est.">
+        ℹ️
+      </span>
+    </strong>
+    <span id="trainLoss">0</span>
+  </div>
+  <div>
+    <strong>
+      Perte Val :
+      <span class="info-tooltip" data-tooltip="Erreur moyenne sur le dataset de validation. Une perte val élevée alors que la perte train est faible indique un surapprentissage.">
+        ℹ️
+      </span>
+    </strong>
+    <span id="valLoss">0</span>
+  </div>
+  <div>
+    <strong>
+      Acc Train :
+      <span class="info-tooltip" data-tooltip="Pourcentage de prédictions correctes sur le dataset d'entraînement. Un taux élevé (>95%) est souvent visé.">
+        ℹ️
+      </span>
+    </strong>
+    <span id="trainAccuracy">0%</span>
+  </div>
+  <div>
+    <strong>
+      Acc Val :
+      <span class="info-tooltip" data-tooltip="Pourcentage de prédictions correctes sur le dataset de validation. Critère clé pour évaluer la généralisation du modèle.">
+        ℹ️
+      </span>
+    </strong>
+    <span id="valAccuracy">0%</span>
+  </div>
+</div>
             </div>
 
             <div class="chart-container">
@@ -526,7 +671,7 @@
 
       <div class="section">
         <h2>🎯 Visualisation des Prédictions</h2>
-        <p> Visualisez comment le réseau classifie chaque point de la tablette après l'entraînement. </p>
+        <p>Visualisez comment le réseau classifie chaque point de la tablette après l'entraînement.</p>
 
         <div class="form-group">
           <button class="btn btn-secondary" onclick="visualizePredictions()" id="predictBtn" disabled>Visualiser les Prédictions</button>
@@ -535,19 +680,23 @@
         <div id="predictionsVisualization" class="hidden">
           <h3>Carte des prédictions du réseau</h3>
           <p style="color: #666; margin-bottom: 15px">
-            Chaque pixel représente la couleur prédite par le réseau pour cette position.<br />
+            Chaque pixel représente la couleur prédite par le réseau pour cette position.
+            <br />
             Les cercles pointillés blancs montrent les zones réelles.
           </p>
           <canvas id="predictionsCanvas" width="600" height="500"></canvas>
-          <button class="btn" onclick="document.getElementById('predictionsVisualization').classList.add('hidden')" style="margin-top: 10px"
-            >Fermer</button
-          >
+          <button
+            class="btn"
+            onclick="document.getElementById('predictionsVisualization').classList.add('hidden')"
+            style="margin-top: 10px">
+            Fermer
+          </button>
         </div>
       </div>
 
       <div class="section">
         <h2>🔍 Test de Points Spécifiques</h2>
-        <p> Testez le réseau sur des coordonnées spécifiques pour vérifier ses prédictions. </p>
+        <p>Testez le réseau sur des coordonnées spécifiques pour vérifier ses prédictions.</p>
 
         <div class="form-group">
           <button class="btn btn-secondary" onclick="testSpecificPoint()" id="testBtn" disabled>Tester un Point Spécifique</button>
@@ -574,12 +723,12 @@
 
       <div class="section">
         <h2>📊 Matrice de Confusion</h2>
-        <p> Analysez les performances du réseau sur le jeu de validation avec une matrice de confusion. </p>
+        <p>Analysez les performances du réseau sur le jeu de validation avec une matrice de confusion.</p>
 
         <div class="form-group">
-          <button class="btn btn-secondary" onclick="computeConfusionMatrix()" id="confusionBtn" disabled
-            >Afficher la Matrice de Confusion</button
-          >
+          <button class="btn btn-secondary" onclick="computeConfusionMatrix()" id="confusionBtn" disabled>
+            Afficher la Matrice de Confusion
+          </button>
         </div>
 
         <div id="confusionMatrixContainer" class="hidden"></div>
@@ -587,7 +736,7 @@
 
       <div class="section">
         <h2>💾 Export/Import du Modèle</h2>
-        <p> Exportez ou importez le modèle entraîné pour le réutiliser plus tard. </p>
+        <p>Exportez ou importez le modèle entraîné pour le réutiliser plus tard.</p>
 
         <div class="form-group">
           <button class="btn btn-secondary" onclick="exportModel()">Exporter le Modèle</button>
@@ -607,7 +756,7 @@
 
       <div class="section">
         <h2>📚 Code Complet</h2>
-        <p> Consultez le code complet de l'implémentation du réseau de neurones. </p>
+        <p>Consultez le code complet de l'implémentation du réseau de neurones.</p>
 
         <button class="btn btn-secondary" onclick="showFullNetworkCode()">Afficher le Code Complet</button>
 

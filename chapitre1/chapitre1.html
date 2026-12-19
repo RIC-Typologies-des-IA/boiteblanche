@@ -91,7 +91,7 @@
           <i>f(s)</i>
           .
           <br />
-          Les fonctions d'activation à échelon (seuil) transforme tout score dans une des deux catégories :
+          Les fonctions d'activation à échelon (seuil) transforme tout score en une des deux catégories :
           <i>en dessous</i>
           ou
           <i>au dessus</i>
@@ -118,7 +118,7 @@
             <em>
               Les poids w
               <sub>1</sub>
-              , w
+              ,w
               <sub>2</sub>
               conditionnent la pente de la droite, et le biais son décalage de l'origine.
               <br />
@@ -140,7 +140,7 @@
             )
           </em>
           <br />
-          Un changement des poids changera le découpage de l'espace en ajustant simultanément : l'orientation de la droite, sa position, et
+          Un changement des poids change le découpage de l'espace en ajustant simultanément : l'orientation de la droite, sa position, et
           l'inclinaison du plan des scores.
         </p>
         <div class="image-container">
@@ -193,9 +193,9 @@
           <em>prédiction</em>
         </h3>
         <h5>Prédiction</h5>
-        Dès qu'on fixe un objectif à un neurone, on parlera de
+        Dès qu'on fixe un objectif à un neurone, on parle de
         <span class="keyword">prédiction</span>
-        pour désigner sa sortie après la fonction d'activation.
+        pour désigner la sortie après application de la fonction d'activation.
 
         <div class="image-container">
           <img src="img/avecCible.png" width="680" />
@@ -206,7 +206,7 @@
             où se situe la cible recherchée.
           </em>
         </div>
-
+    <h5>Apprentissage</h5>
         <p>
           Pour mieux prédire, on lui présente des exemples dont on connaît déjà la réponse et l'on compare sa prédiction à cette réponse
           pour mesurer son
@@ -216,13 +216,13 @@
           Cette erreur lui sert de retour d'information pour ajuster ses poids dans le bon sens : augmenter ou diminuer leur valeur afin de
           rapprocher sa prédiction du résultat attendu.
 
-          <br />
-          Ce principe d'
-          <span class="keyword">apprentissage</span>
+     </p>
+          <div class = "important-box">
+          Ce principe d'<b>apprentissage</b></span>
           est fondamental en intelligence artificielle :
           <b>prédire, mesurer l'erreur, ajuster les poids et recommencer</b>
-          .
-        </p>
+          .</div>
+        
 
         <h5>Prédiction avec la fonction d'activation H du perceptron :</h5>
         <p>
@@ -310,7 +310,7 @@
         </p>
 
         <b>
-          Imaginons que nous n'ayons que deux interrupteurs pour allumer individuellement les trois feux : vert, orange, rouge; ou aucun.
+          Imaginons que nous n'ayons que deux interrupteurs pour allumer individuellement les trois feux : vert, orange, rouge, ou aucun.
         </b>
         <p>
           <span class="note">
