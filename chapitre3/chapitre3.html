@@ -18,13 +18,16 @@
           Les fonctions d'activation
           <i>dérivables</i>
         </h2>
-        <div class="note">
-          Une fonction est dérivable en un point si sa courbe admet une tangente non verticale (une pente précise et finie) à cet endroit
-          exact.
-        </div>
+
         <p>
           <b>Une fonction d'activation,</b>
           continue et dérivable, permet de calculer précisément dans quelle direction corriger l'erreur.
+          <br />
+          <span class="note">
+            Une fonction est dérivable en un point si sa courbe admet une tangente non verticale (une pente précise et finie) à cet endroit
+            exact.
+          </span>
+
           <br />
           La position de la prédiction P et l’inclinaison de la tangente à ce point de la courbe donnent la direction à suivre.
         </p>
@@ -67,8 +70,10 @@
           <span class="keyword">gradient</span>
           .
           <br />
-          Ce calcul repose sur la dérivée de la fonction d’activation pour chacune des variables, ce qui impose d’utiliser des fonctions
-          dérivables.
+          <span class="note">
+            Ce calcul repose sur la dérivée de la fonction d’activation pour chacune des variables, ce qui impose d’utiliser des fonctions
+            dérivables.
+          </span>
           <br />
           On fait alors le choix rationnel d’un petit pas dans la direction où cette erreur diminue et on recommence tant que possible :
           <br />
@@ -159,9 +164,7 @@
           <b>et des intentions</b>
           .
         </p>
-      </div>
 
-      <div class="section">
         <h3>
           Les réseaux en couches font
           <b>émerger</b>
@@ -170,9 +173,7 @@
         <p>
           <b>Aucune de ces aptitudes n’a été programmée : elles émergent de la masse.</b>
           <br />
-          Par des compromis successifs
-          <b>,</b>
-          chaque couche apprend ce qui est commun aux demandes de la suivante.
+          Par ajustements successifs, chaque couche apprend à extraire les informations communes dont la couche suivante a besoin.
         </p>
         <div class="important-box">
           Un réseau ne peut apprendre que ce qui est déjà présent sous forme de régularités dans son
@@ -442,16 +443,18 @@
           <br />
           Son apprentissage,
           <b>non déterministe</b>
-          , dépend des données, de l'initialisation aléatoire des poids et de l'ordre des exemples. Résultat : deux entraînements identiques
-          donnent des modèles
-          <b>légèrement différents</b>
+          , dépend des données, de l'initialisation aléatoire des poids et de l'ordre des exemples.
+          <br />
+          <span class = "note">Résultat : deux entraînements identiques donnent des modèles légèrement différents. </span>
+          <br />
+        
+            La mise au point d'un réseau et de son apprentissage, selon son architecture, peut devenir extrêmement   <b>coûteuse en ressources
+          </b>
           .
-           <br> <b>La mise au point d'un réseau et de son apprentissage, selon son architecture,  peut devenir extrêmement coûteuse en ressources.</b>
-        </p>        
-
-       
- 
- 
+          <br />
+          Les couches cachées ne suivent aucune règle prédéfinie : elles apprennent d'elles-mêmes à repérer des motifs récurrents pour les transmettre aux couches suivantes.
+<br>Ces représentations sont <b>des propriétés émergentes</b> du processus d’optimisation.
+        </p>
       </div>
     </div>
 

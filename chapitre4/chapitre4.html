@@ -11,38 +11,40 @@
   <body>
     <div class="container">
       <header>
-        <h1> Chapitre 4 : Une même mécanique, des objectifs différents </h1>
-        <p class="subtitle"> Comprendre que la taxonomie des IA est une taxonomie d'objectifs, pas de mécanismes </p>
+        <h1>Chapitre 4 : Une même mécanique, des objectifs différents</h1>
+        <p class="subtitle">Comprendre que la taxonomie des IA est une taxonomie d’objectifs, pas de mécanismes</p>
       </header>
 
       <!-- ======================================================== -->
       <!-- TABLEAU RÉCAPITULATIF -->
       <!-- ======================================================== -->
       <div class="section">
-        <h2> Différencier les réseaux pour servir des objectifs différents </h2>
+        <h2>Différencier les réseaux pour servir des objectifs différents</h2>
         <p>
           Tous les modèles suivants partagent la même architecture de base : des couches de neurones qui effectuent des sommes pondérées et
-          des activations, mais ils cherchent à répondre à <b>différents objectifs</b>.
+          des activations, mais ces modèles cherchent à répondre à
+          <strong>différents objectifs</strong>.
         </p>
         <p>
-          Une <b>fonction de perte</b> est une transformation mathématique qui amplifie ou pénalise davantage certaines erreurs et donc
-          <b>oriente l'apprentissage.</b>
-
-          <br />Plus la pénalité est élevée, plus le modèle va fortement corriger ses poids pour éviter de refaire la même erreur.
+          Une
+          <strong>fonction de perte</strong>
+          est une transformation mathématique qui amplifie ou pénalise davantage certaines erreurs et donc
+          <strong>oriente l’apprentissage</strong>.
+          <br />
+          Plus la pénalité est élevée, plus le modèle va fortement corriger ses poids pour éviter de refaire la même erreur.
         </p>
 
         <table class="table-equal">
           <thead>
             <tr>
               <th>
-                <strong style="background-color: darkred; color: ivory !important; padding: 4px">&nbsp;Objectifs&nbsp; </strong>
+                <strong style="background-color: darkred; color: ivory !important; padding: 4px">&nbsp;Objectifs&nbsp;</strong>
               </th>
-
-              <th><strong>Données d'entrée</strong></th>
+              <th><strong>Données d’entrée</strong></th>
               <th><strong>Tâche</strong></th>
               <th><strong>Sortie</strong></th>
               <th>
-                <strong style="background-color: darkred; color: ivory !important; padding: 4px">&nbsp;fonction de perte&nbsp; </strong>
+                <strong style="background-color: darkred; color: ivory !important; padding: 4px">&nbsp;Fonction de perte&nbsp;</strong>
               </th>
               <th><strong>Interprétation</strong></th>
               <th><strong>Exemple</strong></th>
@@ -54,7 +56,11 @@
               <td>
                 <strong><i>Classification</i></strong>
               </td>
-              <td> Images, texte, caractéristiques (<i>features</i>) </td>
+              <td>
+                Images, texte, caractéristiques (
+                <i>features</i>
+                )
+              </td>
               <td>Classer</td>
               <td>Probabilité par classe</td>
               <td>Cross-entropy</td>
@@ -70,7 +76,7 @@
               <td>Séquence de tokens</td>
               <td>Cross-entropy</td>
               <td>Texte dans la langue cible</td>
-              <td>"Bonjour" → "Hello"</td>
+              <td>« Bonjour » → « Hello »</td>
             </tr>
             <tr>
               <td>
@@ -92,39 +98,47 @@
               <td>Nombre continu</td>
               <td>MSE</td>
               <td>Valeur numérique prédite</td>
-              <td>Prix d'une maison</td>
+              <td>Prix d’une maison</td>
             </tr>
-
             <tr>
               <td>
                 <strong><i>Renforcement</i></strong>
               </td>
-              <td>État de l'environnement</td>
+              <td>État de l’environnement</td>
               <td>Agir</td>
               <td>Action + politique</td>
               <td>Récompense cumulative</td>
               <td>Stratégie optimale</td>
-              <td>Jeu d'échecs</td>
+              <td>Jeu d’échecs</td>
             </tr>
           </tbody>
         </table>
 
         <p>
           Les fonctions de perte orientent le réseau de neurones vers des objectifs précis en privilégiant ou pénalisant certaines réponses
-          lors de l'apprentissage
+          lors de l’apprentissage.
         </p>
       </div>
       <!-- section-->
 
       <div class="section">
-        <h3> La fonction de perte <b>cross-entropy</b> pénalise l'erreur en fonction de la confiance </h3>
-        <p> Cette prise en compte va redresser les erreurs de trajectoire par des revirements brutaux </p>
+        <h3>
+          La fonction de perte
+          <strong>cross-entropy</strong>
+          pénalise l’erreur en fonction de la confiance
+        </h3>
+        <p>
+          La cross-entropy pénalise davantage les erreurs commises avec une forte confiance, ce qui provoque des corrections brutales des poids du réseau.
+        </p>
 
         <table class="table-equal">
           <thead>
             <tr>
               <th><h4>Objectif</h4></th>
-              <th>Source <br />exemple</th>
+              <th>
+                Source<br />
+                (exemple)
+              </th>
               <th>Cible</th>
               <th>Prédiction</th>
               <th>Score de confiance</th>
@@ -134,135 +148,146 @@
           <tbody>
             <tr>
               <td rowspan="2">
-                <i><b>Classification</b></i>
+                <i><strong>Classification</strong></i>
               </td>
               <td rowspan="2">
-                <img src="img/chatChien.png" width="100px" />
+                <img src="img/chatChien.png" width="100px" alt="Image chat ou chien" />
               </td>
               <td rowspan="2">Chat</td>
-              <td rowspan="2"> <span style="color: red; font-size: 24px">✗</span> Chien </td>
-              <td>53%</td>
-              <td>faible, correction standard</td>
+              <td rowspan="2">
+                <span style="color: red; font-size: 24px">✗</span> Chien
+              </td>
+              <td>53 %</td>
+              <td>Faible : correction standard</td>
             </tr>
             <tr>
-              <td>95%</td>
-              <td> 🔥 Enorme, correction forte des poids du réseau. </td>
+              <td>95 %</td>
+              <td>🔥 Énorme : correction forte des poids du réseau</td>
             </tr>
 
             <tr class="separator">
               <td rowspan="4">
-                <b><i>Traduction</i></b>
+                <strong><i>Traduction</i></strong>
               </td>
               <td>I</td>
               <td>Je</td>
               <td>
-                <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
-                Je
+                <span style="color: yellowgreen; font-size: 24px">&#10003;</span> Je
               </td>
-              <td>99%</td>
-              <td>très faible</td>
+              <td>99 %</td>
+              <td>Très faible</td>
             </tr>
             <tr>
               <td rowspan="2">love</td>
               <td rowspan="2">aime</td>
-              <td rowspan="2"> <span style="color: red; font-size: 24px">✗</span> admire </td>
-              <td>95%</td>
-              <td> 🔥 Enorme, correction forte des poids du réseau. </td>
+              <td rowspan="2">
+                <span style="color: red; font-size: 24px">✗</span> admire
+              </td>
+              <td>95 %</td>
+              <td>🔥 Énorme : correction forte des poids du réseau</td>
             </tr>
             <tr>
-              <td>18%</td>
-              <td>faible</td>
+              <td>18 %</td>
+              <td>Faible</td>
             </tr>
             <tr>
               <td>cats</td>
               <td>chats</td>
               <td>
-                <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
-                chats
+                <span style="color: yellowgreen; font-size: 24px">&#10003;</span> chats
               </td>
-              <td>98%</td>
-              <td>très faible</td>
+              <td>98 %</td>
+              <td>Très faible</td>
             </tr>
             <tr class="separator">
               <td rowspan="2">
-                <b><i>Génération</i></b>
+                <strong><i>Génération</i></strong>
               </td>
-              <td rowspan="2">"Il était une"</td>
-              <!-- ← Texte, pas image -->
-              <td rowspan="2">"Il était une fois..."</td>
-              <td rowspan="2"> <span style="color: red; font-size: 24px">✗</span> "Il était une bergère" </td>
-              <td>92%</td>
-              <td> 🔥 Enorme, correction forte des poids du réseau. </td>
+              <td rowspan="2">« Il était une »</td>
+              <td rowspan="2">« Il était une fois… »</td>
+              <td rowspan="2">
+                <span style="color: red; font-size: 24px">✗</span> « Il était une bergère »
+              </td>
+              <td>92 %</td>
+              <td>🔥 Énorme : correction forte des poids du réseau</td>
             </tr>
             <tr>
-              <td>23%</td>
-              <td>faible, correction standard</td>
+              <td>23 %</td>
+              <td>Faible : correction standard</td>
             </tr>
           </tbody>
         </table>
       </div>
       <!-- section-->
+
       <div class="section">
-        <h3
-          >Prédiction de valeur avec la fonction de perte <span class="keyword"><em>MSE, Mean Squared Error</em></span></h3
-        >
+        <h3>
+          Prédiction de valeur avec la fonction de perte
+          <span class="keyword"><em>MSE, Mean Squared Error</em></span>
+        </h3>
 
         <p>
-          Pour éliminer les éventuels points aberrants
-          <b>MSE éleve au carré les erreurs</b>, ce qui va pénaliser les grosses erreurs (et éliminer les signes négatifs):
+          Le MSE élimine les éventuels points aberrants en élevant au carré les erreurs, ce qui va pénaliser les grosses erreurs (et éliminer les signes négatifs) :
           <br />
-          Une erreur de 10 devient 100, une erreur de 100 devient 10 000 — soit une pénalité 100 fois plus forte.
-        </p>
-        <h4>Prédire le coût d'un logement</h4>
-        <p>
-          On cherche à prédire le coût d'un logement selon différents critères en se basant sur un jeu de données issu d'un recensement
-          préalable.
-          <br />
-          En apprenant à partir des données collectées, le réseau produit un modèle de calcul : prix (critères)
+          une erreur de 10 devient 100, une erreur de 100 devient 10 000, soit une pénalité 100 fois plus forte.
         </p>
 
-        <h5>Régression linéaire standard 2D 3D et n Dimensions</h5>
-        <p> C'est une approche classique déjà utilisée bien avant les réseaux de neurones. </p>
+        <h4>Prédire le coût d’un logement</h4>
+        <p>
+          On cherche à prédire le coût d’un logement selon différents critères, en se basant sur un jeu de données issu d’un recensement
+          préalable. En apprenant à partir des données collectées, le réseau produit un modèle de calcul :
+          <em>prix = f(critères)</em>.
+        </p>
+
+        <h5>Régression linéaire standard : 2D, 3D et n dimensions</h5>
+        <p>C’est une approche classique déjà utilisée bien avant les réseaux de neurones.</p>
+
         <div class="image-container">
           <img src="img/droiteCarre.png" width="600px" alt="Visualisation droite des moindres carrés" />
-          <img src="img/planCarre.png" width="600px" .alt="plan des moindres carrés" />
+          <img src="img/planCarre.png" width="600px" alt="Plan des moindres carrés" />
           <em>
-            <br />Une régression standard a 2 variables d'entrée et 1 variable cible donne une droite dite 'des moindres carrés',<br />
-            avec 3 entrées et une cible, on a un plan des moindres carrés.
+            <br />
+            Une régression standard avec 2 variables d’entrée et 1 variable cible produit une droite dite « des moindres carrés » ;
+            <br />
+            avec 3 entrées et une cible, on obtient un plan des moindres carrés.
           </em>
         </div>
-        <p> Les calculs restent identiques pour n dimensions (mais on ne peut plus les visualiser au-delà de 3D). </p>
+
+        <p>Les calculs restent identiques pour n dimensions (mais on ne peut plus les visualiser au-delà de 3D).</p>
+
         <p>
-          L'exemple suivant représente l'équation d'un hyperplan à 5 dimensions. Comme en 2D ou en 3D, cet hyperplan reste parfaitement
-          linéaire : <br />c'est <b>une surface plane</b> généralisée à un espace multidimensionnel.</p
-        >
+          L’exemple suivant représente l’équation d’un hyperplan à 5 dimensions. Comme en 2D ou en 3D, cet hyperplan reste parfaitement
+          linéaire : c’est
+          <strong>une surface plane</strong>
+          généralisée à un espace multidimensionnel.
+        </p>
 
         <table>
           <tr>
             <td>
               <div class="image-container">
-                <img src="img/reseau_5_1.png" alt="direct" width="450" />
+                <img src="img/reseau_5_1.png" alt="Réseau de régression linéaire" width="450" />
               </div>
             </td>
             <td>
-              <i><b>prix = a·surface + b·pièces + c.quartier + d.ensoleillement + e.indice énergétique </b> </i>
+              <i><strong>prix = a·surface + b·pièces + c·quartier + d·ensoleillement + e·indice énergétique</strong></i>
               <p>
                 Le modèle est linéaire : toute variation d’une variable d’entrée entraîne une variation proportionnelle de la prédiction.
                 <br />
-                (si la surface augmente de 10 m², le prix augmentera <i>toujours</i> de <code>a × 10</code>, quel que soit le nombre de
-                pièces ou l’ensoleillement)
+                (si la surface augmente de 10 m², le prix augmentera
+                <i>toujours</i>
+                de
+                <code>a × 10</code>
+                , quel que soit le nombre de pièces ou l’ensoleillement)
               </p>
             </td>
           </tr>
         </table>
 
-        L'exemple suivant représente l'équation d'un hyperplan à 5 dimensions. Comme en 2D ou en 3D, cet hyperplan reste parfaitement
-        linéaire : <br />c'est <b>une surface plane</b> généralisée à un espace multidimensionnel.
-
-        <h3>Apport d'un réseau de neurones avec couches cachées</h3>
+        <h3>Apport d’un réseau de neurones avec couches cachées</h3>
 
         <p>
-          Avec le même jeu d'entraînement mais avec des couches cachées utilisant des fonctions non linéaires (comme ReLU), on autorise des
+          Avec le même jeu d’entraînement, mais avec des couches cachées utilisant des fonctions non linéaires (comme ReLU), on autorise des
           courbes de séparation au lieu de droites.
         </p>
 
@@ -272,25 +297,31 @@
           <em>
             Architecture : 5 entrées → 2 couches cachées (ReLU) → 1 sortie (prix).
             <br />
-            <strong>Fonction de perte : la MSE</strong> mesure l’erreur et guide l’apprentissage.
+            <strong>Fonction de perte : la MSE</strong>
+            mesure l’erreur et guide l’apprentissage.
           </em>
         </div>
-        <h5> Le réseau fait émerger des zônes d'intérêt particulier </h5>
+
+        <h5>Le réseau fait émerger des zones d’intérêt particulier</h5>
         <div class="image-container">
           <img src="img/pli3D.png" width="500px" alt="Les neurones cachés créent des plis" />
-
           <br />
-          <em
-            >Le réseau <b>apprend des combinaisons complexes</b> qui vont créer des "plis" dans le plan
+          <em>
+            Le réseau
+            <strong>apprend des combinaisons complexes</strong>
+            qui vont créer des « plis » dans le plan.
             <br />
-            Exemple ici:<b> "quartier premium + ensoleillé = pic +15% de prix".</b>
+            Exemple ici :
+            <strong>« quartier premium + ensoleillé = pic +15 % de prix »</strong>.
           </em>
         </div>
-        <!-- WARNING -->
+
         <div class="warning-box">
           <strong>⚠️ Limite fondamentale :</strong>
-          Le MSE optimise les poids du modèle, mais il ne peut pas corriger des <em>données d’entrée de mauvaise qualité</em>.
-          <br />"Garbage in, garbage out" : un jeu de données bruité ou biaisé produira des prédictions peu fiables.
+          Le MSE optimise les poids du modèle, mais il ne peut pas corriger des
+          <em>données d’entrée de mauvaise qualité</em>.
+          <br />
+          « Garbage in, garbage out » : un jeu de données bruité ou biaisé produira des prédictions peu fiables.
         </div>
       </div>
 
@@ -303,11 +334,17 @@
         </h3>
         <p>
           En apprentissage par renforcement,
-          <b>le réseau de neurones</b> prend l'état de l'environnement en entrée et produit une <b>politique</b> (action à exécuter) ou une
-          <b>valeur Q</b> (estimation de la récompense future).
+          <strong>le réseau de neurones</strong>
+          prend l’état de l’environnement en entrée et produit une
+          <strong>politique</strong>
+          (action à exécuter) ou une
+          <strong>valeur Q</strong>
+          (estimation de la récompense future).
           <br />
-          La <b>récompense cumulative</b> guide l'ajustement des poids : plus la récompense finale est élevée, plus les actions qui y ont
-          conduit sont renforcées dans le réseau.
+          La
+          <strong>récompense cumulative</strong>
+          guide l’ajustement des poids : plus la récompense finale est élevée, plus les actions qui y ont conduit sont renforcées dans le
+          réseau.
         </p>
 
         <table class="table-equal">
@@ -325,46 +362,60 @@
             <!-- Exemple 1 : Réseau pour les échecs -->
             <tr>
               <td rowspan="2">
-                <b><i>Échecs (AlphaZero)</i></b>
+                <strong><i>Échecs (AlphaZero)</i></strong>
               </td>
-              <td rowspan="2"> Réseau convolutif<br />(20 couches)<br />→ Tête de politique<br />→ Tête de valeur </td>
-              <td rowspan="2"> Position échiquéenne<br />(tableau 8×8×12) </td>
+              <td rowspan="2">
+                Réseau convolutif<br />
+                (20 couches)<br />
+                → Tête de politique<br />
+                → Tête de valeur
+              </td>
+              <td rowspan="2">
+                Position échiquéenne<br />
+                (tableau 8×8×12)
+              </td>
               <td rowspan="2">
                 Politique : probabilités pour<br />
                 chaque coup possible (1982 actions)<br />
                 Valeur : estimation du résultat
               </td>
               <td>
-                <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
-                e4 (meilleur coup)
+                <span style="color: yellowgreen; font-size: 24px">&#10003;</span> e4 (meilleur coup)
               </td>
-              <td> +1.0 (victoire) → Renforcement fort des poids pour cette politique </td>
+              <td>+1,0 (victoire) → Renforcement fort des poids pour cette politique</td>
             </tr>
             <tr>
-              <td> <span style="color: red; font-size: 24px">✗</span> d4 (mauvais coup) </td>
-              <td> -1.0 (défaite) → Affaiblissement des poids pour cette politique, renforcement de e4 </td>
+              <td>
+                <span style="color: red; font-size: 24px">✗</span> d4 (mauvais coup)
+              </td>
+              <td>–1,0 (défaite) → Affaiblissement des poids pour cette politique, renforcement de e4</td>
             </tr>
 
             <!-- Exemple 2 : Réseau pour labyrinthe -->
             <tr class="separator">
               <td rowspan="2">
-                <b><i>Labyrinthe (DQN)</i></b>
+                <strong><i>Labyrinthe (DQN)</i></strong>
               </td>
-              <td rowspan="2"> Réseau convolutif<br />(3 couches)<br />→ 4 neurones de sortie </td>
+              <td rowspan="2">
+                Réseau convolutif<br />
+                (3 couches)<br />
+                → 4 neurones de sortie
+              </td>
               <td rowspan="2">Image 84×84 du labyrinthe</td>
               <td rowspan="2">
                 Q-values pour :<br />
                 ↑ Haut, ↓ Bas, ← Gauche, → Droite
               </td>
               <td>
-                <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
-                → (droite, vers la sortie)
+                <span style="color: yellowgreen; font-size: 24px">&#10003;</span> → (droite, vers la sortie)
               </td>
-              <td> +10.0 → Mise à jour des poids : Q(→) augmente fortement </td>
+              <td>+10,0 → Mise à jour des poids : Q(→) augmente fortement</td>
             </tr>
             <tr>
-              <td> <span style="color: red; font-size: 24px">✗</span> ↑ (haut, dans un mur) </td>
-              <td> -5.0 → Mise à jour : Q(↑) diminue, Q(→) augmente </td>
+              <td>
+                <span style="color: red; font-size: 24px">✗</span> ↑ (haut, dans un mur)
+              </td>
+              <td>–5,0 → Mise à jour : Q(↑) diminue, Q(→) augmente</td>
             </tr>
           </tbody>
         </table>
@@ -374,195 +425,246 @@
         </div>
       </div>
 
+      <div class="section">
+        <h3>Exemple d’apprentissage profond</h3>
 
-
-      <div class = "section">
-        <h3>Exemple d'apprentissage multicouches </h3>
-
-        <h4>
-          <b>La convolution</b>
-          pour la reconnaissance d'images
-        </h4>
-
-        <!--
-                <div class="image-container">
-                    <img
-                        src="img/recoFaces.png"
-                        width="600"
-                        alt="Arêtes cachées"
-                    />
-                </div>
--->
+        <h4>La reconnaissance d’images</h4>
 
         <p>
-          Une image peut contenir une quantité colossale de pixels, ce qui rend impossible l’utilisation de chaque pixel individuellement
-          comme entrée dans un réseau de classification.
+          Une image peut contenir une quantité colossale de pixels, ce qui rend impossible de relier individuellement chaque pixel à
+          l’ensemble d’un réseau de classification classique : le nombre de connexions exploserait. La solution consiste à filtrer l’image par
+          étapes avant de la classer.
+        </p>
 
-          <br />
-          L’opération de
-          <b>convolution</b>
-          consiste à faire glisser une petite fenêtre (par exemple, 3 × 3 pixels) sur toute l’image : à chaque position, les valeurs de la
-          fenêtre sont combinées avec un filtre (un tableau de coefficients) pour produire une nouvelle valeur.
+        <h5>Filtrage préalable par <strong>convolution</strong></h5>
 
-          <br />
-          Avec plusieurs filtres, chacun étant différent, l'opération produit de nouvelles images qui construise une
-          <b>carte de caractéristiques</b>
-          (ou
-          <i>feature map</i>
-          en anglais).
+        <p>
+          <strong>Étape 1 :</strong>
+          plutôt que de relier chaque pixel à tout le réseau, on fait glisser une petite fenêtre (par exemple de 2 × 2 pixels) sur toute
+          l’image. À chaque position, les valeurs de la fenêtre sont combinées avec un même filtre, dit
+          <span class="keyword">filtre de convolution</span>
+          (un tableau de coefficients), pour produire une nouvelle valeur.
         </p>
 
         <div class="image-container">
-          <img src="img/featureMap.png" width="400px" />
+          <img src="img/image_16e0ae9a.jpg" width="600" alt="Filtrage par convolution" />
           <br />
-          <em>Cartes de caractéristiques, première étape</em>
+          <em>
+            Comme la fenêtre ne peut pas dépasser les bords de l’image,
+            <br />
+            la couche de neurones de sortie est légèrement plus petite que l’image d’entrée.
+          </em>
         </div>
 
         <p>
-          Des convolutions successives, suivies de fonctions d’activation (comme ReLU), font émerger automatiquement les caractéristiques
-          utiles pour la classification, organisées selon une hiérarchie :
+          <strong>Étape 2 :</strong>
+          création d’un résumé : en balayant ainsi toute l’image, on obtient une nouvelle grille de neurones de sortie (une
+          <span class="keyword">carte d’activation</span>)
+          qui met en évidence certains motifs, comme des contours. Chaque carré représente un motif élémentaire appris par le réseau, qui va
+          ensuite être recherché partout dans l’image par balayage pour donner
+          <span class="keyword">la carte de caractéristiques</span>
+          associée à ce filtre.
+        </p>
+
+        <div class="image-container">
+          <img src="img/featureMap.png" width="600px" alt="Visualisation des filtres AlexNet" />
+          <br />
+          <em>Visualisation des 96 filtres de la première couche du réseau AlexNet.</em>
+        </div>
+
+        <p>
+          On observe que l’apprentissage s’est spontanément spécialisé dans deux types de détection : les orientations
+          <em>et les</em>
+          contours en haut, et les contrastes
+          <em>de couleurs</em>
+          en bas.
+        </p>
+
+        <p>Les poids des filtres ne sont pas prédéfinis : ils sont émergents, déterminés par apprentissage, et non fixés manuellement par le programmeur.</p>
+
+        <div class="info">
+          Pourquoi les 96 filtres ne font-ils pas tous la même chose ?<br />
+          Parce qu’ils démarrent au hasard !<br />
+          Au début de l’entraînement, chaque filtre contient des valeurs aléatoires différentes : l’un réagit <strong>par hasard</strong> un peu mieux aux lignes verticales, un autre aux courbes ou aux contrastes de couleurs.
+          <br />
+          Au fil des exemples, l’apprentissage <strong>renforce</strong> cet avantage de départ (effet boule de neige).
+          <br />
+          Deux entraînements successifs ne donneront pas le même modèle, comme cela a été vu précédemment au chapitre 3.
+        </div>
+
+        <p>
+          <strong>Étape 3 :</strong>
+          entrée dans un classifieur : ce qui circule ensuite dans le réseau, ce ne sont donc plus de simples pixels isolés, mais la présence et la position de ces caractéristiques dans l’image.
+        </p>
+
+        <h4>Flux de convolution</h4>
+
+        <p>
+          Des convolutions successives, suivies de fonctions d’activation (comme ReLU), font émerger automatiquement les caractéristiques utiles pour la classification, organisées selon une hiérarchie :
         </p>
         <ul>
-          <li>Couche 1 : détecte des contours et des couleurs</li>
+          <li>Couche 1 : détecte des contours simples et des couleurs</li>
           <li>Couche 2 : détecte des textures et des formes simples</li>
-          <li>Couche 3 : détecte par exemple des yeux ou des roues</li>
+          <li>Couche 3 : détecte, par exemple, des yeux ou des roues</li>
           <li>Couche 4 : détecte des visages ou des voitures</li>
         </ul>
 
-        <h4>Un flux de convolution</h4>
-        En empilant plusieurs couches (
-        <b>convolution → activation → pooling</b>
-        ), on réduit progressivement le nombre de valeurs, tout en extrayant des caractéristiques de plus en plus abstraites (par exemple,
-        des contours en entrée, puis des textures, puis des objets).
+        <h5>Pooling</h5>
+        <p>
+          Une étape de pooling agit comme un zoom arrière : elle regroupe les valeurs voisines pour n’en garder que l’essentiel, ce qui réduit la taille des données sans perdre les motifs importants.
+        </p>
+        <p>
+          En empilant plusieurs blocs : convolution → activation → pooling, on réduit progressivement la quantité de données tout en repérant des formes de plus en plus complexes (des contours simples jusqu’aux objets entiers).
+        </p>
+        <p>À la fin de la chaîne, le réseau de neurones s’appuie sur ces indices très spécialisés pour classer l’image dans la bonne catégorie.</p>
+
+        <h4>Illustration</h4>
         <div class="image-container">
-          <img src="img/convolutionFull.png" width="600px" />
+          <img src="img/convolutionFull.png" width="600px" alt="Empilement de blocs de convolution" />
           <br />
           <em>
-            Un filtre (souvent carré) balaye l’image d’entrée comme une
-            <b>fenêtre glissante</b>
-            pour extraire des motifs locaux.
+            Empilement de plusieurs blocs : convolution → activation → pooling.
             <br />
-            Une phase de
-            <b>pooling</b>
-            réduit la taille des cartes en moyennant des carrés de pixels.
+            La dernière carte est « aplatie » en un vecteur d’indices très discriminants
             <br />
-            La dernière carte est finalement « aplatie » en un vecteur d’entrée et envoyée à un réseau de classification classique.
+            envoyés vers un réseau de classification classique.
           </em>
         </div>
       </div>
       <hr />
 
       <!-- ======================================================== -->
-      <!-- PHASES D'ENTRAINEMENT VS INFÉRENCE -->
+      <!-- PHASES D'ENTRAÎNEMENT VS INFÉRENCE -->
       <!-- ======================================================== -->
 
       <div class="section">
-        <h2>Phases d'entraînement vs Inférence</h2>
+        <h2>Phases d’entraînement vs inférence</h2>
         <p>
-          Un <b>réseau de neurones artificiel</b> produit un <b>modèle</b> pendant
-          <span class="keyword">la phase d'entraînement</span>
-          (apprentissage) (cf. Chapitres 1, 2 et 3).
+          Un
+          <strong>réseau de neurones artificiel</strong>
+          produit un
+          <strong>modèle</strong>
+          pendant
+          <span class="keyword">la phase d’entraînement</span>
+          (apprentissage) (cf. chapitres 1, 2 et 3).
           <br />
-          Les supports de la phase d'entraînement sont des milliers de machines équipées de GPU (Graphic Processing Unit, spécialisées dans
-          les opérations mathématiques parallèles).
+          Les supports de la phase d’entraînement sont des milliers de machines équipées de GPU (Graphic Processing Unit, spécialisées dans les opérations mathématiques parallèles).
         </p>
         <p>
-          Le <b>modèle</b> (une matrice de chiffres) est ensuite exploité pendant <span class="keyword">la phase d'inférence</span> pour
-          faire des <b>prédictions</b> sur de nouvelles données.
+          Le
+          <strong>modèle</strong>
+          (une matrice de chiffres) est ensuite exploité pendant
+          <span class="keyword">la phase d’inférence</span>
+          pour faire des
+          <strong>prédictions</strong>
+          sur de nouvelles données.
           <br />
-          Selon leur taille, les modèles peuvent être déployés sur de simples smartphones, des ordinateurs personnels, des serveurs cloud ou
-          dans des datacenters complets pour les plus imposants.
+          Selon leur taille, les modèles peuvent être déployés sur de simples smartphones, des ordinateurs personnels, des serveurs cloud ou dans des datacenters complets pour les plus imposants.
         </p>
+
+        <table class="table-equal">
+          <thead style="font-size: 20px">
+            <tr>
+              <th><strong>Critère</strong></th>
+              <th><strong>Phase d’entraînement</strong></th>
+              <th><strong>Phase d’inférence</strong></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Objectif</strong></td>
+              <td>Apprendre (ajuster les poids)</td>
+              <td>Prédire (appliquer le modèle)</td>
+            </tr>
+            <tr>
+              <td><strong>Matériel</strong></td>
+              <td>GPU/TPU puissants, clusters</td>
+              <td>CPU, smartphone, cloud léger</td>
+            </tr>
+            <tr>
+              <td><strong>Calculs</strong></td>
+              <td>Forward + Backward (gradients) + Mise à jour</td>
+              <td>Uniquement Forward (pas de gradients)</td>
+            </tr>
+            <tr>
+              <td><strong>Données</strong></td>
+              <td>Jeu d’entraînement (labelisé)</td>
+              <td>Nouvelles données (non labelisées)</td>
+            </tr>
+            <tr>
+              <td><strong>Sortie</strong></td>
+              <td>Modèle entraîné (matrice de poids)</td>
+              <td>Prédictions (classification, régression, etc.)</td>
+            </tr>
+            <tr>
+              <td><strong>Fonction de perte</strong></td>
+              <td>Oui (ex. : Cross-entropy, MSE)</td>
+              <td>Non</td>
+            </tr>
+            <tr>
+              <td><strong>Mise à jour des poids</strong></td>
+              <td>Oui (via l’optimiseur)</td>
+              <td>Non</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-
-      <table class="table-equal">
-        <thead style="font-size: 20px">
-          <tr>
-            <th><strong>Critère</strong></th>
-            <th><strong>Phase d'entraînement</strong></th>
-            <th><strong>Phase d'inférence</strong></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Objectif</strong></td>
-            <td>Apprendre (ajuster les poids)</td>
-            <td>Prédire (appliquer le modèle)</td>
-          </tr>
-          <tr>
-            <td><strong>Matériel</strong></td>
-            <td>GPU/TPU puissants, clusters</td>
-            <td>CPU, smartphone, cloud léger</td>
-          </tr>
-          <tr>
-            <td><strong>Calculs</strong></td>
-            <td>Forward + Backward (gradients) + Mise à jour</td>
-            <td>Uniquement Forward (pas de gradients)</td>
-          </tr>
-          <tr>
-            <td><strong>Données</strong></td>
-            <td>Jeu d'entraînement (labelisé)</td>
-            <td>Nouvelles données (non labelisées)</td>
-          </tr>
-          <tr>
-            <td><strong>Sortie</strong></td>
-            <td>Modèle entraîné (matrice de poids)</td>
-            <td>Prédictions (classification, régression, etc.)</td>
-          </tr>
-          <tr>
-            <td><strong>Fonction de perte</strong></td>
-            <td>Oui (ex: Cross-entropy, MSE)</td>
-            <td>Non</td>
-          </tr>
-          <tr>
-            <td><strong>Mise à jour des poids</strong></td>
-            <td>Oui (via l'optimiseur)</td>
-            <td>Non</td>
-          </tr>
-        </tbody>
-      </table>
-
       <hr />
 
       <!-- ======================================================== -->
       <!-- CONCLUSION -->
       <!-- ======================================================== -->
       <div class="section">
-        <h2>🎯 Conclusion : La leçon du Chapitre 4</h2>
-        <p>Ce chapitre révèle une vérité fondamentale sur l'IA :</p>
+        <h2>🎯 Conclusion : la leçon du chapitre 4</h2>
+        <p>Ce chapitre révèle une vérité fondamentale sur l’IA :</p>
         <p class="important-box">
-          <strong> La taxonomie des IA n'est pas une taxonomie de mécanismes, mais une taxonomie d'objectifs. </strong>
+          <strong>La taxonomie des IA n’est pas une taxonomie de mécanismes, mais une taxonomie d’objectifs.</strong>
         </p>
         <p>
           Que ce soit pour classer, prédire, traduire, générer ou agir, les modèles utilisent
           <strong>les mêmes briques de base</strong> : des neurones artificiels de calcul, organisés en couches.
         </p>
-        <p>Ce qui change, c'est :</p>
+        <p>Ce qui change, c’est :</p>
         <ul>
-          <li> <strong>L'entrée</strong> : images, texte, nombres... </li>
-          <li> <strong>La tâche</strong> : classer, prédire, traduire... </li>
-          <li> <strong>La sortie</strong> : probabilités, valeurs, séquences... </li>
-          <li> <strong>La fonction de perte</strong> : cross-entropy, MSE, récompense... </li>
+          <li>
+            <strong>L’entrée</strong> : images, texte, nombres…
+          </li>
+          <li>
+            <strong>La tâche</strong> : classer, prédire, traduire…
+          </li>
+          <li>
+            <strong>La sortie</strong> : probabilités, valeurs, séquences…
+          </li>
+          <li>
+            <strong>La fonction de perte</strong> : cross-entropy, MSE, récompense…
+          </li>
         </ul>
         <p>Cette compréhension est essentielle pour :</p>
         <ul class="textTP">
-          <li> <strong>Démystifier</strong> : Pas d'IA « magique » vs. « basique »... juste des objectifs différents. </li>
-          <li> <strong>Évaluer</strong> : Un modèle de traduction ne « comprend » pas plus qu'un classifieur (cf. Chap. 7). </li>
           <li>
-            <strong>Critiquer</strong> : Savoir que la génération repose sur des probabilités aide à détecter les biais (cf. Chap. 6).
+            <strong>Démystifier</strong> : pas d’IA « magique » vs. « basique »… juste des objectifs différents.
+          </li>
+          <li>
+            <strong>Évaluer</strong> : un modèle de traduction ne « comprend » pas plus qu’un classifieur (cf. chap. 7).
+          </li>
+          <li>
+            <strong>Critiquer</strong> : savoir que la génération repose sur des probabilités aide à détecter les biais (cf. chap. 6).
           </li>
         </ul>
+
+        <br />
+        <br />
         <p>
-          Dans les prochains chapitres, nous allons explorer comment ces mécanismes s'appliquent à un domaine spécifique : <br />le langage
-          (Chap. 5), les probabilités (Chap. 6), ou la planification (Chap. 7).
+          Dans les prochains chapitres, nous allons explorer comment ces mécanismes s’appliquent à un domaine spécifique : le langage (chapitre 5), les probabilités (chapitre 6) ou la planification (chapitre 7).
         </p>
       </div>
 
       <footer>
         <p>
-          <a href="../index.html">← Retour à l'index</a> |
-          <a href="../chapitre3/chapitre3.html">Chapitre 3 : L'apprentissage</a>
-          |
+          <a href="../index.html">← Retour à l’index</a>
+          | 
+          <a href="../chapitre3/chapitre3.html">Chapitre 3 : L’apprentissage</a>
+          | 
           <!-- <a href="../chapitre5.html">Chapitre 5 : La mécanique du langage →</a>-->
         </p>
       </footer>
