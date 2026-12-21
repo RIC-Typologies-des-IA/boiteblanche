@@ -252,7 +252,7 @@
         <p>
           Après s'être entraîné sur un certain nombre d'exemples :
           <br />- Le réseau trace une courbe approchée (en vert) et les erreurs sont mesurées (en rouge) comme la distance à la courbe
-          réelle. <br />- On voit émerger des caractéristiques qui distinguent la famille des canidés de celle des équidés, mais il ne
+          réelle. <br />- On voit émerger des caractéristiques qui distinguent la famille des canidés de celle des équidés, mais le réseau ne
           sépare pas encore correctement des espèces proches.
         </p>
 
@@ -301,7 +301,7 @@
         </p>
         <h5>Trouver la tendance générale avec une régression linéaire </h5>
         <p>
-          L'objectif est simple : marquer la tendance pour pouvoir prédire de nouvelles valeurs<br />
+          L'objectif est simple : marquer la tendance pour pouvoir prédire de nouvelles valeurs.<br />
           Bien avant les réseaux de neurones, cette méthode classique consistait déjà à tracer la ligne droite (en 2D) ou la surface plane
           (en 3D et plus) qui passe au plus près d'un nuage de points.
         </p>
@@ -324,7 +324,7 @@
               <div class="image-container">
                 <img src="img/planCarre.png" width="400px" alt="Plan des moindres carrés" en rouge />
                 <br />
-                <em>points (x,y,z) en bleu, plan « des moindres carrés » bleu pale</em>
+                <em>points (x,y,z) en bleu, plan « des moindres carrés » en bleu pale</em>
               </div>
             </td>
           </tr>
@@ -346,7 +346,7 @@
         <div class="image-container">
           <img src="img/reseau_5_1.png" alt="Réseau de régression linéaire" width="450" />
           <br /><em>
-            <i><strong>prix = a·surface + b·pièces + c·quartier + d·ensoleillement + e·indice énergétique</strong></i></em
+            <i><strong>prix = w<sub>1</sub> · surface +  w<sub>2</sub> · pièces +  w<sub>3</sub> · quartier +  w<sub>4</sub> · ensoleillement +  w<sub>5</sub> · indice énergétique</strong></i></em
           >
         </div>
 
@@ -354,9 +354,11 @@
           Le modèle est <b>linéaire</b> : toute variation d’une variable d’entrée entraîne une <b>variation proportionnelle</b> de la
           prédiction.
           <br />
-          Si la surface augmente de 10 m², le prix augmentera
-          <i>toujours</i>
-          de a . 10 , quel que soit le nombre de pièces ou l’ensoleillement.
+          Si la surface augmente  le prix augmentera
+          <b>toujours en proportion directe </b>
+         , quel que soit le nombre de pièces ou l’ensoleillement.
+         <br>Exemple:  <i>11 M<sup>2</sup> supplémentaire =>  prix augmenté de 11 . w<sub>1</sub> </i>
+      
         </p>
 
         <h3>Apport d’un réseau de neurones avec couches cachées</h3>
@@ -761,7 +763,7 @@
             <br />
             <strong>Évaluer</strong>
             : un modèle de traduction ne « comprend » pas plus qu’un classifieur (cf. chap. 7).
-            <br />
+            <br />c
             <strong>Critiquer</strong>
             : savoir que la génération repose sur des probabilités aide à détecter les biais (cf. chap. 6).
           </p>
@@ -777,7 +779,7 @@
       <footer>
         <p>
           <a href="../index.html">← Retour à l’index</a>
-          <a href="../chapitre5.html">Chapitre 5 : La mécanique du langage →</a>
+          <a href="../chapitre5/chapitre5.html">Chapitre 5 : La mécanique du langage →</a>
           -
         </p>
       </footer>
