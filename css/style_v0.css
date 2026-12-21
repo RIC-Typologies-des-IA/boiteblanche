@@ -2034,35 +2034,40 @@ footer {
 
 }
 
-
+      /* Tooltips personnalisés - Version large et lisible */
 .info-tooltip {
-  display: inline-block;
-  color: #4caf50;
+  color: var(--color-green) !important;
   cursor: help;
   margin-left: 5px;
   position: relative;
   font-size: 0.9em;
 }
+
 .info-tooltip::after {
   content: attr(data-tooltip);
   position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #333;
-  color: white;
-  padding: 5px 10px;
+  bottom: 100%; /* Juste au-dessus de l'icône */
+  left: 0; /* Aligné à gauche de l'icône (pas de centrage) */
+  background: darkcyan;
+  color: white !important;
+  padding: 8px 12px;
   border-radius: 4px;
-  font-size: 14px;
-  white-space: nowrap;
+  font-size: 13px;
+  white-space: normal;
+  word-wrap: break-word;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s;
-  z-index: 100;
+  z-index: 1000;
+  width: 300px; /* Largeur FIXE pour éviter le rétrécissement */
+  text-align: left; /* Alignement à gauche pour une meilleure lisibilité */
+  line-height: 1.4;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Ombre pour le détachement visuel */
 }
+
 .info-tooltip:hover::after {
-  opacity: 1;
-  visibility: visible;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 /* ===================================================================
    END OF FILE

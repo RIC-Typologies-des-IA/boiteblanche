@@ -122,12 +122,19 @@
               <sub>2</sub>
               conditionnent la pente de la droite, et le biais son décalage de l'origine.
               <br />
-              Le score brut est la distance, positive ou négative, entre un point et la frontière de décision.
+              Le score brut mesure une distance, positive ou négative, entre un point et la frontière de décision.
             </em>
           </p>
         </div>
 
-        <h4>Un neurone artificiel découpe son espace numérique en deux parties.</h4>
+        <h4>Un neurone découpe l'espace en deux parties.</h4>
+        Un neurone artificiel trace une ligne droite pour découper l'espace en deux.
+        <br />
+        Les poids servent à incliner cette ligne, et le biais permet de la déplacer n'importe où.
+        <br />
+        L'objectif sera d'ajuster ces deux réglages pour séparer correctement deux catégories d'objets (par exemple : des chiens et des
+        chats).
+
         <h5>Représentation en 3D</h5>
         <p>
           Si l'on veut visualiser toutes les valeurs possibles du score brut, s =
@@ -206,23 +213,23 @@
             où se situe la cible recherchée.
           </em>
         </div>
-    <h5>Apprentissage</h5>
+        <h5>Apprentissage</h5>
         <p>
           Pour mieux prédire, on lui présente des exemples dont on connaît déjà la réponse et l'on compare sa prédiction à cette réponse
           pour mesurer son
           <span class="keyword">erreur</span>
           .
           <br />
-          Cette erreur lui sert de retour d'information pour ajuster ses poids dans le bon sens : augmenter ou diminuer leur valeur afin de
-          rapprocher sa prédiction du résultat attendu.
-
-     </p>
-          <div class = "important-box">
-          Ce principe d'<b>apprentissage</b></span>
+          Cette erreur sert de retour d'information pour ajuster les poids dans le bon sens : augmenter ou diminuer leur valeur afin de
+          rapprocher la prédiction du résultat attendu.
+        </p>
+        <div class="important-box">
+          Ce principe d'
+          <b>apprentissage</b>
           est fondamental en intelligence artificielle :
           <b>prédire, mesurer l'erreur, ajuster les poids et recommencer</b>
-          .</div>
-        
+          .
+        </div>
 
         <h5>Prédiction avec la fonction d'activation H du perceptron :</h5>
         <p>
@@ -230,7 +237,7 @@
           <b>H</b>
           eaviside step function » , du nom de son inventeur).
           <br />
-          Ses sorties n'ont que deux valeurs possibles : prédiction 0 pour un score brut négatif, prédiction 1 sinon :
+          Elle se base sur le dépassement du seuil ( ramené à zéro par le biais) : prédiction 0 si négatif, prédiction 1 si positif ou nul.
         </p>
 
         <div class="image-container">
@@ -255,9 +262,9 @@
 
         <h3>Le perceptron est un classifieur binaire</h3>
         <p>
-          La fonction d'activation
+          Quelle que soient les valeurs d'entrée, la fonction d'activation
           <i>échelon</i>
-          produit un résultat binaire 1 ou 0, interprétable comme « tout ou rien », « vrai ou faux » ...
+          produit une sortie binaire 1 ou 0, interprétable comme « tout ou rien », « vrai ou faux » ...
         </p>
         <p>A titre d'exemple : de nombreux usages requièrent une classification binaire en fin de traitement :</p>
 
@@ -501,25 +508,22 @@
       </div>
 
       <hr />
-      <div class="section">
-        <h2>Conclusion du chapitre 1</h2>
-        <p>
-          Le neurone artificiel est une fonction simple dont les paramètres peuvent être ajustés manuellement ou par des algorithmes
-          d'apprentissage.
 
-          <!--  <br> Par un suivi des erreurs (trop haut, trop bas), on fait évoluer le calcul dans la bonne direction en observant les changements induits par de petites variations des poids. -->
-          <br />
-          Pour un même problème, de nombreux modèles (différentes combinaisons de paramètres) peuvent mener à une décision satisfaisante.
-        </p>
-        <p>
-          Le neurone ancêtre, le Perceptron, ne sait résoudre que des problèmes où les catégories sont linéairement séparables.
-          <br />
-          Même combinés en couches, ces neurones gardent cette limite.
-          <br />
-          Les évolutions vers des
-          <span class="keyword">réseaux de neurones</span>
-          viendront de révisions fondamentales des fonctions d'activation.
-        </p>
+      <h2>Conclusions du chapitre 1</h2>
+      <div class="important-box">
+        Le neurone artificiel repose sur un calcul simple dont les paramètres d'équilibrage, poids et biais, peuvent être ajustés
+        manuellement ou par un algorithme d'apprentissage.
+        <br />
+        Pour un même problème, plusieurs combinaisons de paramètres peuvent aboutir à un modèle tout à fait satisfaisant.
+      </div>
+      <div class="important-box">
+        Son ancêtre, le Perceptron, ne sait toutefois résoudre que des problèmes avec des
+        <b>catégories linéairement séparables</b>
+        .
+        <br>
+        Le passage aux véritables
+        <b>réseaux de neurones</b>
+        viendra d'une révision fondamentale des fonctions d'activation.
       </div>
     </div>
 

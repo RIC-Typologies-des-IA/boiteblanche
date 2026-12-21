@@ -1,6 +1,6 @@
 {
   "printWidth": 140,
-    "htmlWhitespaceSensitivity": "ignore",
+    "htmlWhitespaceSensitivity": "strict",
     "bracketSameLine": true ,
     "singleAttributePerLine": false, 
     "embeddedLanguageFormatting": "off", 

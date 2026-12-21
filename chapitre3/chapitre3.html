@@ -29,7 +29,8 @@
           </span>
 
           <br />
-          La position de la prédiction P et l’inclinaison de la tangente à ce point de la courbe donnent la direction à suivre.
+          La position de la prédiction P et l’inclinaison de la tangente à ce point de la courbe donnent la direction à suivre vers la cible
+          ( à 1 pour une sigmoïd )
         </p>
         <div class="image-container">
           <img src="img/tangente1.png" width="500" alt="Front lissé de la sigmoide" />
@@ -103,17 +104,15 @@
           <br />
           L'apprentissage s'arrête quand on ne peut plus descendre avec un reliquat d'erreur finale.
         </p>
-        <p>
-          <b>L’apprentissage n’est jamais garanti</b>
-          :
-          <b>il n’est pas déterministe</b>
-          , et surtout, il peut s’arrêter sur un optimum local.
+        <div class="important-box">
+          <b>Un apprentissage n’est jamais reproductible à l’identique</b> : il peut se figer sur un optimum local, et ses résultats varient
+          d’un essai à l’autre.
           <br />
-          A cause de l’initialisation aléatoire des poids et de l’ordre des exemples, deux entraînements identiques produisent des modèles
-          différents.
+          À cause de l’initialisation aléatoire des poids et de l’ordre de présentation des exemples, deux entraînements pourtant identiques
+          produisent des modèles différents.
           <br />
           <b>Une validation post-entraînement est donc indispensable.</b>
-        </p>
+        </div>
       </div>
       <div class="section">
         <h3>La rétropropagation</h3>
@@ -188,7 +187,7 @@
         <h1>Exemple d’apprentissage d’un réseau à couche cachée</h1>
 
         <h2>
-          Exemple de topologie : un MLP (
+          Topologie retenue: un MLP (
           <i>Multi Layer Perceptron</i>
           )
         </h2>
@@ -287,11 +286,13 @@
 
         <h4>Un jeu de données à créer</h4>
         <p>
-          Prenons l’exemple d’un clic sur un écran 200 × 400 contenant des cercles différents. On ne peut pas fournir les 80 000 positions
-          possibles, chacune devant être associée au résultat attendu.
+          Prenons l’exemple d’un clic sur un écran 200 × 400 contenant des cercles différents :
+          <br />
+          On ne peut pas fournir à l'entraînement les 80 000 positions possibles avec, à chaque fois, le feu associé.
+
           <br />
           <br />
-          On peut appliquer une
+          On applique donc une
           <b>règle empirique</b>
           : utiliser 10 à 100 fois plus de données que de paramètres.
           <br />
@@ -434,27 +435,38 @@
         <a href="../feux_tricolores/description.html">Voir la description complète et détaillée du projet</a>
       </div>
       <hr />
-      <div class="section">
+
+      <div>
         <h3>A retenir du chapitre 3</h3>
-        <p>
+        <div class="important-box">
           Concevoir un réseau de neurones (couches, fonctions d'activation, connexions) relève de
           <b>l'expertise et des bonnes pratiques</b>
           en IA.
-          <br />
-          Son apprentissage,
-          <b>non déterministe</b>
-          , dépend des données, de l'initialisation aléatoire des poids et de l'ordre des exemples.
-          <br />
-          <span class = "note">Résultat : deux entraînements identiques donnent des modèles légèrement différents. </span>
-          <br />
-        
-            La mise au point d'un réseau et de son apprentissage, selon son architecture, peut devenir extrêmement   <b>coûteuse en ressources
-          </b>
+        </div>
+        <div class="important-box">
+          Contrairement à un programme classique,
+          <b>un réseau de neurones n’est pas programmé avec des règles prédéfinies</b>
           .
           <br />
-          Les couches cachées ne suivent aucune règle prédéfinie : elles apprennent d'elles-mêmes à repérer des motifs récurrents pour les transmettre aux couches suivantes.
-<br>Ces représentations sont <b>des propriétés émergentes</b> du processus d’optimisation.
-        </p>
+          Par l’apprentissage sur des milliers et des milliers d'exemples,
+          <b>ses couches cachées identifient automatiquement</b>
+          les caractéristiques pertinentes pour classer les objets.
+          <br />
+          En superposant des couches cachées, ces caractéristiques se combinent et s’abstraient, formant des représentations de plus en plus
+          élaborées.
+        </div>
+        <div class="important-box">
+          Son apprentissage est
+          <b>non déterministe :</b>
+          il dépend des données d'entraînement, de l'initialisation aléatoire des poids et de l'ordre de passage des exemples.
+          <br />
+          <span class="note">Résultat : deux entraînements identiques donnent des modèles légèrement différents.</span>
+        </div>
+
+        <div class="important-box">
+          La mise au point d'un réseau et de son apprentissage peut devenir extrêmement
+          <b>coûteuse en ressources.</b>
+        </div>
       </div>
     </div>
 

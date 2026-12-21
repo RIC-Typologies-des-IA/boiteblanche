@@ -80,29 +80,24 @@
         </div>
         <p>Ce réseau de neurones peut se construire avec des perceptrons en fixant les poids manuellement.</p>
 
-        <code>
-          Une solution pour le
+        <div class="section token-section-gold">
+          Solution pour le
           <i>ET</i>
-          de la sortie : mettre tous les poids w
-          <sub>i</sub>
+          du neurone de sortie : mettre par exemple tous les poids w<sub>i</sub>
           à 1 et le biais b à -11.5:
           <br />
-          - Si tous les neurones cachés sortent à 1, leur somme (h
-          <sub>i</sub>
-          . w
-          <sub>i</sub>
-          ) + biais sera de 0.5, positive = dans le disque;
+          - Si tous les neurones cachés sortent à 1, le résultat somme (h<sub>i</sub> . w<sub>i</sub>
+          ) + b sera de 0.5, positif = dans le disque;
           <br />
-          - Si un seul des neurones cachés sort à 0, le résultat sera inférieur à -0.5 ( <=11-11.5 ), négatif = hors du disque.
-        </code>
+          - Si un seul des neurones cachés sort à 0, leur somme sera plus petite ou égal à 11 et le résultat avec le biais sera négatif =
+          hors du disque.
+        </div>
 
         <p>
-          <br />
           On a une solution, mais il est impossible de lui faire apprendre ces poids automatiquement car la fonction d'activation du
-          perceptron est très limitée.
+          perceptron est très limitée :
         </p>
-      </div>
-      <div class="section">
+
         <h4>Apprentissage des couches cachées : une limite bloquante du perceptron</h4>
         <p>
           Si, après calcul, la prédiction du perceptron ne se trouve pas sur le bon plateau, celui
@@ -250,12 +245,14 @@
           que d'une preuve théorique, chaque choix introduisant des
           <b>propriétés distinctes</b>
           dans le comportement du réseau.
-          <br><em>Note : cet aperçu se limite aux fonctions historiques et ne reflète pas les avancées plus récentes dans ce domaine.</em>
+          <br />
+          <em>Note : cet aperçu se limite aux fonctions historiques et ne reflète pas les avancées plus récentes dans ce domaine.</em>
         </p>
       </div>
 
       <div class="section">
-        <h4>Softmax : Une fonction de groupe pour les classifications multi-classes</h4>
+        <h3>Distinguer plusieurs catégories</h3>
+        <h4>Softmax : une fonction de groupe pour la classification multi-classe</h4>
         <p>
           Les multiples sorties produisent des résultats numériques indépendants,
           <b>difficiles à comparer</b>
@@ -336,68 +333,34 @@
         </div>
       </div>
 
-      <div class="section">
-        <h2>Résumé du chapitre 2</h2>
-        <p>
-          Ce chapitre révèle
-          <b>trois mécanismes</b>
-          indispensables au fonctionnement des réseaux mais qui doivent alerter sur la fragilité de leurs prédictions :
-        </p>
-        <ol>
-          <li>
-            <b>Les fonctions d’activation continues</b>
-            (
-            <em>sigmoïde, tanh, ReLU</em>
-            parmi les plus courantes):
-            <br />
-            en remplaçant le mur binaire par une pente, elles permettent un
-            <b>apprentissage fin</b>
-            des poids, y compris dans les couches cachées.
-            <br />
-            Mais leur choix est
-            <b>empirique</b>
-            et influence radicalement le comportement du réseau.
-          </li>
-          <li>
-            <b>Les couches cachées</b>
-            : en superposant des neurones, on dépasse la simple séparation linéaire des classes.
-            <br />
-            Elles permettent de modéliser des frontières complexes, mais leur architecture (nombre de neurones, profondeur) relève de l’
-            <b>essai-erreur</b>
-            , sans justification théorique absolue.
-          </li>
-          <li>
-            <b>La Softmax</b>
-            : elle transforme des scores bruts en une
-            <b>distribution de confiance</b>
-            , lisible et comparable pour les
-            <b>classifications multi-classes</b>
-            .
-            <br />
-            Mais elle ne produit
-            <b>pas de probabilités</b>
-            au sens statistique, seulement des
-            <i>niveaux de confiance relatifs</i>
-            — des scores amplifiés par construction, et dont l’interprétation dépend d’un paramètre arbitraire (la température).
-          </li>
-        </ol>
 
-        <h4>A retenir</h4>
-        <p>
-          Ces outils transforment des calculs bruts en
-          <b><i>apparence de certitude</i></b>
-          .
-          <br />
-          Les résultats d’un réseau, aussi nets soient-ils (ex. : 98 % de confiance), reposent sur des choix non fondés théoriquement et des
-          <b>approximations successives</b>
-          .
-        </p>
-        <p>
-          Le chapitre suivant montrera comment l’apprentissage,
-          <b>en permettant au réseau d’adapter automatiquement ses poids</b>
-          , ouvre la porte à des capacités bien plus puissantes — mais ajoute aussi une nouvelle couche d’incertitude.
-        </p>
-      </div>
+        <h2>Résumé du chapitre 2</h2>
+      
+<p>
+  Ce chapitre repose sur <b>trois mécanismes</b> clés qui rendent le réseau performant, tout en révélant sa fragilité :
+</p>
+  <div class = "important-box">
+<ul>
+  <li>
+    <b>Les fonctions d’activation continues</b> (<em>sigmoïde, tanh, ReLU</em>), en remplaçant le mur binaire par une pente, permettent un <b>réglage fin</b> des poids, mais leur choix reste <b>empirique</b>.
+  </li>
+  <li>
+    <b>Les couches cachées</b> dépassent la séparation linéaire pour tracer des frontières complexes, mais leur architecture relève de l’<b>essai-erreur</b>.
+  </li>
+  <li>
+    <b>La fonction Softmax</b> : elle traduit des scores bruts en <b>niveaux de confiance relatifs</b> pour la classification multi-classe, mais ne produit pas de véritables probabilités statistiques (les écarts étant amplifiés et sensibles au paramètre de température).
+  </li>
+</ul>
+</div>
+  <div class = "important-box">
+<h4>À retenir</h4>
+<p>
+  Ces outils fabriquent une <b><i>apparence de certitude</i></b> : même un score de 98 % repose sur des choix empiriques et des <b>approximations successives</b>.
+  <br />
+  Le prochain chapitre montrera comment l’<b>apprentissage automatique des poids</b> démultiplie les capacités du réseau — tout en ajoutant une nouvelle couche d’incertitude.
+</p>
+
+   </div>
     </div>
 
     <hr />
