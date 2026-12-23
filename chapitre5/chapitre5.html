@@ -151,7 +151,7 @@
 
         Le modèle sera entraîné pour prédire
         <b>le token suivant</b> (la lettre qui suit) dans la séquence, en utilisant les tokens précédents comme contexte. <br />Il pourra, à
-        l'inférence, proposer de nouveaux prénoms en s'appuyant sur sce mécanisme.
+        l'inférence, proposer de nouveaux prénoms en s'appuyant sur ce mécanisme.
 
         <div class="table-container">
           <table class="infoTP">
@@ -481,8 +481,8 @@
         <p>
           Deux petits modèles ont été entraîné avec un corpus type listes de mots en retenant une tokénisation par lettre.
           <br />
-          Ces modèles génèrent des <i>prénoms</i> ou des <i>Injures</i> ( en fait des suites de lettres ) en fonction des scores de leur
-          apprentissage "token suivant".
+          Ces modèles génèrent des <i>prénoms</i> ou des <i>injures à la Haddock</i> ( en fait des suites de token-lettres ) en fonction des
+          scores de leur apprentissage du"token suivant".
           <br />
           Vous pourrez observer que les générations ne se ressemblent pas et que la méthode "token suivant" donne des résultats qui ne sont
           pas dans le corpus d'entrée.
@@ -492,20 +492,20 @@
         <p>
           Le terme <span class="keyword">hallucination </span> du discours commun <b>est mal choisi</b> : Une IA n'a pas de <i>pensée</i> et
           ne peut donc pas <i>divaguer</i>: Elle ne fait qu'<b>appliquer les poids appris</b>. <br />
-          Les enchaînements calculés peuvent générer des choses surprenantes aux humains mais qui restent arithmétiquement correctes.
-          C'est inhérent au système.
+          Les enchaînements calculés peuvent générer des choses surprenantes aux humains mais qui restent arithmétiquement correctes. C'est
+          inhérent au système.
           <br />
 
-          On pourra préférer d'autres formulations: "<em>Les IA parfois nous font du <b>baratin</b>"</em> ou encore
-          <em>"Plus d'une IA a un côté<b> bonimenteur</b>"</em> </p
+          On pourra préférer d'autres formulations: "<em>Les IA peuvent nous <b>baratiner</b>"</em> ou encore
+          <em>"Plus d'une IA a un côté<b> bonimenteur.</b>"</em> </p
         ><div class="warning-box">
-          <p>
-            <br />Dans les prénoms générés, à côté de <b>"Paul" ou "Luc"</b>, on pourra trouver des inventions comme :
+         
+           Dans les prénoms générés, à côté de <b>"Paul" ou "Luc"</b>, on pourra trouver des inventions comme :
             <b>"Mathicer" ou "Cénastir"</b>
             <br />Et côté Haddock, à côté de<b> "Papou des Carpathes" ou "Soulographe"</b>, authentiques, on pourra trouver du
             <i>baratin</i> :
             <b>"Farceur d'emplômène" ou "Patapouf ontorde"</b>
-          </p>
+       
         </div>
         <p
           >Ces modèles ont été entraînés sur un ordinateur de bureau avec carte graphique intégrée. <br />

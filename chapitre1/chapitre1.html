@@ -109,57 +109,52 @@
           </span>
           .
           <br />
-          Cette frontière sépare les scores positifs des négatifs, les nuls étant sur la frontière elle-même :
+          Les poids conditionnent la pente de la droite, et le biais son décalage de l'origine.<br />
+          Cette frontière sépare les scores positifs des négatifs, les nuls étant sur la frontière elle-même.
         </p>
-
-        <div class="image-container">
-          <img src="img/uneDroite.png" alt="Découpage d'un plan par une droite" width="500" />
-          <p>
-            <em>
-              Les poids w
-              <sub>1</sub>
-              ,w
-              <sub>2</sub>
-              conditionnent la pente de la droite, et le biais son décalage de l'origine.
-              <br />
-              Le score brut mesure une distance, positive ou négative, entre un point et la frontière de décision.
-            </em>
-          </p>
-        </div>
+        <h5>Exemple</h5>
+        <table>
+          <tr>
+            <td>Vu de dessus, le plan (x1,x2) est coupé en deux par la droite de séparation</td>
+            <td> Représentation 3D des scores avec la droite de séparation dans le plan 0</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="image-container">
+                <img src="img/uneDroite.png" alt="Découpage d'un plan par une droite" width="500" />
+                <p>
+                  <em>
+                    Les exemples de scores bruts répondent à l'équation : <br />score = w <sub>1</sub> . x <sub>1</sub> + w <sub>2</sub> . x
+                    <sub>2</sub> + b
+                  </em>
+                </p>
+              </div>
+            </td>
+            <td>
+              <div class="image-container">
+                <img src="img/perceptron_score_brut.png" alt="Découpage d'un plan par une droite" width="500" />
+                <br />
+                <em>
+                  La représentation est limitée mais le plan des scores bruts
+                  <br />
+                  se prolonge à l'infini, que ce soit en positif ou en négatif.
+                  <br />
+                </em>
+              </div>
+            </td>
+          </tr>
+        </table>
 
         <h4>Un neurone découpe l'espace en deux parties.</h4>
         Un neurone artificiel trace une ligne droite pour découper l'espace en deux.
         <br />
-        Les poids servent à incliner cette ligne, et le biais permet de la déplacer n'importe où.
-        <br />
-        L'objectif sera d'ajuster ces deux réglages pour séparer correctement deux catégories d'objets (par exemple : des chiens et des
-        chats).
+        Un changement des poids change ce découpage en ajustant simultanément : l'orientation de la droite, sa position, et l'inclinaison du
+        plan des scores. <br />
+        Un changement de biais b modifie le décalage de la droite de séparation par rapport à l'origine (0,0).
 
-        <h5>Représentation en 3D</h5>
-        <p>
-          Si l'on veut visualiser toutes les valeurs possibles du score brut, s =
-          <i>w₁ · x₁ + w₂ · x₂ + 1 . b</i>
-          , on obtient un plan incliné au-dessus du plan (x₁, x₂).
-          <br />
-          <em>
-            ( Il coupe le plan horizontal z = 0 le long de la droite de séparation, avec un angle θ dépendant des poids :
-            <code>θ = arctan(w₂/w₁</code>
-            )
-          </em>
-          <br />
-          Un changement des poids change le découpage de l'espace en ajustant simultanément : l'orientation de la droite, sa position, et
-          l'inclinaison du plan des scores.
-        </p>
-        <div class="image-container">
-          <img src="img/perceptron_score_brut.png" alt="Découpage d'un plan par une droite" width="500" />
-          <br />
-          <em>
-            Le plan des scores bruts n'est pas borné :
-            <br />
-            Il peut se prolonger à l'infini, que ce soit en positif ou en négatif.
-            <br />
-          </em>
-        </div>
+        <br />
+        L'objectif sera d'ajuster ces réglages pour séparer correctement deux catégories ( les échantillons dont le score résultat est du
+        bon côté : « <b>chat</b> », de l'autre côté : « <b>pas chat</b> »)
 
         <h4>Généralisation de la géométrie à n dimensions</h4>
         <table>
@@ -237,26 +232,43 @@
           <b>H</b>
           eaviside step function » , du nom de son inventeur).
           <br />
-          Elle se base sur le dépassement du seuil ( ramené à zéro par le biais) : prédiction 0 si négatif, prédiction 1 si positif ou nul.
+          Elle se base sur le dépassement du seuil ( sueil ramené à zéro par ajout du biais) :
+          <br /><b>Prédiction 0 si score négatif, Prédiction 1 si score positif ou nul</b>.
         </p>
-
-        <div class="image-container">
-          <img src="img/uneDroite_H.png" width="500" alt="Fonction échelon H" />
-          <p>
-            <em>Le perceptron historique est un classifieur binaire.</em>
-          </p>
-        </div>
-        <h5>Représentation 3D des prédictions du perceptron</h5>
-
-        <div class="image-container">
-          <img src="img/relief01.png" width="480" />
-          <br />
-          <em>
-            Les résultats après la fonction d'activation se limitent à deux plateaux 0 ou 1,
-            <br />
-            séparés brutalement au niveau de la droite de décision.
-          </em>
-        </div>
+        <table>
+          <tr>
+            <td>
+              Le plan (x1,x2) est toujours coupé en deux par la droite de séparation<br />
+              Les prédictions sont normalisées à 0 ou 1 de chaque côté.
+            </td>
+            <td> Représentation 3D de la sortie après application de la fonction d'activation f(score) </td>
+          </tr>
+          <tr>
+            <td
+              ><div class="image-container">
+                <img src="img/uneDroite_H.png" width="500" alt="Fonction échelon H" />
+                <p>
+                  <em
+                    >
+                    Les scores de ce neurone ont été <i>aplatis</i> par la fonction d'activation, 
+                    <br>uniquement des 0 ou des 1.
+                   </em
+                  >
+                </p>
+              </div>
+            </td>
+            <td
+              ><div class="image-container">
+                <img src="img/unCubeH.png" width="500" alt="Fonction échelon H en 3D" />
+                <br />
+                <em>
+                  Toute prédiction va se retrouver sur l'un des deux plateaux <br />avec une rupture brutale de relief au niveau de la
+                  droite de séparation.
+                </em>
+              </div>
+            </td>
+          </tr>
+        </table>
 
         <!-- -->
 
@@ -275,64 +287,86 @@
           </li>
           <li>
             <b>Détection de fraude</b>
-            bancaire (transaction frauduleuse ou légitime)
+            bancaire (transaction frauduleuse ou non frauduleuse (légitime))
           </li>
           <li>
             <b>Diagnostic médical</b>
-            (présence ou absence d'un marqueur de maladie)
+            (présence ou non présence (absence) d'un marqueur de maladie)
           </li>
           <li>
             <b>Analyse de sentiment</b>
-            (avis positif ou négatif)
+            (avis positif ou pas)
           </li>
           <li>etc.</li>
         </ul>
+      </div>
 
-        <h4>Classification multiple : un neurone par catégorie</h4>
+      <div class="section">
+        <h2>Classification multiple </h2>
+        <p> </p><h3>Exemple : séparer trois catégories : rouge, vert, bleu</h3>
+        En tant que classifieur binaire, un neurone perceptron ne sait dire que 0 ou 1, « Oui » ou « Non »
+        <br />
+        Un neurone dédié au rouge ne pourra prédire que 1 ou 0 , « rouge » ou « pas rouge » : il n'y a pas d' autre choix possible.
+        <div class="image-container">
+          <img src="img/rouge.png" />
+        </div>
+
+        <h4>Il faut un neurone par catégorie </h4>
         <p>
-          Si l'on a N catégories à isoler, on entraîne N classifieurs distincts, un par classe.
-          <br />
-          Ils partagent les mêmes valeurs en entrée mais chacun dispose de ses propres poids.
+          Dans notre exemple des couleurs, il faut donc trois neurones, un par couleur dont les sorties sont « rouge/pas rouge », « jaune/pas
+          jaune », « vert/pas vert »
+        </p>
+        <div class="image-container">
+          <img src="img/rouge_orange_vert.png" width="700" />
+          <br><em> Ces neurones partagent les mêmes entrées mais chacun dispose de ses propres poids.</em>
+          <br><em>On intègre le biais directement dans la somme avec l'ajout d'une entrée fixe à 1 qui ajoutera « 1 fois b » comme attendu. 
+
+          </em>
+        </div>
+
+        <p>
+        
+         <br>Pour que tous les neurones utilisent la même règle simple —
+        <i>activer si le score est positif</i>
+        — . Pour cela, 
+         <H4>Catégories exclusives</H4>
 
           <br />
           Si les catégories sont exclusives (
           <i>approche One-vs-all</i>
-          ), il faut s'assurer qu'une seule sortie soit active à la fois.
+          ), il faut s'assurer qu'<b>une seule sortie soit active à la fois</b>.
           <br />
           Ce n'est possible que si l'on peut tracer une frontière linéaire pour séparer parfaitement les catégories.
-        </p>
-        <p>
-          <em>Un exemple de classification multiple, à catégories mutuellement exclusives, est présenté dans l'illustration ci-après.</em>
-        </p>
-      </div>
-
-      <hr />
-
-      <div class="section">
-        <h2>🟡 Illustration : un feu tricolore, deux interrupteurs</h2>
-        <p>
-          Le
-          <b>perceptron</b>
-          est le premier et le plus simple des neurones artificiels, mais il est suffisant pour en illustrer le fonctionnement.
+          En effet des combinaisons de poids qui allument rouge pourraient aussi allumer vert.
+          <br>Tout l'enjeu sera d'équilibrer les poids pour répondre aux demandes de catégorisations notamment exclusives ( un chien n'est pas un chat )
         </p>
 
-        <b>
-          Imaginons que nous n'ayons que deux interrupteurs pour allumer individuellement les trois feux : vert, orange, rouge, ou aucun.
-        </b>
+
+        <hr />
+
+        <h2>🟡 Illustration avec un feu tricolore et deux interrupteurs</h2>
         <p>
+          Avec un feu tricolore, on est dans un cas de <b>catégories exclusives</b> : Si un des feux est allumé, les deux autres doivent être éteint. 
+          <br>
           <span class="note">
-            Du code très simple pourrait le faire. L'ambition est d'utiliser des perceptrons pour en comprendre le fonctionnement.
+            Du code très simple pourrait traiter cet exemple. L'ambition est d'utiliser des perceptrons pour en comprendre le fonctionnement.
           </span>
         </p>
-        <p>
-          <b>Encodage des deux entrées et des trois sorties :</b>
-        </p>
+
+        
+  
+  
+          <h5>Encodage de deux entrées et des trois sorties</h5>
+       <b>
+          Imaginons que nous n'ayons que deux interrupteurs pour allumer individuellement les trois feux : vert, orange, rouge, ou aucun.
+          
+        </b>
         <ul>
-          <li>On adopte la convention suivante : un interrupteur fermé vaut 1 et un interrupteur ouvert vaut 0.</li>
+          <li>On adopte la convention suivante : un interrupteur en contact (On) vaut 1 et un interrupteur ouvert (Off) vaut 0.</li>
           <li>On considère que la prise d’un feu est alimentée si sa valeur est 1 et hors tension si elle vaut 0.</li>
         </ul>
 
-        <h3>Le jeu de données et de tests</h3>
+        <h4>Le jeu de données et de tests</h4>
         Il définit le comportement attendu de la couche de neurones.
         <p>
           Cela s'appelle un
@@ -346,20 +380,28 @@
           .
         </p>
         <div class="center">
-          <table class="weight-table">
+          <table >
             <thead>
               <tr>
-                <th>Interrupteurs</th>
-                <th>sortie visuelle</th>
-                <th>sortie numérique</th>
+                <th></th>
+                <th>entrée<br><i>interrupteurs</i><br>x<sub>1</sub> x<sub>2</sub></th>
+                <th>sortie souhaitée <br> <i>prises</i></th>
+                <th>sortie visuelle<br><i>feu tricolore</i></th>
               </tr>
             </thead>
             <tbody>
               <tr style="height: 60px">
+                <td rowspan="4">
+<div class = "image-container" >
+            <img src="img/interrupteurs.png" width = "200"/>
+          </div>
+
+                </td>
                 <td>
                   0 0
-                  <span class="code">ouvert ouvert</span>
+                  <span class="code">off off</span>
                 </td>
+                <td>0 0 0</td>
                 <td>
                   <img
                     src="img/000.png"
@@ -367,13 +409,13 @@
                     width="50"
                     style="transform-origin: center; display: inline-block; rotate: 90deg" />
                 </td>
-                <td>0 0 0</td>
               </tr>
               <tr style="height: 60px">
                 <td>
                   0 1
-                  <span class="code">ouvert fermé</span>
+                  <span class="code">off on</span>
                 </td>
+                <td>1 0 0</td>
                 <td>
                   <img
                     src="img/100.png"
@@ -381,13 +423,13 @@
                     width="50"
                     style="transform-origin: center; display: inline-block; rotate: -90deg" />
                 </td>
-                <td>1 0 0</td>
               </tr>
               <tr style="height: 60px">
                 <td>
                   1 0
-                  <span class="code">&nbsp;fermé ouvert</span>
+                  <span class="code">&nbsp;on off </span>
                 </td>
+                <td>0 1 0</td>
                 <td>
                   <img
                     src="img/010.png"
@@ -395,13 +437,13 @@
                     width="50"
                     style="transform-origin: center; display: inline-block; rotate: 90deg" />
                 </td>
-                <td>0 1 0</td>
               </tr>
               <tr style="height: 60px">
                 <td>
                   1 1
-                  <span class="code">fermé fermé</span>
+                  <span class="code">on on  </span>
                 </td>
+                <td>0 0 1</td>
                 <td>
                   <img
                     src="img/001.png"
@@ -409,30 +451,15 @@
                     width="50"
                     style="transform-origin: center; display: inline-block; rotate: -90deg" />
                 </td>
-                <td>0 0 1</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3>Un neurone par feu</h3>
-        <p>Un neurone n'ayant qu'une sortie, il faut donc associer trois neurones distincts : un par feu.</p>
-        <div class="image-container">
-          <img width="800" src="img/NeuronesUneCoucheVertical.png" alt="Représentation un neurone par feu" />
-          <p>
-            <em>
-              Association de 3 perceptron en vision boîte blanche
-              <br />
-            </em>
-          </p>
-        </div>
+        
 
-        <h4>L'entrée à 1 du biais</h4>
-        Pour que tous les neurones utilisent la même règle simple —
-        <i>activer si le score est positif</i>
-        — on intègre le biais directement dans la somme. Pour cela, on ajoute une entrée fixe à 1, multipliée par le biais.
-      </div>
-      <div class="section">
+      
+        
         <h4>La taille du modèle</h4>
         <p>
           Un
@@ -452,6 +479,7 @@
           (composée de 3 neurones, chacun ayant 3 paramètres).
           <br />
         </p>
+        <div class = "important-box">
         <p>
           Les architectures de reconnaissance d'images comptent
           <b>
@@ -462,8 +490,8 @@
           de paramètres et des dizaines de couches.
           <br />
           Les grands
-          <span class="keyword">LLM (Large Language Model)</span>
-          , qui répondent aux questions, en ont des
+          <span class="keyword">LLM (Large Language Model)</span>,
+           qui répondent aux questions, en ont des
           <b>
             milliers de milliards (10
             <sup>12</sup>
@@ -479,31 +507,36 @@
           <sup>12</sup>
           paramètres, tandis que la puissance de calcul à mobiliser croît de manière exponentielle.
         </p>
+</div>
+
       </div>
       <div class="section">
-        <h4>Expérimenter cette architecture à 3 neurones</h4>
+        <h2>Expérimenter vous-même cette architecture à 3 neurones</h2>
         <p>
-          Les poids sont initialisés aléatoirement au début de chaque entraînement. Le but est de les ajuster afin d'activer chaque feu
+          Les poids sont initialisés aléatoirement au début de chaque entraînement. <br>Le but est de les ajuster afin d'activer chaque feu
           indépendamment.
           <br />
-          On pourra entraîner soi-même le modèle en modifiant ses poids ou observer un algorithme de résolution automatique en action.
+          Vous pourrez entraîner vous-même le modèle en modifiant ses poids à la main ou observer un algorithme de résolution automatique en action.
         </p>
-        <div class="center" style="margin: 20px 0">
-          <a href="./chapitre1-1.html" class="more-info-button">Aller à l'expérimentation</a>
-        </div>
+        <h5>Aide visuelle</h5>
+         A titre d'aide, l'interface montre les droites de décision associées aux trois neurones, en fonction de leurs paramètres courants.
+         <br> Comme vu précédemment, les poids d'un neurone conditionnent la pente de sa droite, et le biais son décalage de l'origine.
+         <br> En jouant sur ces paramètres, le but est d'obtenir une séparation linéaire des trois feux comme l'exemple ci-dessous. 
+         <br>Les solutions sont multiples. 
 
         <div class="image-container">
-          <img src="img/troisDroites.png" width="500" alt="Visualisation des trois droites de décision" />
+          <img src="img/troisDroites.png" width="600" alt="Visualisation des trois droites de décision" />
           <p>
             <em>
-              La visualisation montre les droites de décision associées aux trois neurones, en fonction de leurs paramètres actuels.
-              <br />
+    
               Les points colorés indiquent quel feu doit s'allumer selon la position des interrupteurs.
               <br />
               Un point doit être du côté où le score brut de son neurone est positif (zone colorée) et y être le seul.
             </em>
           </p>
-           
+           <div class="center" style="margin: 20px 0">
+          <a href="./chapitre1-1.html" class="more-info-button">Aller à l'expérimentation</a>
+        </div>
         </div>
       </div>
 
@@ -514,13 +547,13 @@
         Le neurone artificiel repose sur un calcul simple dont les paramètres d'équilibrage, poids et biais, peuvent être ajustés
         manuellement ou par un algorithme d'apprentissage.
         <br />
-        Pour un même problème, plusieurs combinaisons de paramètres peuvent aboutir à un modèle tout à fait satisfaisant.
+        Pour un même problème, plusieurs combinaisons de paramètres peuvent <b>aboutir à un modèle tout à fait satisfaisant</b>.
       </div>
       <div class="important-box">
         Son ancêtre, le Perceptron, ne sait toutefois résoudre que des problèmes avec des
         <b>catégories linéairement séparables</b>
         .
-        <br>
+        <br />
         Le passage aux véritables
         <b>réseaux de neurones</b>
         viendra d'une révision fondamentale des fonctions d'activation.
