@@ -317,7 +317,7 @@
         <h4>Taux de précision</h4>
         <p>Un entraînement est jugé réussi si son taux de précision dépasse le seuil requis pour son domaine.</p>
 
-        <table>
+        <table style="max-width: 600px;">
           <thead>
             <tr>
               <th>Domaine</th>
@@ -366,36 +366,41 @@
           À la fin de chaque époque, on mesure la précision et on stoppe l’entraînement si celle-ci plafonne.
         </p>
 
-        <div class="code">
-          === Test avec 12 neurones cachés ===
-          <br />
-          Époque 0 : Perte = 1,8974, Précision = 23,88 %
-          <br />
-          Époque 200 : Perte = 0,5561, Précision = 87,38 %
-          <br />
-          Époque 400 : Perte = 0,3315, Précision = 92,13 %
-          <br />
-          Époque 600 : Perte = 0,2496, Précision = 94,13 %
-          <br />
-          Époque 800 : Perte = 0,2168, Précision = 95,50 %
-          <br />
-          Époque 1000 : Perte = 0,1999, Précision = 95,38 %
-          <br />
-          Époque 1200 : Perte = 0,1895, Précision = 95,50 %
-          <br />
-          Époque 1400 : Perte = 0,1834, Précision = 95,38 %
-          <br />
-          Époque 1600 : Perte = 0,1785, Précision = 95,50 %
-          <br />
-          Époque 1800 : Perte = 0,1711, Précision = 95,75 %
-          <br />
-          Temps d’entraînement :
-          <b>1,00 s</b>
-          <br />
-          Précision sur le jeu de test : 232/240 (
-          <b>97,00 %</b>
-          )
-        </div>
+        <table style="max-width: 500px;"
+          ><tr
+            ><td>
+              <div class="code">
+                === Test avec 12 neurones cachés ===
+                <br />
+                Époque 0 : Perte = 1,8974, Précision = 23,88 %
+                <br />
+                Époque 200 : Perte = 0,5561, Précision = 87,38 %
+                <br />
+                Époque 400 : Perte = 0,3315, Précision = 92,13 %
+                <br />
+                Époque 600 : Perte = 0,2496, Précision = 94,13 %
+                <br />
+                Époque 800 : Perte = 0,2168, Précision = 95,50 %
+                <br />
+                Époque 1000 : Perte = 0,1999, Précision = 95,38 %
+                <br />
+                Époque 1200 : Perte = 0,1895, Précision = 95,50 %
+                <br />
+                Époque 1400 : Perte = 0,1834, Précision = 95,38 %
+                <br />
+                Époque 1600 : Perte = 0,1785, Précision = 95,50 %
+                <br />
+                Époque 1800 : Perte = 0,1711, Précision = 95,75 %
+                <br />
+                Temps d’entraînement :
+                <b>1,00 s</b>
+                <br />
+                Précision sur le jeu de test : 232/240 (
+                <b>97,00 %</b>
+                )
+              </div>
+            </td></tr></table>
+
         <h4>Prise de conscience de l’impact énergétique</h4>
         <p>Rien que pour ce petit réseau à 2 entrées, 12 neurones cachés et 3 neurones de sortie :</p>
         <ul>

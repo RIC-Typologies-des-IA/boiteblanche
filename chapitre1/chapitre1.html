@@ -148,15 +148,20 @@
         </table>
 
         <h4>Un neurone découpe l'espace en deux parties.</h4>
+        <p>
         Un neurone artificiel trace une ligne droite pour découper l'espace en deux, avec <b>une découpe mobile</b> :
         <br />
-        Un changement des poids permet d'ajuster simultanément : - l'orientation de la droite - sa position - l'inclinaison du plan des
+        Un changement des poids permet d'ajuster simultanément : <br>- <b>l'orientation</b> de la droite <br>- sa <b>position</b> 
+        <br>- <b>l'inclinaison du plan</b> des
         scores. <br />
-        Un changement de biais b modifie le décalage de la droite de séparation par rapport à l'origine (0,0).
-
-        <br />
-        L'objectif des réglages est séparer deux espaces. Par exemple, un côté où les échantillons représentent « <b>chat</b> », et de
-        l'autre : « <b>pas chat</b> »
+        - Un changement de biais b modifie le <b>décalage</b> de la droite par rapport à l'origine (0,0).
+</p>
+  <div class = "important-box">
+        L'objectif du réglage des paramètres est de <b>séparer deux espaces</b> dans les données d'entrée. 
+        <br><em>Par exemple, un côté où les échantillons représentent « <b>chat</b> », et de
+        l'autre : « <b>pas chat</b> »</em>
+</div>
+    
 
         <h4>Généralisation de la géométrie à n dimensions</h4>
         <table>
@@ -317,7 +322,7 @@
 
         <h4>Un neurone par catégorie </h4>
         <p>
-          Dans notre exemple, il faut trois neurones, un par couleur, dont les sorties sont « rouge / pas rouge », « jaune / pas jaune », «
+          Dans notre exemple, il faut trois neurones, un par couleur, dont les sorties respectives sont : « rouge / pas rouge », « jaune / pas jaune », «
           vert / pas vert ».
         </p>
         <div class="image-container">
@@ -339,9 +344,7 @@
           feux.
         </p>
         <p>
-          Tout l'enjeu sera d'<b>équilibrer finement les poids</b> pour répondre aux demandes de catégorisation exclusive ( un chien n'est
-          pas un chat ).
-        </p>
+          Tout l'enjeu consiste à ajuster finement les poids pour obtenir une <b>classification binaire exclusive</b> (par exemple, distinguer un chat d'un chien dans un ensemble fermé).   </p>
 
         <hr />
 
@@ -395,7 +398,7 @@
               <tr style="height: 60px">
                 <td rowspan="4">
                   <div class="image-container">
-                    <img src="img/interrupteurs.png" width="300" />
+                    <img src="img/interrupteurs.png" width="300" style="min-width: 100px; height: auto; "/>
                   </div>
                 </td>
                 <td>
