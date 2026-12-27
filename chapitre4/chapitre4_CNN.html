@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapitre 4 : Sur quels critères les poids se fixent</title>
+    <link rel="stylesheet" href="../css/style_v0.css" />
+    <link rel="icon" href="../icons/icon.svg?v=2" type="image/svg+xml" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>Annexe chapitre 4 : La reconnaissance d'images </h1>
+      </header>
+
+      <div class="section">
+        <h3>La reconnaissance d’images</h3>
+        <p>
+          Pour illustrer concrètement un réseau qui ajuste ses poids grâce aux fonctions de perte, prenons l'exemple le plus emblématique de
+          <b>l'apprentissage profond</b> : La reconnaissance d'images
+        </p>
+        <p>
+          Une image peut contenir une quantité colossale de pixels, ce qui rend impossible de relier individuellement chaque pixel à
+          l’ensemble d’un réseau de classification classique : le nombre de connexions exploserait. La solution consiste à filtrer l’image
+          par étapes avant de la classer.
+        </p>
+
+        <h5>
+          Filtrage préalable par
+          <strong>convolution</strong>
+        </h5>
+
+        <p>
+          <strong>Étape 1 :</strong>
+          plutôt que de relier chaque pixel à tout le réseau, on fait glisser une petite fenêtre (par exemple de 2 × 2 pixels) sur toute
+          l’image. À chaque position, les valeurs de la fenêtre sont combinées avec un même filtre, dit
+          <span class="keyword">filtre de convolution</span>
+          (un tableau de coefficients), pour produire une nouvelle valeur.
+        </p>
+
+        <div class="image-container">
+          <img src="img/image_16e0ae9a.jpg" width="600" alt="Filtrage par convolution" />
+          <br />
+          <em>
+            Comme la fenêtre ne peut pas dépasser les bords de l’image,
+            <br />
+            la couche de neurones de sortie est légèrement plus petite que l’image d’entrée.
+          </em>
+        </div>
+
+        <p>
+          <strong>Étape 2 :</strong>
+          création d’un résumé : en balayant ainsi toute l’image, on obtient une nouvelle grille de neurones de sortie (une
+          <span class="keyword">carte d’activation</span>
+          ) qui met en évidence certains motifs, comme des contours. Chaque carré représente un motif élémentaire appris par le réseau, qui
+          va ensuite être recherché partout dans l’image par balayage pour donner
+          <span class="keyword">la carte de caractéristiques</span>
+          associée à ce filtre.
+        </p>
+
+        <div class="image-container">
+          <img src="img/featureMap.png" width="600px" alt="Visualisation des filtres AlexNet" />
+          <br />
+          <em>Visualisation des 96 filtres ( 11 x 11 x 3 (couleurs)) de la première couche du réseau AlexNet.</em>
+        </div>
+
+        <p>
+          Les poids des filtres ne sont pas prédéfinis : ils sont émergents, déterminés par apprentissage, et non fixés manuellement par le
+          programmeur.
+          <br />
+          L’apprentissage s’est spontanément spécialisé dans deux types de détection : les orientations et les contours en haut, les
+          contrastes de couleurs en bas.
+        </p>
+
+        <div class="info">
+          Pourquoi les 96 filtres ne font-ils pas tous la même chose ?
+          <br />
+          Parce qu’ils démarrent au hasard !
+          <br />
+          Au début de l’entraînement, chaque filtre contient des valeurs aléatoires différentes : l’un réagit
+          <strong>par hasard</strong>
+          un peu mieux aux lignes verticales, un autre aux courbes ou aux contrastes de couleurs.
+          <br />
+          Au fil des exemples, l’apprentissage
+          <strong>renforce</strong>
+          cet avantage de départ (effet boule de neige).
+          <br />
+          Deux entraînements successifs ne donneront pas le même modèle, comme cela a été vu précédemment au chapitre 3.
+        </div>
+
+        <p>
+          <strong>Étape 3 :</strong>
+          entrée dans un classifieur : ce qui circule ensuite dans le réseau, ce ne sont donc plus de simples pixels isolés, mais la
+          présence et la position de ces caractéristiques dans l’image.
+        </p>
+
+        <h4>Flux de convolution</h4>
+
+        <p>
+          Des convolutions successives, suivies de fonctions d’activation (comme ReLU), font émerger automatiquement les caractéristiques
+          utiles pour la classification, organisées selon une hiérarchie :
+        </p>
+        <ul>
+          <li>Couche 1 : détecte des contours simples et des couleurs</li>
+          <li>Couche 2 : détecte des textures et des formes simples</li>
+          <li>Couche 3 : détecte, par exemple, des yeux ou des roues</li>
+          <li>Couche 4 : détecte des visages ou des voitures</li>
+        </ul>
+
+        <h5>Pooling</h5>
+        <p>
+          Une étape de pooling agit comme un zoom arrière : elle regroupe les valeurs voisines pour n’en garder que l’essentiel, ce qui
+          réduit la taille des données sans perdre les motifs importants.
+        </p>
+        <p>
+          En empilant plusieurs blocs : convolution → activation → pooling, on réduit progressivement la quantité de données tout en
+          repérant des formes de plus en plus complexes (des contours simples jusqu’aux objets entiers).
+        </p>
+        <p>
+          À la fin de la chaîne, le réseau de neurones s’appuie sur ces indices très spécialisés pour classer l’image dans la bonne
+          catégorie.
+        </p>
+
+        <h4>Illustration</h4>
+        <p>
+          L'architecture est un empilement de plusieurs blocs : convolution → activation → pooling.
+
+          <br />
+          La dernière carte est « aplatie » en vecteurs d’indices très discriminants adressés à une réseau de classification 'classique'.
+        </p>
+        <div class="image-container">
+          <img src="img/convolutionFull.png" width="800px" alt="Empilement de blocs de convolution" />
+          <br />
+          <em
+            >VGG-16 Convolutional Neural Network. Source:
+            <a href="https://learnopencv.com/understanding-convolutional-neural-networks-cnn/">LearnOpenCV</a>
+          </em>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          <a href="chapitre4.html">retour au chapitre 4</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

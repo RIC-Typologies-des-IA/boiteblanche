@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chapitre 4 : Sur quels critères les poids se fixent</title>
+    <title>Chapitre 4 : Une même mécanique, des objectifs différents</title>
     <link rel="stylesheet" href="../css/style_v0.css" />
     <link rel="icon" href="../icons/icon.svg?v=2" type="image/svg+xml" />
     <style>
@@ -33,19 +33,36 @@
       <!-- INTRODUCTION : TAXONOMIE = OBJECTIFS + ARCHITECTURE + FONCTIONS DE PERTE -->
       <!-- ======================================================== -->
       <div class="section">
-        <h2>Apprentissage et fonctions de perte </h2>
-        <h4> Fonction de perte vs. Fonction de coût</h4>
+        <h2>Les trois piliers d'un réseau</h2>
         <p>
-          La <b>fonction de perte (loss function)</b>: <br />Elle mesure, pour un exemple individuel, l'écart entre la prédiction du modèle
+          Les réseaux de neurones partagent les <strong>mêmes briques de base</strong> : des couches de neurones qui effectuent des sommes
+          pondérées et des activations. <br />Pourtant, ils peuvent
+          <strong>classer des images, traduire du texte, ou jouer aux échecs</strong>.
+        </p>
+
+        <p>
+          Cette diversité ne provient pas d'une différence de mécanismes fondamentaux, mais de <strong>trois piliers combinés</strong> :
+        </p>
+        <ol>
+          <li><strong>L'objectif</strong> : ce que le réseau doit accomplir (classifier, prédire, générer, agir...).</li>
+          <li
+            ><strong>L'architecture</strong> : comment les neurones sont organisés (couches cachées, convolution, pooling, attention...)
+            pour produire différentes architectures spécialisées.
+          </li>
+          <li><strong>La fonction de perte</strong> : le critère qui guide l'ajustement des poids pendant l'apprentissage. <br /> </li>
+        </ol>
+
+        <h3> Fonction de perte vs. Fonction de coût</h3>
+        <p>
+          La <b>fonction de perte (loss function)</b> : <br />Elle mesure, pour un exemple individuel, l'écart entre la prédiction du modèle
           et la réalité attendue, compte tenu des poids et des biais courants du réseau.
         </p>
         <p>
-          La <b>fonction de coût <i>(cost function)</i></b> est construite à partir de la perte : <br />Sa formule agrège les pertes
-          individuelles, généralement par une moyenne, pour mesurer l'erreur globale du modèle. <br /><em
-            >En pratique, on agrège les pertes par lots (batches) : leur moyenne estime la fonction de coût.
-          </em>
+          La <b>fonction de coût <i>(cost function)</i></b> est dérivée de la fonction de perte : <br />
+          Elle agrège les pertes individuelles (souvent par une moyenne sur le lot) pour estimer l'erreur globale du modèle et guider la
+          rétropropagation.
         </p>
-        <h4>Illustration</h4>
+        <h3>Illustration</h3>
 
         <b>On entraîne un modèle pour classifier des espèces animales en lui fournissant des milliers d'images correctement étiquetées.</b>
 
@@ -57,11 +74,9 @@
         </p>
         <div class="image-container">
           <img src="img/image_mi_parcours.png" width="800" />
-          <br /><em
-            >Le principe de l'entraînement : à chaque étape, le réseau mesure son erreur grâce à la fonction de perte (les flèches
-            rouges),<br />
-            puis ajuste les poids de ses neurones pour la réduire.</em
-          >
+          <br />
+          À chaque étape, le réseau évalue son erreur (fonction de perte, flèches rouges)<br />
+          puis ajuste les poids de ses neurones pour la réduire.
         </div>
 
         <p>
@@ -76,8 +91,9 @@
           réseau.
         </p>
         <p>
-          La rétropropagation (backpropagation) calcule ensuite les gradients de cette perte par rapport aux poids et aux biais.
-          <br />Enfin, un optimiseur utilise ces gradients pour ajuster les paramètres du réseau et réduire progressivement l'erreur.
+          La <b>rétropropagation</b> (backpropagation) calcule ensuite les gradients de cette perte par rapport aux poids et aux biais, au
+          travers des différentes couches cachées. <br />Enfin, un <b>optimiseur</b> utilise ces gradients pour ajuster les paramètres du
+          réseau et réduire progressivement l'erreur.
         </p>
 
         <h5> En fin d'apprentissage </h5>
@@ -88,50 +104,33 @@
         <div class="image-container">
           <img src="img/image_fin_parcours.png" width="800" />
           <br /><em>
-            Avec un apprentissage réussi ( à 98% ), les courbes se superposent.
+            Avec un apprentissage réussi ( à 98 % ), les courbes se superposent.
             <br />Le réseau discrime de manière satisfaisante les espèces choisies.
           </em>
         </div>
 
         <div class="important-box">
-          La <b>fonction de perte</b> définit comment mesurer l'erreur d'une prédiction individuelle. <br />Le choix de sa formule
-          <b>oriente l'apprentissage</b> en définissant ce que le réseau doit considérer comme une erreur et chercher à minimiser. <br /><em
-            >Elle transforme un objectif abstrait ("classer", "prédire") en un signal mathématique exploitable par l'algorithme
+          La <b>fonction de perte</b> définit comment mesurer l'erreur de chaque prédiction individuelle (ces erreurs étant ensuite agrégées
+          par la fonction de coût).
+
+          <br />Le choix de sa formule <b>oriente l'apprentissage</b> : elle détermine ce que le réseau doit considérer comme une erreur et
+          chercher à minimiser. <br />
+          <em
+            >Elle transforme ainsi un objectif abstrait ("classer", "prédire") en un signal mathématique exploitable par l'algorithme
             d'optimisation.</em
           >
         </div>
       </div>
+
+      <!-- ======================================================== -->
+      <!-- TABLEAU RÉCAPITULATIF -->
+      <!-- ======================================================== -->
+
       <div class="section">
-        <h2>Conception d'un réseau de neurones </h2>
-
-        <p>
-          Les réseaux de neurones partagent les <strong>mêmes briques de base</strong> : des couches de neurones qui effectuent des sommes
-          pondérées et des activations. <br />Pourtant, ils peuvent
-          <strong>classer des images, traduire du texte, ou jouer aux échecs</strong>.
-        </p>
-
-        <h3>Les trois piliers d'un réseau</h3>
-        <p>
-          Cette diversité ne provient pas d'une différence de mécanismes fondamentaux, mais de <strong>trois piliers combinés</strong> :
-        </p>
-        <ol>
-          <li><strong>L'objectif</strong> : ce que le réseau doit accomplir (classifier, prédire, générer, agir...).</li>
-          <li
-            ><strong>L'architecture</strong> : comment les neurones sont organisés (couches cachées, convolution, pooling, attention...)
-            pour produire différentes architectures spécialisées.
-          </li>
-          <li><strong>La fonction de perte</strong> : le critère qui guide l'ajustement des poids pendant l'apprentissage. <br /> </li>
-        </ol>
-
-        <!-- ======================================================== -->
-        <!-- TABLEAU RÉCAPITULATIF -->
-        <!-- ======================================================== -->
-
         <h4>Objectifs et fonctions de perte sont complémentaires</h4>
 
         <p>
-          Une <strong>fonction de perte</strong> est une transformation mathématique qui amplifie ou pénalise davantage certaines erreurs et
-          donc <strong>oriente l'apprentissage</strong>.
+          Une <strong>fonction de perte</strong> est une transformation mathématique qui amplifie ou pénalise davantage certaines erreurs.
           <br />
           Plus la pénalité est élevée, plus le modèle va fortement corriger ses poids pour éviter de refaire la même erreur.
         </p>
@@ -218,11 +217,6 @@
           </tbody>
         </table>
 
-        <p>
-          Les fonctions de perte guident l'apprentissage en pénalisant les erreurs. L'architecture, elle, détermine <em>comment</em> le
-          réseau traite les données pour atteindre l'objectif.
-        </p>
-
         <!-- ======================================================== -->
         <!-- LE RÔLE DES FONCTIONS DE PERTE -->
         <!-- ======================================================== -->
@@ -232,7 +226,7 @@
           <ol>
             <li><strong>Prédiction</strong> : le réseau traite un lot de données et produit une sortie ;</li>
             <li><strong>Évaluation</strong> : la <strong>fonction de perte</strong> mesure l'erreur pour chaque exemple ;</li>
-            <li><strong>Agrégation</strong> : la <strong>fonction de coût</strong> combine ces erreurs (généralement par moyenne) ;</li>
+            <li><strong>Agrégation</strong> : la <strong>fonction de coût</strong> combine ces erreurs (généralement par une moyenne) ;</li>
             <li><strong>Optimisation</strong> : l'<strong>optimiseur</strong> ajuste les poids via la rétropropagation.</li>
           </ol>
           <p>Ce cycle itératif permet au modèle d'améliorer progressivement ses performances.</p>
@@ -244,14 +238,12 @@
       <!-- ======================================================== -->
       <div class="section">
         <h1>Zoom sur les fonctions de perte </h1>
-        <hr>
+        <hr />
         <h2>La fonction de perte cross-entropy</h2>
         <h3>Pénaliser l'erreur selon le degré de certitude</h3>
         <p>
-          La <b>cross-entropy</b> (ou entropie croisée) ne se contente pas de mesurer si le réseau s'est trompé : elle sanctionne surtout
-          son excès d'assurance.
-          <br />
-          <em>→ C'est la fonction de perte la plus utilisée pour les tâches de classification et de génération.</em>
+          La <b>cross-entropy</b> (ou entropie croisée) ne se contente pas de mesurer si le réseau s'est trompé :
+          <b>elle sanctionne surtout son excès d'assurance</b>:
         </p>
         <ul>
           <li>
@@ -264,16 +256,18 @@
           </li>
         </ul>
         <p>
-          La formule de la cross-entropy pour une classification binaire est :
-        
-          <strong>L = - (y · log(p) + (1-y) · log(1-p))</strong>
-         
-          où <em>y</em> est la vérité terrain (0 ou 1) et <em>p</em> est la probabilité prédite.
-        </p>
-        <h5>
-        Exemples d'utilisation de la cross-entropy selon différents objectifs:</h5>
+          C'est la fonction de perte la plus utilisée pour les tâches de classification et de génération.
+          <br /><em>
+            (La formule de la cross-entropy pour une classification binaire est :
 
-        <table class="table-equal" style ="max-width: 800px; align-items: center;">
+            <strong>L = - (y · log(p) + (1-y) · log(1-p))</strong>
+
+            où <b>y</b> est la vérité terrain (0 ou 1) et <b>p</b> est la probabilité prédite.)
+          </em>
+        </p>
+        <h5> Exemples d'utilisation de la cross-entropy selon différents objectifs:</h5>
+
+        <table class="table-equal" style="max-width: 800px; align-items: center;">
           <thead>
             <tr>
               <th><h4>Objectif</h4></th>
@@ -368,7 +362,7 @@
         </table>
 
         <div class="warning-box">
-        <strong>Pourquoi la cross-entropy est populaire ?</strong>
+          Pourquoi la cross-entropy est-elle populaire ?
           <br />
           - Elle est <strong>directement liée à l'information</strong> : minimiser la cross-entropy revient à maximiser la probabilité des
           bonnes réponses.
@@ -378,10 +372,10 @@
           - Elle fonctionne bien avec <strong>l'optimisation par descente de gradient</strong>.
         </div>
 
-<hr>
-      <!-- ======================================================== -->
-      <!-- MSE -->
-      <!-- ======================================================== -->
+        <hr />
+        <!-- ======================================================== -->
+        <!-- MSE -->
+        <!-- ======================================================== -->
 
         <h2>La fonction de perte MSE (<em>Mean Squared Error</em>)</h2>
 
@@ -393,24 +387,25 @@
         </p>
         <ul>
           <li
-            >Pénaliser <strong>beaucoup plus</strong> les grosses erreurs (et éliminer les signes négatifs) : <br /><em>une erreur de 10 devient
-            100, une erreur de 100 devient 10 000, soit une pénalité <strong>100 fois plus forte</strong>.</em></li
+            >Pénaliser <strong>beaucoup plus</strong> les grosses erreurs (et éliminer les signes négatifs) : <br /><em
+              >une erreur de 10 devient 100, une erreur de 100 devient 10 000, soit une pénalité <strong>100 fois plus forte</strong>.</em
+            ></li
           >
           <li>Donner plus de poids aux <strong>valeurs extrêmes</strong> dans l'apprentissage.</li>
         </ul>
         <p>
-         <p class="formula">
-          La moyenne des erreurs élevées au carré :<br>
-  <strong>MSE = (1/n) · Σ(y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup></strong>
-  <br />
-  où <em>y<sub>i</sub></em> est la valeur réelle et <em>ŷ<sub>i</sub></em> est la valeur prédite.
-</p>
+          <em
+            >( Sa formule est la moyenne des erreurs élevées au carré :
+            <strong>MSE = (1/n) · Σ(y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup></strong>
+
+            où <em>y<sub>i</sub></em> est la valeur réelle et <em>ŷ<sub>i</sub></em> est la valeur prédite.)</em
+          >
         </p>
 
         <h3>Exemple d'application : Prédire le coût d'un logement</h3>
         <p>
           On cherche à prédire le coût d'un logement selon différents critères, en se basant sur un jeu de données issu d'un recensement
-          préalable. <br>En apprenant à partir des données collectées, le réseau produit un modèle de calcul :
+          préalable. <br />En apprenant à partir des données collectées, le réseau produit un modèle de calcul :
           <em>prix = f(critères)</em>.
         </p>
 
@@ -444,11 +439,7 @@
             </td>
           </tr>
         </table>
-        <p>
-          Les calculs
-          
-          restent identiques pour n dimensions (mais on ne peut plus les visualiser au-delà de 3D).
-        </p>
+        <p> Les calculs restent identiques pour n dimensions (mais on ne peut plus les visualiser au-delà de 3D). </p>
 
         <h4>Espaces à 5 dimensions pour caractériser une habitation</h4>
         <p>
@@ -456,7 +447,7 @@
           <br /><em>( Comme en 2D ou 3D, cet hyperplan est parfaitement <b>linéaire</b> mais non représentable directement.)</em>
         </p>
         <div class="image-container">
-          <img src="img/reseau_5_1.png" alt="Réseau de régression linéaire" width="400" style ="min-width: 260px;"/>
+          <img src="img/reseau_5_1.png" alt="Réseau de régression linéaire" width="400" style="min-width: 260px;" />
           <br /><em>
             <i
               ><strong
@@ -487,8 +478,8 @@
           Avec des couches cachées utilisant des fonctions non linéaires (comme ReLU), on autorise des
           <b>courbes de séparation</b> au lieu de droites.
           <br />
-          <em>→ L'architecture du réseau permet de modéliser des relations complexes entre les entrées et la sortie.</em>
-        </p><p>
+          <em>→ L'architecture du réseau permet de modéliser des relations complexes entre les entrées et la sortie.</em> </p
+        ><p>
           <strong>La fonction de perte MSE reste la même</strong> : elle mesure toujours l'erreur quadratique moyenne, mais le réseau peut
           maintenant <strong>apprendre des relations non-linéaires</strong>.
         </p>
@@ -523,30 +514,28 @@
           <br />
           Chaque couche cachée <strong>transforme</strong> les données d'entrée en une représentation plus abstraite.
           <br />
-          La première couche peut par exemple détecter : <em>"quartier premium"</em> ou <em>"ensoleillé"</em>.
+          La première couche peut par exemple détecter : <em>« quartier premium »</em> ou <em>« ensoleillé «</em>.
           <br />
-          La deuxième couche combine ces caractéristiques : <em>"quartier premium ET ensoleillé"</em> →
+          La deuxième couche combine ces caractéristiques : <em>« quartier premium ET ensoleillé »</em> →
           <strong>effet non-linéaire</strong> (pic de prix).
           <br />
           <strong>La fonction de perte MSE guide l'apprentissage de ces combinaisons</strong> pour minimiser l'erreur de prédiction.
         </div>
 
         <div class="warning-box">
-         <b>A garder en tête </b> : <br>Le MSE optimise les poids du modèle, mais il ne peut pas compenser des données d'entrée de mauvaise
-          qualité.
-          <br />Si le jeu de données est bruité ou biaisé, les prédictions seront peu fiables:
-          
+          <b>A garder en tête </b> : <br />Le MSE optimise les poids du modèle, mais il ne peut pas compenser des données d'entrée de
+          mauvaise qualité. <br />Si le jeu de données est bruité ou biaisé, les prédictions seront peu fiables:
+
           <em>"Garbage in, garbage out" : « mauvaise qualité en entrée, mauvaise qualité en sortie. »</em>
         </div>
 
-
-      <!-- ======================================================== -->
-      <!-- RÉCOMPENSE CUMULATIVE -->
-      <!-- ======================================================== -->
-<hr>
+        <!-- ======================================================== -->
+        <!-- RÉCOMPENSE CUMULATIVE -->
+        <!-- ======================================================== -->
+        <hr />
         <h2>Apprentissage par renforcement : la récompense cumulative comme fonction de perte</h2>
         <p>
-          En apprentissage par renforcement, la situation est légèrement différente :<br>
+          En apprentissage par renforcement, la situation est légèrement différente :<br />
           <strong>le réseau de neurones</strong> prend l'état de l'environnement en entrée et produit une <strong>politique</strong> (action
           à exécuter) ou une <strong>valeur Q</strong> (estimation de la récompense future).
           <br />
@@ -554,7 +543,7 @@
         </p>
 
         <div class="important-box">
-         <strong>Particularité importante</strong> : <br /><br />
+          <strong>Particularité importante</strong> : <br /><br />
           Contrairement à la cross-entropy ou au MSE,
           <strong>la récompense cumulative n'est pas une fonction de perte au sens strict</strong> :
           <ul>
@@ -577,7 +566,7 @@
           permettent d'utiliser ce signal de récompense pour l'apprentissage, en le transformant en un signal dérivable.
         </p>
 
-        <table >
+        <table>
           <thead>
             <tr>
               <th><h4>Objectif</h4></th>
@@ -604,14 +593,15 @@
                 → Tête de valeur
               </td>
               <td rowspan="2">
-                Position <br>échiquéenne
+                Position <br />échiquéenne
                 <br />
                 (tableau 8×8×12)
               </td>
               <td rowspan="2">
                 Politique : probabilités pour
                 <br />
-                chaque coup possible <br> (1982 actions)
+                chaque coup possible <br />
+                (1982 actions)
                 <br />
                 Valeur : estimation du résultat
               </td>
@@ -619,14 +609,14 @@
                 <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
                 e4 (meilleur coup)
               </td>
-              <td>+1,0 (victoire) → Renforcement fort des poids <br>pour cette politique</td>
+              <td>+1,0 (victoire) → Renforcement fort des poids <br />pour cette politique</td>
             </tr>
             <tr>
               <td>
                 <span style="color: red; font-size: 24px">✗</span>
                 d4 (mauvais coup)
               </td>
-              <td>–1,0 (défaite) → Affaiblissement des poids <br>pour cette politique, renforcement de e4</td>
+              <td>–1,0 (défaite) → Affaiblissement des poids <br />pour cette politique, renforcement de e4</td>
             </tr>
 
             <!-- Exemple 2 : Réseau pour labyrinthe -->
@@ -651,31 +641,31 @@
                 <span style="color: yellowgreen; font-size: 24px">&#10003;</span>
                 → (droite, vers la sortie)
               </td>
-              <td>+10,0 → Mise à jour des poids :<br> Q(→) augmente fortement</td>
+              <td
+                >+10,0 → Mise à jour des poids :<br />
+                Q(→) augmente fortement</td
+              >
             </tr>
             <tr>
               <td>
                 <span style="color: red; font-size: 24px">✗</span>
                 ↑ (haut, dans un mur)
               </td>
-              <td>–5,0 → Mise à jour :<br> Q(↑) diminue, Q(→) augmente</td>
+              <td
+                >–5,0 → Mise à jour :<br />
+                Q(↑) diminue, Q(→) augmente</td
+              >
             </tr>
           </tbody>
         </table>
 
-        <div class="info-box">
-          ℹ️ <strong>Pourquoi utiliser la récompense cumulative ?</strong>
-          <br />
-          Dans l'apprentissage par renforcement, il n'y a pas de "vérité terrain" pour chaque action.
-          <br />
-          Le réseau apprend par <strong>essais-erreurs</strong> :
+        <div class="warning-box">
+          Dans l'apprentissage par renforcement, le réseau apprend par <strong>essais-erreurs</strong> :
           <ul>
             <li>Il essaie des actions</li>
             <li>Il reçoit des récompenses (ou des pénalités)</li>
             <li>Il ajuste ses poids pour maximiser les récompenses futures</li>
           </ul>
-          <br />
-          <strong>La récompense cumulative est le signal qui guide ce processus</strong>.
         </div>
 
         <div class="center" style="margin: 20px 0">
@@ -687,14 +677,14 @@
       <!-- ARCHITECTURE : LES MOTIFS MODULAIRES -->
       <!-- ======================================================== -->
       <div class="section">
-        <h2>Architecture : les motifs modulaires des réseaux</h2>
+        <h2>Le pilier Architecture </h2>
         <p>
           Si les fonctions de perte définissent <strong>l'objectif</strong> du réseau, <strong>l'architecture</strong> détermine
           <strong>comment</strong> le réseau atteint cet objectif.
           <br />
           Certains motifs architecturaux sont <strong>réutilisables</strong> pour des tâches très différentes :
         </p>
-
+        <h4>Les motifs modulaires des réseaux</h4>
         <table class="table-equal">
           <thead>
             <tr>
@@ -738,63 +728,64 @@
           </tbody>
         </table>
 
+        <h3>Exemples d'architecture </h3>
+        <h5>Exemple 1 : Vision par ordinateur et données tabulaires</h5>
         <p>
-          <strong>Exemple concret</strong> : Un réseau de classification d'images (objectif : reconnaître un chat) et un réseau de
-          prédiction de prix (objectif : estimer un montant) peuvent tous deux utiliser :
+          Un réseau de classification d'images (reconnaître un chat) et un réseau de prédiction de prix (estimer le montant d'un bien )
+          peuvent s'appuyer sur des briques communes :
         </p>
         <ul>
           <li
-            >Des <strong>couches convolutives</strong> pour extraire des caractéristiques. <br /><em
-              >→ Motif réutilisable pour traiter des données spatiales (images).</em
-            >
+            ><b>Des couches convolutives</b> (typiques des architectures CNN comme ResNet ou VGG) pour extraire des caractéristiques
+            spatiales à partir d'images ou photos.
           </li>
           <li
-            >Des <strong>couches pleines</strong> pour combiner ces caractéristiques. <br /><em
-              >→ Motif réutilisable pour la classification ou la régression.</em
-            >
-          </li>
+            ><b>Des couches entièrement connectées</b> (le cœur des MLP, ou perceptrons multicouches) pour combiner ces caractéristiques et
+            produire un résultat final.</li
+          >
           <li
-            >Mais des <strong>fonctions de perte différentes</strong> :
-            <ul>
-              <li><strong>Cross-entropy</strong> pour le classifieur (chat vs. chien).</li>
-              <li><strong>MSE</strong> pour le prédicteur (prix de la maison).</li>
-            </ul>
-          </li>
+            ><b>Des fonctions de perte distinctes</b>, adaptées à la sortie attendue : la Cross-entropy pour le classifieur (chat vs chien)
+            et la MSE pour la régression (prix de la maison).</li
+          >
         </ul>
+        <h5>Aparté :<a href="chapitre4_CNN.html"> Détail des architectures de reconnaissance d'images</a></h5>
 
+        <h5>Exemple 2 : Traitement automatique du langage (NLP)</h5>
         <p>
-          <strong>Autre exemple</strong> : Un réseau de traduction (objectif : traduire du français à l'anglais) et un réseau de génération
-          de texte (objectif : compléter une phrase) peuvent tous deux utiliser :
+          Un réseau de traduction (français vers anglais) et un réseau de génération de texte (complétion de phrase) partagent également une
+          structure fondamentale :
         </p>
         <ul>
           <li
-            >Des <strong>couches récurrentes</strong> ou de <strong>l'attention</strong> pour traiter les séquences. <br /><em
-              >→ Motifs réutilisables pour traiter des données temporelles (texte).</em
-            >
-          </li>
+            ><b>Des mécanismes d'attention</b> ou des couches récurrentes — que l'on retrouve dans
+            <b>les architectures Transformers</b> (comme T5 pour la traduction ou GPT pour la génération) ainsi que dans
+            <b>les réseaux LSTM </b> pour modéliser les relations séquentielles et contextuelles entre les mots. (<em
+              >plus de détails dans le Chapitre 5</em
+            >)</li
+          >
           <li
-            >La <strong>même fonction de perte</strong> : <strong>Cross-entropy</strong> (car les deux tâches impliquent de prédire des
-            probabilités sur des tokens).</li
+            ><b>Une fonction de perte identique (Cross-entropy)</b>, car ces deux architectures résolvent fondamentalement le même problème
+            mathématique : prédire la distribution de probabilité du prochain token dans une séquence.</li
           >
         </ul>
 
-        <div class="important-box">
-          🎯 <strong>Synthèse : Fonction de perte + Architecture = Objectif</strong> <br /><br />
-          <table style="width: 100%; border-collapse: collapse;">
+       
+          <h3>Synthèse : Fonction de perte + Architecture = Objectif</h3> 
+           
+          <table style="width: 100%; border-collapse: collapse; max-width: 700px;">
             <tr style="border: 1px solid #ddd;">
               <td style="padding: 10px; border: 1px solid #ddd; width: 30%;"><strong>Fonction de perte</strong></td>
-              <td style="padding: 10px; border: 1px solid #ddd;">Répond à : <em>"Quel est l'objectif ?"</em></td>
+              <td style="padding: 10px; border: 1px solid #ddd;">Répond à : <em>« Quel est l'objectif ? »</em></td>
             </tr>
             <tr style="border: 1px solid #ddd;">
               <td style="padding: 10px; border: 1px solid #ddd;"><strong>Architecture</strong></td>
-              <td style="padding: 10px; border: 1px solid #ddd;">Répond à : <em>"Comment atteindre cet objectif ?"</em></td>
+              <td style="padding: 10px; border: 1px solid #ddd;">Répond à : <em>» Comment atteindre cet objectif ? »</em></td>
             </tr>
             <tr style="border: 1px solid #ddd;">
               <td style="padding: 10px; border: 1px solid #ddd;"><strong>Exemple</strong></td>
-              <td style="padding: 10px; border: 1px solid #ddd;">
-                Objectif = Classifier des images<br />
-                → Fonction de perte = Cross-entropy<br />
-                → Architecture = Convolution + Couches pleines + Softmax
+              <td style="padding: 10px; border: 1px solid #ddd; ">
+                <b>Objectif</b> = Classifier des images : <br /><b>Fonction de perte</b> = Cross-entropy <br /><b>Architecture</b> =
+                Convolution + Couches pleines + Softmax
               </td>
             </tr>
           </table>
@@ -812,18 +803,18 @@
           Un <strong>réseau de neurones artificiel</strong> produit un <strong>modèle</strong> pendant
           <span class="keyword">la phase d'entraînement</span> (apprentissage) (cf. chapitres 1, 2 et 3).
           <br />
-          Les supports de la phase d'entraînement sont des milliers de machines équipées de GPU (Graphic Processing Unit, spécialisées dans
+          Les supports de la phase d'entraînement sont des milliers de machines équipées de GPU (Graphic Processing Unit, spécialisés dans
           les opérations mathématiques parallèles).
         </p>
         <p>
           Le <strong>modèle</strong> (une matrice de chiffres) est ensuite exploité pendant
           <span class="keyword">la phase d'inférence</span> pour faire des <strong>prédictions</strong> sur de nouvelles données.
           <br />
-          Selon leur taille, les modèles peuvent être déployés sur de simples smartphones, des ordinateurs personnels, des serveurs cloud ou
-          dans des datacenters complets pour les plus imposants.
+          Selon leur taille, les modèles peuvent être déployés sur des smartphones, des ordinateurs personnels, des serveurs cloud ou dans
+          des immenses datacenters.
         </p>
 
-        <table class="table-equal">
+        <table class="table-equal" style="max-width: 800px;">
           <thead style="font-size: 20px">
             <tr>
               <th><strong>Critère</strong></th>
@@ -870,12 +861,12 @@
           </tbody>
         </table>
 
-        <div class="info-box">
-          ℹ️ <strong>Pour résumer</strong> :
+        <div class="warning-box">
+          <strong>Pour résumer</strong> :
           <br />
-          - <strong>Entraînement</strong> : On utilise la <strong>fonction de perte</strong> pour ajuster les poids.
+          - <strong>A l'entraînement</strong> : On utilise la <strong>fonction de perte</strong> pour ajuster les poids.
           <br />
-          - <strong>Inférence</strong> : On utilise le modèle <strong>sans fonction de perte</strong>, juste pour prédire.
+          - <strong>A l'inférence</strong> : On utilise le modèle <strong>sans fonction de perte</strong>, juste pour prédire.
         </div>
       </div>
       <hr />
@@ -884,21 +875,23 @@
       <!-- CONCLUSION -->
       <!-- ======================================================== -->
       <div class="section">
-        <h2>🎯 Conclusion : la leçon du chapitre 4</h2>
-        <p> Ce chapitre révèle une vérité fondamentale sur l'IA, <strong>nuancée par rapport au chapitre précédent</strong> : </p>
+        <h2>Conclusion du chapitre 4</h2>
+        <p>Ce chapitre révèle une vérité fondamentale sur l'IA, <strong>nuancée par rapport au chapitre précédent</strong> : </p>
         <p class="important-box">
           <strong>La taxonomie des IA n'est pas une taxonomie de mécanismes, mais une taxonomie d'objectifs.</strong>
-          <br /><br />
-          Cependant, <strong>les mécanismes ne sont pas identiques</strong> :
           <br />
-          l'<strong>architecture</strong> (couches, convolution, attention...) et la <strong>fonction de perte</strong> (cross-entropy, MSE,
-          récompense cumulative) <strong>collaborent</strong> pour atteindre un objectif donné.
         </p>
         <p>
+          Cependant, les mécanismes ne sont pas identiques :
+          <br />
+          <strong>L'architecture</strong> (couches, convolution, attention...)<strong> et la fonction de perte</strong> (cross-entropy, MSE,
+          récompense cumulative) <strong>collaborent pour atteindre un objectif donné</strong>.
+        </p>
+        <p class="important-box">
           Que ce soit pour classer, prédire, traduire, générer ou agir, les modèles utilisent
           <strong>les mêmes briques de base</strong> : des neurones artificiels de calcul, organisés en couches.
         </p>
-        <p>Ce qui change, c'est :</p>
+        <p>Ce qui change selon les usages de l'IA, ce sont :</p>
         <ul>
           <li> <strong>L'entrée</strong> : images, texte, nombres… </li>
           <li> <strong>La tâche</strong> : classer, prédire, traduire… </li>
@@ -907,16 +900,18 @@
           <li> <strong>L'architecture</strong> : couches pleines, convolution, récurrentes, attention… </li>
         </ul>
 
-        <div class="textTP">
+        <div class="important-box">
           <p>
             Cette compréhension est essentielle pour :
             <br /><br />
-            <strong>Démystifier</strong> : pas d'IA « magique » vs. « basique »… juste des objectifs
-            <em>et des architectures</em> différents.
+            <strong>Démystifier</strong> : pas d'IA « magique » vs. « basique »… juste des objectifs et des architectures différents.
             <br />
             <strong>Évaluer</strong> : un modèle de traduction ne « comprend » pas plus qu'un classifieur (cf. chap. 7).
             <br />
-            <strong>Critiquer</strong> : savoir que la génération repose sur des probabilités aide à détecter les biais (cf. chap. 6).
+            <strong>Critiquer</strong> : savoir que la génération repose sur des <em>modèles probabilistes</em> aide à détecter les biais
+            (cf. chap. 6). <br />
+            <strong>Rester lucide</strong> : Il n'y a pas d'<em>hallucination</em> : le modèle ne « ment » pas intentionnellement, il maximise juste
+            la probabilité, parfois au détriment de la vérité !
             <br />
             <strong>Concevoir</strong> : choisir la bonne combinaison <em>fonction de perte + architecture</em> pour un objectif donné.
           </p>
@@ -924,22 +919,11 @@
         <br />
         <br />
         <p>
-          Dans le <strong>Chapitre 5</strong>, nous allons explorer comment ces mécanismes s'appliquent à un domaine spécifique :
+          Dans le <strong>Chapitre 5</strong>, on explore comment ces mécanismes s'appliquent à un domaine spécifique :
           <strong>le langage</strong>, avec des architectures spécialisées comme les réseaux récurrentes et l'attention.
           <br />
           Le <strong>Chapitre 6</strong> abordera les limites et les biais liés à ces approches.
         </p>
-
-        <div class="important-box">
-          📚 <strong>À retenir</strong> : <br /><br />
-          <strong>Fonction de perte</strong> = Critère mathématique qui mesure l'erreur et guide l'apprentissage.
-          <br />
-          <strong>Fonction de coût</strong> = Synonyme de fonction de perte (les deux termes sont équivalents en pratique).
-          <br />
-          <strong>Objectif</strong> = Ce que le modèle doit accomplir (classer, prédire, générer…).
-          <br />
-          <strong>Architecture</strong> = Comment le modèle est structuré pour atteindre cet objectif.
-        </div>
       </div>
 
       <footer>
