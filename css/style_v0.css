@@ -364,6 +364,10 @@ header .subtitle {
     display: grid;
     gap: var(--spacing-md);
 }
+.chapters a:hover {
+    text-decoration: none;
+}
+
 
 .chapter-card {
     background: var(--bg-color-white);
@@ -377,8 +381,9 @@ header .subtitle {
 }
 
 .chapter-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-3px)translateX(12px);
     box-shadow: var(--shadow-lg);
+     background: white; /*var(--bg-color-white);*/
 }
 
 .chapter-number {

@@ -696,29 +696,150 @@
 
       <div class="section">
         <h2>🔍 Test de Points Spécifiques</h2>
-        <p>Testez le réseau sur des coordonnées spécifiques pour vérifier ses prédictions.</p>
+        <p>
+          Cliquez directement sur la tablette pour tester le réseau.
+          Le feu tricolore s'allumera selon la zone cliquée :
+          <strong style="color: #f44336">Rouge</strong>,
+          <strong style="color: #4caf50">Vert</strong> ou
+          <strong style="color: #ff9800">Orange</strong>.
+          Si le réseau est entraîné, sa prédiction sera aussi affichée.
+        </p>
 
-        <div class="form-group">
-          <button class="btn btn-secondary" onclick="testSpecificPoint()" id="testBtn" disabled>Tester un Point Spécifique</button>
-        </div>
+        <div style="display: flex; gap: 30px; align-items: center; margin: 20px 0; flex-wrap: wrap; justify-content: center;">
+          <!-- Tablette avec zones (100x200) -->
+          <div style="flex: 1; min-width: 200px; max-width: 300px;">
+            <svg id="testTablet" viewBox="0 0 110 210" style="background: #f0f0f0; border-radius: 8px; width: 100%; height: auto; cursor: pointer;">
+              <!-- Tablette -->
+              <rect x="10" y="10" width="100" height="200" fill="white" stroke="#333" stroke-width="2" />
 
-        <div id="specificPointTest" class="hidden">
-          <h3>Test de point spécifique</h3>
-          <div style="display: grid; grid-template-columns: auto auto; gap: 15px; align-items: center">
-            <div class="form-group">
-              <label for="testX">Coordonnée X (0-199) :</label>
-              <input type="number" id="testX" value="100" min="0" max="199" />
-            </div>
-            <div class="form-group">
-              <label for="testY">Coordonnée Y (0-399) :</label>
-              <input type="number" id="testY" value="200" min="0" max="399" />
-            </div>
+              <!-- Cercle Rouge (y=160) -->
+              <circle cx="60" cy="170" r="25" fill="rgba(244, 67, 54, 0.1)" stroke="#F44336" stroke-width="2" />
+              <text x="60" y="170" text-anchor="middle" fill="#F44336" font-weight="bold" font-size="10">ROUGE</text>
+
+              <!-- Cercle Vert (y=40) -->
+              <circle cx="60" cy="50" r="25" fill="rgba(76, 175, 80, 0.1)" stroke="#4CAF50" stroke-width="2" />
+              <text x="60" y="50" text-anchor="middle" fill="#4CAF50" font-weight="bold" font-size="10">VERT</text>
+
+              <!-- Cercle Orange (y=100) -->
+              <circle cx="60" cy="110" r="25" fill="rgba(255, 152, 0, 0.1)" stroke="#FF9800" stroke-width="2" />
+              <text x="60" y="110" text-anchor="middle" fill="#FF9800" font-weight="bold" font-size="10">ORANGE</text>
+
+              <!-- Légende -->
+              <text x="60" y="205" text-anchor="middle" font-size="10" fill="#666">Cliquez ici</text>
+            </svg>
           </div>
-          <button class="btn" onclick="runSpecificPointTest()">Tester</button>
-          <button class="btn btn-secondary" onclick="document.getElementById('specificPointTest').classList.add('hidden')">Fermer</button>
 
-          <div id="testResult" style="margin-top: 20px"></div>
+          <!-- Feu tricolore -->
+          <div style="flex: 0 0 120px; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <h4 style="margin: 0; color: #333;">Feu Tricolore</h4>
+            <svg id="trafficLight" viewBox="0 0 80 240" style="width: 80px; height: 240px; background: #222; border-radius: 8px;">
+              <!-- Boîtier du feu -->
+              <rect x="20" y="10" width="40" height="220" fill="#333" rx="8" />
+
+              <!-- Feux (du bas vers le haut: vert, orange, rouge) -->
+              <circle id="lightGreen" cx="40" cy="200" r="18" fill="#555" />
+              <circle id="lightOrange" cx="40" cy="130" r="18" fill="#555" />
+              <circle id="lightRed" cx="40" cy="60" r="18" fill="#555" />
+            </svg>
+            <div id="clickResult" style="text-align: center; margin-top: 10px; font-weight: bold; min-height: 24px; padding: 8px; background: #f8f9fa; border-radius: 5px; font-size: 14px;"></div>
+          </div>
         </div>
+
+        <script>
+        // Initialisation du test de points spécifiques
+        document.addEventListener('DOMContentLoaded', function() {
+          const tabletSvg = document.getElementById('testTablet');
+
+          if (tabletSvg) {
+            tabletSvg.addEventListener('click', function(e) {
+              // Récupérer les coordonnées dans le SVG
+              const pt = tabletSvg.createSVGPoint();
+              pt.x = e.clientX;
+              pt.y = e.clientY;
+              const svgP = pt.matrixTransform(tabletSvg.getScreenCTM().inverse());
+
+              // Vérifier si on est dans la tablette (10,10 à 110,210)
+              if (svgP.x < 10 || svgP.x > 110 || svgP.y < 10 || svgP.y > 210) {
+                return;
+              }
+
+              // Convertir en coordonnées de la tablette (0-99, 0-199)
+              const tabletX = Math.round(svgP.x - 10);
+              const tabletY = Math.round(svgP.y - 10);
+
+              // Déterminer la zone réelle (centres: x=50, y=40 vert, y=100 orange, y=160 rouge, rayon=25)
+              const trueClass = getTrueClass(tabletX, tabletY);
+              const zoneNames = ['Rouge', 'Vert', 'Orange', 'Noir'];
+              const colorName = zoneNames[trueClass];
+
+              // Afficher le résultat
+              const resultDiv = document.getElementById('clickResult');
+              let resultText = `Zone: ${colorName} (${tabletX}, ${tabletY})`;
+
+              // Noms et couleurs des classes
+              const classNames = ['Rouge', 'Vert', 'Orange', 'Noir'];
+              const classColors = ['#F44336', '#4CAF50', '#FF9800', '#000000'];
+
+              // Si le réseau est entraîné, allumer les lumières selon la PRÉDICTION
+              if (typeof network !== 'undefined' && network) {
+                try {
+                  // Normaliser les coordonnées pour 200x400 (tablette logique du réseau)
+                  // tabletX est 0-99, tabletY est 0-199 -> mapper à 0-199 et 0-399
+                  const normX = (tabletX * 2) / 199;
+                  const normY = (tabletY * 2) / 399;
+
+                  // Prédire avec le réseau
+                  const output = network.predict(normX, normY);
+                  const predictedClass = network.predictClass(normX, normY);
+                  
+                  const predictedColor = classNames[predictedClass] || 'Inconnu';
+                  const isCorrect = predictedClass === trueClass;
+
+                  // Éteindre toutes les lumières d'abord
+                  document.getElementById('lightRed').setAttribute('fill', '#555');
+                  document.getElementById('lightOrange').setAttribute('fill', '#555');
+                  document.getElementById('lightGreen').setAttribute('fill', '#555');
+
+                  // Allumer la lumière correspondante à la prédiction
+                  if (predictedClass === 0) { // Rouge
+                    document.getElementById('lightRed').setAttribute('fill', '#F44336');
+                  } else if (predictedClass === 1) { // Vert
+                    document.getElementById('lightGreen').setAttribute('fill', '#4CAF50');
+                  } else if (predictedClass === 2) { // Orange
+                    document.getElementById('lightOrange').setAttribute('fill', '#FF9800');
+                  }
+                  // Noir (3) : aucune lumière
+
+                  resultText += ` | Prédiction: <span style="color:${classColors[predictedClass]};font-weight:bold">${predictedColor}</span> ${isCorrect ? '✓' : '✗'}`;
+                  resultText += `<br><small>Sortie: [${output.map(v => v.toFixed(3)).join(', ')}]</small>`;
+                } catch (e) {
+                  console.error('Erreur lors de la prédiction:', e);
+                }
+              } else {
+                resultText += '<br><small style="color:#888">(Entraînez le réseau pour activer les feux)</small>';
+              }
+
+              resultDiv.innerHTML = resultText;
+            });
+          }
+
+          // Fonction pour déterminer la vraie classe (tablette 100x200)
+          function getTrueClass(x, y) {
+            const centers = [
+              {x: 50, y: 160, class: 0},  // Rouge
+              {x: 50, y: 40, class: 1},   // Vert
+              {x: 50, y: 100, class: 2}   // Orange
+            ];
+            const r = 25;
+            
+            for (const center of centers) {
+              const dist = Math.sqrt(Math.pow(x - center.x, 2) + Math.pow(y - center.y, 2));
+              if (dist <= r) return center.class;
+            }
+            return 3; // Noir
+          }
+        });
+        </script>
       </div>
 
       <div class="section">
@@ -726,6 +847,8 @@
         <p>Analysez les performances du réseau sur le jeu de validation avec une matrice de confusion.</p>
 
         <div class="form-group">
+          <!-- Bouton factice pour éviter l'erreur dans network.js (compatibilité) -->
+          <div id="testBtn" style="display: none;"></div>
           <button class="btn btn-secondary" onclick="computeConfusionMatrix()" id="confusionBtn" disabled>
             Afficher la Matrice de Confusion
           </button>

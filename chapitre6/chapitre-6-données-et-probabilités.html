@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapitre 6 — Données et probabilités</title>
+    <link rel="stylesheet" href="../css/style_v0.css" />
+<style>
+  :root {
+    --ink: #1e293b;
+    --muted: #64748b;
+    --accent: #7c3aed;
+    --accent-soft: #ede9fe;
+    --bg: #fafafa;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --ok: #047857;
+    --ok-soft: #d1fae5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+  }
+  header.page {
+    background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+    color: #fff;
+    padding: 3rem 1.5rem 2.5rem;
+  }
+  header.page .kicker {
+    font-family: system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .75rem;
+    opacity: .8;
+    margin-bottom: .5rem;
+  }
+  header.page h1 {
+    margin: 0 0 .75rem;
+    font-size: 2rem;
+    max-width: 46rem;
+    line-height: 1.25;
+  }
+  header.page .standfirst {
+    max-width: 46rem;
+    font-size: 1.05rem;
+    opacity: .9;
+    margin: 0;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .question {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    border-radius: .5rem;
+    font-style: italic;
+    margin: 1.5rem 0 2.5rem;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  h2 .num {
+    font-family: system-ui, sans-serif;
+    color: var(--accent);
+    font-size: .85rem;
+    letter-spacing: .1em;
+    display: block;
+    text-transform: uppercase;
+    margin-bottom: .25rem;
+  }
+  h3 { font-size: 1.1rem; margin-top: 1.75rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .note {
+    background: var(--warn-soft);
+    border-left: 4px solid var(--warn);
+    padding: 1rem 1.25rem;
+    border-radius: .5rem;
+    font-size: .95rem;
+  }
+  .note b { color: var(--warn); }
+  .keyidea {
+    background: var(--ok-soft);
+    border-left: 4px solid var(--ok);
+    padding: 1rem 1.25rem;
+    border-radius: .5rem;
+  }
+  .keyidea b { color: var(--ok); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: 1rem 0; }
+  th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-family: system-ui, sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: #f1f5f9; padding: .1em .35em; border-radius: .25em; font-size: .9em; }
+  /* Démo interactive */
+  #demo { font-family: system-ui, sans-serif; }
+  #demo .controls { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin: .75rem 0 1rem; }
+  #demo label { font-size: .85rem; color: var(--muted); display: block; margin-bottom: .25rem; }
+  #demo input[type=range] { width: 12rem; accent-color: var(--accent); }
+  #demo .readout { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
+  #demo button {
+    font: inherit; font-weight: 600;
+    background: var(--accent); color: #fff; border: 0;
+    border-radius: .5rem; padding: .55rem 1.1rem; cursor: pointer;
+  }
+  #demo button:hover { background: #6d28d9; }
+  #prompt-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  #prompt-row button {
+    background: #f1f5f9; color: var(--ink); border: 1px solid var(--border);
+    border-radius: 999px; padding: .3rem .8rem; font-size: .82rem; cursor: pointer;
+  }
+  #prompt-row button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .bars { display: flex; align-items: flex-end; gap: .5rem; height: 150px; padding: .5rem 0; }
+  .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: .7rem; color: var(--muted); min-width: 0; }
+  .bar .col { background: linear-gradient(180deg, #a78bfa, #7c3aed); border-radius: .3rem .3rem 0 0; transition: height .25s ease; }
+  .bar .pct { font-variant-numeric: tabular-nums; margin-bottom: .2rem; color: var(--ink); font-weight: 600; }
+  .bar.sampled .col { background: linear-gradient(180deg, #f59e0b, #d97706); }
+  .bar.sampled .pct { color: var(--warn); }
+  #output {
+    min-height: 3rem; padding: .75rem 1rem; background: #f8fafc;
+    border: 1px dashed var(--border); border-radius: .5rem; margin-top: .5rem;
+    font-size: 1rem;
+  }
+  #output .cont { border-bottom: 2px solid var(--accent); }
+  #output .new { background: #fef3c7; border-radius: .2em; padding: 0 .15em; font-weight: 600; }
+  #output .ghost { color: #cbd5e1; }
+  footer.nav {
+    display: flex; justify-content: space-between; gap: 1rem;
+    margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border);
+    font-family: system-ui, sans-serif; font-size: .9rem;
+  }
+  footer.nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  footer.nav a:hover { text-decoration: underline; }
+  footer.home { text-align: center; margin-top: 1rem; font-family: system-ui, sans-serif; font-size: .85rem; }
+  footer.home a { color: var(--muted); text-decoration: none; }
+  @media (max-width: 600px) {
+    header.page h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page">
+  <p class="kicker">Parcours · Chapitre 6 sur 9</p>
+  <h1>Données et probabilités</h1>
+  <p class="standfirst">Un modèle de langage ne produit ni un texte ni une vérité : il produit une distribution de probabilités, façonnée par son corpus d'entraînement. Tout le reste en découle.</p>
+</header>
+
+<main>
+
+  <p class="question"><b>La question de ce chapitre&nbsp;:</b> que produit-il exactement&nbsp;? Jusqu'ici nous avons vu <em>comment</em> la machine calcule. Il est temps de regarder <em>ce qui sort</em> de la boîte, car ce n'est pas ce que l'on croit.</p>
+
+  <section id="s1">
+    <h2><span class="num">6.1</span>La sortie est un tirage, pas une affirmation</h2>
+    <p>Reprenons la mécanique du chapitre 5, au moment précis où elle touche le sol. Le modèle vient de lire une suite de tokens. Il ne sort pas un mot : il sort, pour chaque mot possible du vocabulaire, une <b>probabilité</b>. Autrement dit, sa sortie est une <b>distribution de probabilités conditionnée</b> par tout ce qui précède.</p>
+    <p>Pour le contexte «&nbsp;<span class="mono">La capitale de la France est</span>&nbsp;», la distribution ressemble à ceci&nbsp;:</p>
+
+    <div class="card">
+      <table>
+        <tr><th>Token candidat</th><th>Probabilité</th><th>Ce que cela signifie</th></tr>
+        <tr><td>«&nbsp;Paris&nbsp;»</td><td>≈ 0,98</td><td>Écrasement statistique&nbsp;: dans le corpus, cette suite est quasi systématique.</td></tr>
+        <tr><td>«&nbsp;la&nbsp;»</td><td>≈ 0,01</td><td>Plausible grammaticalement, mais rare dans ce contexte.</td></tr>
+        <tr><td>«&nbsp;située&nbsp;»</td><td>≈ 0,005</td><td>La statistique ne l'exclut jamais totalement.</td></tr>
+        <tr><td>tous les autres tokens</td><td>le reste</td><td>Des milliards de possibilités se partagent les miettes.</td></tr>
+      </table>
+    </div>
+
+    <p>Le texte que vous lisez à l'écran n'est donc <b>pas «&nbsp;la réponse&nbsp;»</b> du modèle. C'est un <b>échantillon</b>&nbsp;: à chaque étape, on tire un token dans cette distribution, puis on recommence en tenant compte du token tiré. Une même question peut donner des réponses différentes, non par fantaisie, mais par construction.</p>
+    <p class="keyidea"><b>À retenir&nbsp;:</b> le modèle ne dit rien. Il attribue des probabilités. Dire, c'est ce que fait le processus d'échantillonnage qui choisit dans cette distribution.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">6.2</span>Le corpus est la matière première</h2>
+    <p>D'où viennent ces probabilités&nbsp;? D'un <b>corpus</b>&nbsp;: des milliards de pages de textes qui ont servi d'entraînement. Le modèle a appris une seule chose&nbsp;: étant donné un contexte, <b>quel est le token qui suit le plus probablement</b>, au sens statistique du corpus.</p>
+    <p>Cela a une conséquence directe et souvent mal comprise&nbsp;:</p>
+    <div class="card">
+      <p style="margin:0"><b>Fréquent n'est pas vrai. Rare n'est pas faux.</b></p>
+      <p style="margin:.5rem 0 0">Le modèle reproduit la <em>statistique</em> du corpus, pas sa <em>véracité</em>. Si une erreur est souvent répétée dans les textes qu'il a vus, elle sera probable pour lui. Si un fait est exact mais rarement écrit, il sera improbable.</p>
+    </div>
+    <p>Le modèle n'a pas non plus de regard extérieur sur son corpus&nbsp;: il ne sait pas ce qui manquait, ce qui était daté, ou quelles sources dominaient. Il ne connaît du monde que ce que le corpus en dit.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">6.3</span>La température&nbsp;: régler le tirage</h2>
+    <p>Entre la distribution et le token affiché, il reste un choix&nbsp;: à quel point accepte-t-on les tokens improbables&nbsp;? C'est le rôle du paramètre de <b>température</b>.</p>
+    <ul>
+      <li><b>Température basse (proche de 0)</b>&nbsp;: on pioche quasi systématiquement au sommet de la distribution. Sorties stéréotypées, répétitives, adaptées au factuel.</li>
+      <li><b>Température haute (1 et plus)</b>&nbsp;: les tokens moins probables deviennent éligibles. Diversité, créativité, mais aussi risque d'incohérence.</li>
+    </ul>
+    <p>La température ne change <em>pas</em> ce que le modèle sait. Elle change seulement l'audace du tirage dans ce qu'il sait.</p>
+
+    <div class="card" id="demo">
+      <p style="margin:0 0 .5rem"><b>Manipulez la distribution.</b> Choisissez un contexte, réglez la température, puis échantillonnez.</p>
+      <div id="prompt-row"></div>
+      <div class="controls">
+        <div>
+          <label for="temp">Température&nbsp;: <span class="readout" id="tempVal">0,7</span></label>
+          <input type="range" id="temp" min="0" max="15" step="1" value="7" />
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button id="sample">Échantillonner</button>
+        </div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div id="output"></div>
+    </div>
+
+    <p class="note"><b>À observer&nbsp;:</b> même à température nulle sur «&nbsp;La capitale de la France est&nbsp;», le tirage est sûr. Mais sur un contexte ambigu, la distribution s'étale&nbsp;; à température haute, le même contexte produit des suites différentes. C'est l'expérience, en petit, de toute conversation avec un LLM.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">6.4</span>Les biais&nbsp;: l'ombre du corpus</h2>
+    <p>Le corpus est humain, donc daté, inégal, partial. Le modèle hérite de ces inégalités comme une propriété statistique, pas comme une intention&nbsp;:</p>
+    <ul>
+      <li><b>Biais de couverture</b>&nbsp;: la langue, les pays, les époques et les sources ne sont pas représentés uniformément. Ce qui est peu écrit est peu probable.</li>
+      <li><b>Biais de représentation</b>&nbsp;: les associations statistiques du corpus («&nbsp;médecin&nbsp;» / «&nbsp;homme&nbsp;», «&nbsp;infirmière&nbsp;» / «&nbsp;femme&nbsp;») ressortent dans les distributions, même quand personne ne les a programmées.</li>
+      <li><b>Biais d'usage</b>&nbsp;: le corpus n'est pas seul en cause. La façon de questionner, les retours humains, les filtres de sortie modèlent aussi le comportement.</li>
+    </ul>
+    <p>Un biais n'est pas un bug qu'on supprime&nbsp;: c'est une trace statistique qu'on mesure, qu'on documente et qu'on atténue, sachant que le modèle n'a pas d'autre matière que celle de son corpus.</p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">6.5</span>L'hallucination&nbsp;: une propriété structurelle</h2>
+    <p>Voici le point le plus contre-intuitif du chapitre, et peut-être du parcours. Demandez au modèle l'auteur d'un livre qui n'existe pas, ou une référence précise sur un sujet rare&nbsp;: il peut répondre avec assurance et se tromper. Ce n'est pas une panne.</p>
+    <p>Revenez à la mécanique&nbsp;: le modèle optimise <b>la plausibilité statistique locale du token suivant</b>. Rien dans cette fonction ne distingue «&nbsp;vrai&nbsp;» de «&nbsp;fréquent&nbsp;», ni «&nbsp;correct&nbsp;» de «&nbsp;plausible&nbsp;». Face à une question dont le corpus ne contient pas la réponse, <em>le modèle ne peut pas ne rien dire</em>&nbsp;: son unique mode de sortie est de compléter. Alors il complète, avec les mots les plus probables, et il se peut que ce soit faux.</p>
+    <p>De là, trois conséquences pratiques&nbsp;:</p>
+    <ol>
+      <li><b>La fluidité n'est pas une preuve.</b> La qualité de la langue mesure la cohérence statistique, pas la véracité du contenu. Une réponse élégante peut être fausse de bout en bout.</li>
+      <li><b>La confiance affichée n'est pas une certitude interne.</b> Le modèle ne dispose pas d'un compteur «&nbsp;je sais / je devine&nbsp;» fiable, surtout quand la question est unique.</li>
+      <li><b>Vérifier n'est pas optionnel.</b> Sur tout fait vérifiable (chiffre, date, citation, référence), la sortie d'un LLM est une <em>hypothèse</em> à contrôler, jamais une source en soi.</li>
+    </ol>
+    <p class="keyidea"><b>L'idée à emporter&nbsp;:</b> l'hallucination n'est pas un défaut qu'une future version corrigera par magie. Elle découle directement de l'objectif «&nbsp;prédire le token suivant le plus plausible&nbsp;». Changer cet objectif, c'est changer l'outil.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">6.6</span>Où cela nous mène</h2>
+    <p>Récapitulons la chaîne de ce chapitre&nbsp;: le corpus fixe la matière première → la mécanique produit des distributions conditionnées → la température règle le tirage → les biais héritent du corpus → l'hallucination est le prix structurel de la prédiction du token suivant.</p>
+    <p>Mais alors, un paradoxe&nbsp;: si le modèle ne fait que tirer des tokens, pourquoi <em>donne-t-il l'impression</em> de comprendre la question, de raisonner, de planifier une réponse&nbsp;? C'est tout l'objet du chapitre suivant.</p>
+  </section>
+
+  <footer class="nav">
+    <a href="chapter5.html">← Chapitre 5 · La mécanique du langage</a>
+    <a href="chapter7.html">Chapitre 7 · Comprendre et planifier →</a>
+  </footer>
+  <footer class="home"><a href="index.html">Retour au parcours</a></footer>
+
+</main>
+
+<script>
+  // ---- Démo interactive : distribution, température, échantillonnage ----
+  (function () {
+    var contexts = [
+      {
+        label: "« La capitale de la France est … »",
+        cont: "La capitale de la France est",
+        tokens: [
+          { t: "Paris", p: 0.96 },
+          { t: "la", p: 0.02 },
+          { t: "située", p: 0.01 },
+          { t: "Lyon", p: 0.005 },
+          { t: "depuis", p: 0.005 }
+        ]
+      },
+      {
+        label: "« Le chat est monté sur le … »",
+        cont: "Le chat est monté sur le",
+        tokens: [
+          { t: "toit", p: 0.40 },
+          { t: "canapé", p: 0.25 },
+          { t: "bord", p: 0.15 },
+          { t: "garage", p: 0.10 },
+          { t: "piano", p: 0.10 }
+        ]
+      }
+    ];
+    var ci = 0;
+    var row = document.getElementById("prompt-row");
+    contexts.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.textContent = c.label;
+      if (i === 0) b.classList.add("active");
+      b.addEventListener("click", function () {
+        ci = i;
+        Array.prototype.forEach.call(row.children, function (x, j) {
+          x.classList.toggle("active", j === i);
+        });
+        render();
+      });
+      row.appendChild(b);
+    });
+
+    var slider = document.getElementById("temp");
+    var tempVal = document.getElementById("tempVal");
+    var bars = document.getElementById("bars");
+    var out = document.getElementById("output");
+
+    function getT() { return slider.value / 10; }
+
+    function tempered(probs, T) {
+      // T=0 : greedy (pic à 1 sur le max). Sinon : softmax sur log(p)/T.
+      var eps = 1e-12;
+      var logs = probs.map(function (p) { return Math.log(p + eps); });
+      var maxLog = Math.max.apply(null, logs);
+      if (T < 0.05) {
+        return probs.map(function (p) { return p === Math.max.apply(null, probs) ? 1 : 0; });
+      }
+      var exps = logs.map(function (l) { return Math.exp((l - maxLog) / T); });
+      var s = exps.reduce(function (a, b) { return a + b; }, 0);
+      return exps.map(function (e) { return e / s; });
+    }
+
+    function render(sampledIdx) {
+      var c = contexts[ci];
+      var T = getT();
+      tempVal.textContent = T.toFixed(1).replace(".", ",");
+      var tp = tempered(c.tokens.map(function (x) { return x.p; }), T);
+      bars.innerHTML = "";
+      c.tokens.forEach(function (tok, i) {
+        var bar = document.createElement("div");
+        bar.className = "bar" + (i === sampledIdx ? " sampled" : "");
+        var h = Math.max(3, Math.round(tp[i] * 130));
+        bar.innerHTML =
+          '<span class="pct">' + (tp[i] * 100).toFixed(1).replace(".", ",") + '%</span>' +
+          '<div class="col" style="height:' + h + 'px"></div>' +
+          '<span>' + tok.t + '</span>';
+        bars.appendChild(bar);
+      });
+      out.innerHTML =
+        '<span class="cont">' + c.cont + '</span> ' +
+        (sampledIdx !== undefined
+          ? '<span class="new">' + c.tokens[sampledIdx].t + '</span>'
+          : '<span class="ghost">… cliquez sur « Échantillonner »</span>');
+    }
+
+    document.getElementById("sample").addEventListener("click", function () {
+      var c = contexts[ci];
+      var T = getT();
+      var tp = tempered(c.tokens.map(function (x) { return x.p; }), T);
+      var r = Math.random(), acc = 0, idx = 0;
+      for (var i = 0; i < tp.length; i++) { acc += tp[i]; if (r <= acc) { idx = i; break; } }
+      render(idx);
+    });
+
+    slider.addEventListener("input", function () { render(); });
+    render();
+  })();
+</script>
+
+</body>
+</html>

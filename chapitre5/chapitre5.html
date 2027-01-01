@@ -291,6 +291,7 @@
           Par exemple le vecteur V<sub>Token</sub>, Id 26 du 'a' : sera réutilisé pour Ad<b>a</b>m, Aim<b>a</b>ble, Al<b>a</b>n,
           Al<b>a</b>in, Alb<b>a</b>n, etc.
         </em>
+        <br>D'où l'idée de les différencier par leurs positions dans l'ordre des tokens successifs. 
 
         <h3>Positional Embedding V<sub>position</sub></h3>
 
@@ -298,13 +299,13 @@
         <br />Les <span class="keyword">transformers</span> ne conservent pas cet ordre naturel. <br />
         Pour y remédier, on ajoute à chaque token un
         <span class="keyword">vecteur de position</span>, qui encode sa place dans la séquence. <br />
-        La dimension de ces vecteurs est identique à celle des embeddings de tokens.
+        La dimension de ces vecteurs est identique à celle des embeddings de tokens, ce qui permet de les additionner.
 
         <div class="info" style="font-size: 1em"
           >Publié en 2017 par des chercheurs de Google, <br />l'article « Attention Is All You Need » a révolutionné l'intelligence
           artificielle en introduisant l'architecture <b>Transformer</b>, base de l'<b>IA générative</b> moderne.</div
         >
-        Ces vecteurs de position sont définis dès le départ par des fonctions sinusoïdales (
+        Ces vecteurs de position sont initialisés dès le départ par des fonctions sinusoïdales (
         <em>proposées par Attention Is All You Need</em> ). <br />
         <em>(Ils peuvent aussi être appris pendant l'entraînement par les Transformer plus récents (BERT))</em>
 
@@ -318,8 +319,8 @@
           <br />
           Ce sont ces vecteurs <strong> V<sub>final</sub></strong> qui entreront dans le traitement des couches de neurones.
 
-          <br />La rétropropagation des erreurs ne sera affectée qu'aux vecteurs des tokens, initialisés aléatoirement, les vecteurs de
-          position restant fixes (modèle <em>Attention Is All You Need</em>).
+          <br />La rétropropagation des erreurs ne sera affectée qu'aux vecteurs des tokens, initialisés aléatoirement, <b>les vecteurs de
+          position restant fixes</b> (modèle <em>Attention Is All You Need</em>).
         </p>
         <p>
           Au fil des milliards de prédictions et de corrections (via la
@@ -350,7 +351,7 @@
         </p>
 
         <div class="image-container" style="text-align: center">
-          <img src="img/matrice_embedding.png" height="400" style="display: block; margin: 0 auto" />
+          <img src="img/matrice_embedding.png" width="400" style="display: block; margin: 0 auto; " />
           <em> Matrice d'embedding de la séquence <b>Adam</b></em>
         </div>
       </div>
@@ -476,7 +477,7 @@
       <!-- ======================================================== -->
       <!-- ILLUSTRATION -->
       <!-- ======================================================== -->
-      <div class="section gold">
+      <div class="section gold" id="illustrations">
         <h2> Illustrations </h2>
         <p>
           Deux petits modèles ont été entraîné avec un corpus type listes de mots en retenant une tokénisation par lettre.
@@ -502,9 +503,9 @@
          
            Dans les prénoms générés, à côté de <b>"Paul" ou "Luc"</b>, on pourra trouver des inventions comme :
             <b>"Mathicer" ou "Cénastir"</b>
-            <br />Et côté Haddock, à côté de<b> "Papou des Carpathes" ou "Soulographe"</b>, authentiques, on pourra trouver du
-            <i>baratin</i> :
+            <br />Côté Haddock, à côté de<b> "Papou des Carpathes" ou "Soulographe"</b>, authentiques, on pourra trouver :
             <b>"Farceur d'emplômène" ou "Patapouf ontorde"</b>
+            <br>Un réglage de température permet plus ou moins de liberté dans la génération.
        
         </div>
         <p

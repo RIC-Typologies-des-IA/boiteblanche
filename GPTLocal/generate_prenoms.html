@@ -45,6 +45,41 @@
             border-radius: 4px;
             font-size: 14px;
         }
+        input[type="range"] {
+            width: 25%;
+            height: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #ddd;
+            border-radius: 4px;
+            outline: none;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #007acc;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #007acc;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+        output {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+            color: #555;
+            vertical-align: middle;
+        }
         button {
             background: #007acc;
             color: white;
@@ -123,8 +158,9 @@
 
     <div class="controls">
         <div class="control-group">
-            <label for="temperature">🌡️ Température (0.1 = déterministe, 2.0 = aléatoire)</label>
-            <input type="number" id="temperature" value="0.6" min="0.1" max="2.0" step="0.1">
+            <label for="temperature">🌡️ Température (0.0 = déterministe, 3.0 = aléatoire)</label>
+            <input type="range" id="temperature" value="0.6" min="0.0" max="3.0" step="0.1" class="slider">
+            <output for="temperature" id="temperature-value">0.6</output>
         </div>
 
         <div class="control-group">
@@ -357,6 +393,13 @@
             }
         }
 
+        // Slider température - afficher la valeur
+        const tempSlider = document.getElementById('temperature');
+        const tempValue = document.getElementById('temperature-value');
+        tempSlider.addEventListener('input', function() {
+            tempValue.value = this.value;
+        });
+
         generateBtn.addEventListener('click', async () => {
             if (!ortSession) {
                 showStatus('❌ Modèle non chargé.', true);
@@ -415,7 +458,7 @@
     <footer>
         <p>
           <a href="../index.html">← Retour à l'index</a> |
-          <a href="../chapitre5/chapitre5.html">Chapitre 5 : La mécanique propre au langage</a>
+          <a href="../chapitre5/chapitre5.html#illustrations">Retour au Chapitre 5</a>
           |
         </p>
       </footer>
